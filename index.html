@@ -67,6 +67,30 @@
     font-size: 13px;
   }
 
+  /* ── COMPLETED BANNER ── */
+  .completed-banner {
+    background: #DCFCE7;
+    border: 1px solid #86EFAC;
+    color: #166534;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 40px;
+  }
+  .completed-banner strong { font-weight: 700; }
+
+  /* ── BUDGET SUB-HEADS ── */
+  .budget-sub {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 22px 0 4px;
+  }
+  .budget-sub:first-of-type { margin-top: 0; }
+
   /* ── SECTION TITLES ── */
   .section {
     margin-bottom: 40px;
@@ -381,6 +405,9 @@
   </div>
 </div>
 
+<!-- ── TRIP COMPLETE ── -->
+<div class="completed-banner">✅ <strong>Trip complete</strong> — Japan 23 Nov–7 Dec 2026 · Back home in Melbourne · All flights landed, all stays checked out</div>
+
 <!-- ── FLIGHTS ── -->
 <div class="section">
   <div class="section-title">✈ Confirmed Flights</div>
@@ -413,9 +440,9 @@
       <div class="airline">HK Express · UO857 · Ref: SFSP4R</div>
       <div class="route">NRT <span class="arrow">→</span> HKG</div>
       <div class="details">
-        <strong>Dec 6 (Sun)</strong> · 08:00 → 12:30<br>
-        T2 → T1 · 5h 30m · Fare Class O · Seat 17F<br>
-        32kg checked baggage included ✓<br>
+        <strong>Dec 6 (Sun)</strong> · 08:15 → 12:40 scheduled<br>
+        Actual: 09:09 dep → 12:46 arr · Gate 91 · Seat 17F<br>
+        T2 → T1 · Fare Class O · 32kg checked ✓<br>
         Both flights total: HKD $3,036 (paid)
       </div>
       <div><span class="tag tag-confirmed">✓ Confirmed</span> <span class="tag tag-max">32kg Checked Bag</span></div>
@@ -425,8 +452,9 @@
       <div class="airline">Qantas · QF30 · Ref: EYPCJS</div>
       <div class="route">HKG <span class="arrow">→</span> MEL</div>
       <div class="details">
-        <strong>Dec 6 (Sun)</strong> · 19:30 → 07:50+1<br>
-        T1 → T2 · Airbus A330-300<br>
+        <strong>Dec 6 (Sun)</strong> · 19:30 → 08:00+1 scheduled<br>
+        Actual: ~20:21 dep → ETA 08:46 · Gate 7 · Seat 54K<br>
+        T1 → T2 · Airbus A330-300 · ~46 min late<br>
         FF: QF9527609 Bronze · Paid via PayPal
       </div>
       <div><span class="tag tag-confirmed">✓ Confirmed</span></div>
@@ -505,7 +533,7 @@
         Agoda · Booking ID 2053501301
       </div>
       <div class="hotel-price">AUD 182.16 <span class="currency">✓ paid 28 Nov</span></div>
-      <div><span class="tag tag-onsite">⏳ Pay later · Agoda</span></div>
+      <div><span class="tag tag-paid">✓ Paid · Agoda</span></div>
     </div>
 
   </div>
@@ -748,7 +776,7 @@
           　　　 フィギュア / アニメグッズ / ゲーム / DJI アクセサリー etc.<br>
           　　　 まんだらけ · ヨドバシ · メロンブックス · ゲーマーズ<br>
           🛍 BicCamera AKIBA：雪初音Otamatone ¥4,100（7%券 · 實付~¥3,813 · 單買唔夠¥5,000免稅，冇退稅；Loop Dream耳塞已決定唔買，耳塞用Anshin酒店免費泡棉耳塞）<br>
-          　　　 唐吉訶德：Travelist Defender Frame 109L ¥19,999（唔好同Premium Frame L ¥21,999撈亂）＋TENGA FLIP 0 ¥31,500＋眼藥水＋肌肉貼＋酒：獺祭45 ¥3,590＋久保田 ¥5,490＋山崎12年 ¥20,800（2.14L，澳洲免稅額2.25L；酒只退稅，唔計7%券）<br>
+          　　　 唐吉訶德：Travelist Defender Frame 109L ¥19,999（唔好同Premium Frame L ¥21,999撈亂）＋眼藥水＋肌肉貼＋酒：獺祭45 ¥3,590＋久保田 ¥5,490＋山崎12年 ¥20,800（2.14L，澳洲免稅額2.25L；酒只退稅，唔計7%券）<br>
           17:30 🚃 秋葉原 → 神谷町（日比谷線 · 約30分）<br>
           18:30 🌌 teamLab Borderless（麻布台ヒルズ · Entrance Pass · ✅ 購入済 ¥4,000 · 18:30–19:00 入場 · 帶確認信 QR code）<br>
           ~20:30 ✨ 六本木 Keyakizaka 聖誕燈飾 + 東京鐵塔夜景（燈 22:00 關）<br>
@@ -781,13 +809,12 @@
       <div class="day-dot flight"></div>
       <div class="day-content">
         <div class="day-title">✈️ Tokyo NRT → Hong Kong → Melbourne</div>
-        <div class="day-sub">NRT 08:00 → HKG 12:30 · QF30 19:30 dep · Home!</div>
-        <div class="day-notes">04:50 🏨 Anshin oyado checkout · 05:05 🚃 山手線 秋葉原→日暮里（05:14着）<br>
-          05:25 🚅 スカイライナー1号 日暮里→成田空港第2ビル（06:01着 · ¥2,580 · 全席指定，建議網上預先買飛 ¥2,310）<br>
-          06:01 ✈️ 成田T2着 → 先去海關退稅kiosk（check-in前，免稅品放手提行李）→ HK Express check-in（07:00截止）→ 保安 → 登機口<br>
-          08:00 ✈️ UO857 NRT → HKG 12:30 · QF30 19:30 dep · Home!<br>
-          ~7h in HKG (12:30 → 19:30) · Rest at airport lounge or hotel day room<br>
-          ⚠ 備用：趕唔切05:25，下一班05:45（06:23着）都仲得；06:05嗰班就太趕，唔好搭</div>
+        <div class="day-sub">NRT 09:09 → HKG 12:46 · QF30 20:21 dep → MEL 08:46+1 · Home!</div>
+        <div class="day-notes">04:50 🏨 Anshin oyado checkout · 04:50 🚃 山手線 秋葉原→日暮里（04:58着 · 2號月台）<br>
+          05:25 🚅 スカイライナー1号 日暮里→成田空港第2ビル（06:01着 · ¥2,580 · 全席指定，網上預先買飛 ¥2,310 · Face Check in Go 北口Gate A）<br>
+          06:01 ✈️ 成田T2着 → 海關退稅kiosk驗證 ✓（Victoria ¥552 · Switch ¥1,876 · Anker ~¥653 · Donki ¥11,357）→ HK Express check-in＋22kg行李寄艙 06:39<br>
+          09:09 ✈️ UO857 NRT → HKG 12:46（Gate 91 · 遲 ~16 分鐘）· QF30 20:21 dep → MEL 08:46+1（Gate 7 · 遲 ~46 分鐘）<br>
+          ~7h in HKG · Fortress Citygate 取小米手環10 ✓ · S1巴士來回 · Kyra lounge · QF30 Gate 7</div>
       </div>
     </div>
 
@@ -797,6 +824,7 @@
 <!-- ── COSTS ── -->
 <div class="section">
   <div class="section-title">💴 Budget Summary</div>
+  <div class="budget-sub">✈ Flights &amp; Transport</div>
   <table class="costs-table">
     <thead>
       <tr>
@@ -822,6 +850,34 @@
         <td class="amount">¥7,920 ✓</td>
       </tr>
       <tr>
+        <td class="label">🚅 新幹線 長野→東京</td>
+        <td class="note">Dec 3 · Hakutaka 556 · 09:47→11:20 · 自由席</td>
+        <td class="amount">¥7,920 ✓</td>
+      </tr>
+      <tr>
+        <td class="label">🚅 Skyliner 日暮里→成田T2</td>
+        <td class="note">Dec 6 · Skyliner 1號 05:25→06:01 · 山手線 秋葉原→日暮里 ~¥200 + Skyliner ¥2,310 已付</td>
+        <td class="amount">約¥2,510 ✓</td>
+      </tr>
+      <tr class="total">
+        <td class="label">小計 Subtotal</td>
+        <td class="note">✓ = Confirmed · est. = Estimate</td>
+        <td class="amount">AUD $1,224.42 · HKD $3,036 · ¥18,350</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="budget-sub">🏯 Hotels</div>
+  <table class="costs-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Details</th>
+        <th class="amount">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
         <td class="label">🏯 Anshin oyado 秋葉原 (Nov)</td>
         <td class="note">2 nights · Nov 23–25 · Men capsule + breakfast · Agoda #2053497626</td>
         <td class="amount">AUD $112 ✓</td>
@@ -843,9 +899,27 @@
       </tr>
       <tr>
         <td class="label">🏯 Anshin oyado 秋葉原 (Dec)</td>
-        <td class="note">3 nights · Dec 3–6 · Men capsule (lower bunk) + breakfast · Pay later · Agoda #2053501301</td>
+        <td class="note">3 nights · Dec 3–6 · Men capsule (lower bunk) + breakfast · Paid 28 Nov · Agoda #2053501301</td>
         <td class="amount">AUD 182.16 ✓</td>
       </tr>
+      <tr class="total">
+        <td class="label">小計 Subtotal</td>
+        <td class="note">✓ = Confirmed</td>
+        <td class="amount">AUD $441.00 · ¥75,000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="budget-sub">🎒 Activities, Gear &amp; Insurance</div>
+  <table class="costs-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Details</th>
+        <th class="amount">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
       <tr>
         <td class="label">📷 DJI Osmo 360 II Adventure</td>
         <td class="note">Camera + 4 batteries + selfie stick · DJI AU</td>
@@ -888,9 +962,9 @@
       </tr>
       <tr><td class="label">Bupa Travel Insurance</td><td class="note">International Plus + Snowsports · bought 19 Nov · cover from 23 Nov (to confirm with Bupa)</td><td class="amount">AUD $192.80 ✓</td></tr>
       <tr class="total">
-        <td class="label">Total (excl. food &amp; local transport)</td>
-        <td class="note">✓ = Confirmed · est. = Estimate</td>
-        <td class="amount">AUD ~$2,800+</td>
+        <td class="label">小計 Subtotal</td>
+        <td class="note">✓ = Confirmed · Food &amp; local transport in separate sections below</td>
+        <td class="amount">AUD $1,271.80 · ¥124,495</td>
       </tr>
     </tbody>
   </table>
@@ -1146,11 +1220,6 @@
         <td class="amount">¥14,780 税抜 ✓</td>
       </tr>
       <tr>
-        <td class="label">🔞 TENGA FLIP 0 Electronic</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 單據價 ¥31,363 税抜</td>
-        <td class="amount">¥31,363 税抜 ✓</td>
-      </tr>
-      <tr>
         <td class="label">⚖️ Siffler 行李秤 7213</td>
         <td class="note">Dec 5 · Don Quijote 秋葉原 · 手動充電免電池 · 50kg · 單據價 ¥1,999 税抜</td>
         <td class="amount">¥1,999 税抜 ✓</td>
@@ -1197,7 +1266,7 @@
       </tr>
       <tr>
         <td class="label">🔋 Anker MagSafe 充電寶</td>
-        <td class="note">Dec 5 · Anker Store 渋谷 · Black Friday 31% off · MagSafe · ¥5,480 税込 · 手提行李（鋰電池）· 退稅 ~¥653 待 Narita</td>
+        <td class="note">Dec 5 · Anker Store 渋谷 · Black Friday 31% off · MagSafe · ¥5,480 税込 · 手提行李（鋰電池）· 退稅 ~¥653 已於 12/6 成田驗證</td>
         <td class="amount">¥4,982 税抜 ✓</td>
       </tr>
       <tr>
@@ -1205,10 +1274,20 @@
         <td class="note">Dec 5 · Anker Store 渋谷 · 為咗湊夠 ¥5,000 退稅門檻加買 · ¥1,703 税込</td>
         <td class="amount">¥1,548 税抜 ✓</td>
       </tr>
+      <tr>
+        <td class="label">🔥 Iwatani Cassette Gas Torch CB-TC-CKWHP</td>
+        <td class="note">Dec 5 · Yodobashi Akiba · 炙りの達人 · 頭 only（gas 另買）· 寄艙行李</td>
+        <td class="amount">¥3,150 ✓</td>
+      </tr>
+      <tr>
+        <td class="label">🔑 Key Duplication</td>
+        <td class="note">Dec 5 · Mister Minit, Atre Akihabara 1, 3F · 電單車匙（無晶片）</td>
+        <td class="amount">¥1,320 ✓</td>
+      </tr>
       <tr class="total">
         <td class="label">合計</td>
-        <td class="note">已買 ¥217,184 ＋ 待買 ¥0 · Donki 項目為税抜價；Donki 一單實付 ¥124,934，退稅後淨 ¥113,577；Anker 退稅 ~¥653 待 Narita</td>
-        <td class="amount">¥217,184</td>
+        <td class="note">已買 ¥190,291 ＋ 待買 ¥0 · Donki 項目為税抜價；Donki 一單實付 ¥124,934 · 退稅已於 12/6 成田海關驗證（Donki ¥11,357 經 JPrefund 待處理）</td>
+        <td class="amount">¥190,291</td>
       </tr>
     </tbody>
   </table>
@@ -1216,7 +1295,7 @@
 
 <!-- ── FOOTER ── -->
 <div class="footer">
-  <div>Japan Trip 2026 · Richard Fu · Last updated Dec 5, 2026</div>
+  <div>Japan Trip 2026 · Richard Fu · Last updated Dec 7, 2026</div>
   <div>Print: File → Print → Save as PDF</div>
 </div>
 
