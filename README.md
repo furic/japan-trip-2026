@@ -140,10 +140,11 @@ Note on attribution: the itinerary was planned with Claude; the live assistance 
 - **Restaurant hours not checked.** Madume in Ochanomizu was recommended for ~15:15 and was closed for its afternoon break. Same root cause: no live hours check for an off-peak visit.
 - **Shinkansen ticketing not explained in advance.** JR local ticket machines don't sell Shinkansen tickets; I went to the wrong machine at Nagano and missed the 09:30 Asama. Lesson: warn about separate machines and entrances before the traveller is standing in front of the wrong one.
 - **Unverifiable walk-in.** A Nagano massage shop (BISEN) had no street sign, a keypad door and no intercom; I couldn't get in and gave up. Lesson: don't send someone to a walk-in without a confirmed reservation or entry code.
+- **No advance warning about Yodobashi's different process.** Yodobashi's tax-free registration is done on an in-store machine, unlike the other operators which are handled by email/app — and the AI never flagged the difference in advance or told me to verify the registration had actually gone through. The ¥543 refund never entered Global Blue's system. The failure itself wasn't the AI's fault, but a heads-up beforehand would have been better.
 
 ### The pattern
 
-Every failure above is the same failure: the AI planned from memory instead of verifying live state — open or closed, operating or not, still the same shop. The itinerary was right; the ground truth had moved. For the next trip: re-check hours, status and existence on the day, offer the cheaper option when time allows, and flag anything that can't be verified before sending someone there.
+Most failures above are the same failure: the AI planned from memory instead of verifying live state — open or closed, operating or not, still the same shop. The itinerary was right; the ground truth had moved. The Yodobashi point adds the other half: when a process differs from the usual one, flag it in advance so the traveller knows to be careful. For the next trip: re-check hours, status and existence on the day, offer the cheaper option when time allows, and flag anything that can't be verified — or that works differently from the norm — before sending someone there.
 
 ---
 
