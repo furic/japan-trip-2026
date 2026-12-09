@@ -1,1405 +1,1094 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Japan Trip 2026 · Richard</title>
+<meta name="color-scheme" content="light dark">
+<title>Japan Trip 2026 · Richard Fu</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
 
   :root {
-    --ink:     #1C1917;
-    --paper:   #FAFAF7;
-    --muted:   #78716C;
-    --border:  #E7E0D8;
-    --gold:    #B5832A;
-    --teal:    #2E7D7D;
-    --snow:    #EFF6FF;
-    --red:     #C0392B;
-    --green:   #2E7D55;
-    --tag-bg:  #F5F0E8;
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --surface2: #EFEDE7;
+    --ink: #1E242E;
+    --ink2: #4A5261;
+    --muted: #7A8191;
+    --line: #DDD9CF;
+    --indigo: #274156;
+    --indigo-soft: #E3EAF0;
+    --vermillion: #BC3F2A;
+    --vermillion-soft: #F9E9E4;
+    --gold: #9A7422;
+    --gold-soft: #F4EDD8;
+    --green: #2E7D55;
+    --green-soft: #E1F0E7;
+    --blue: #3E6FA3;
+    --grand-bg: #274156;
+    --grand-ink: #FFFFFF;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161C;
+      --surface: #1B212B;
+      --surface2: #232B37;
+      --ink: #E9E7E1;
+      --ink2: #B9BEC9;
+      --muted: #8B93A3;
+      --line: #333C4A;
+      --indigo: #9DB8D2;
+      --indigo-soft: #26394E;
+      --vermillion: #E88A76;
+      --vermillion-soft: #42271F;
+      --gold: #D3AC55;
+      --gold-soft: #3A3220;
+      --green: #7FC79E;
+      --green-soft: #1E3329;
+      --grand-bg: #26394E;
+      --grand-ink: #E9E7E1;
+    }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
-    font-family: 'Inter', -apple-system, sans-serif;
-    background: var(--paper);
+    font-family: 'Noto Sans TC', -apple-system, 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    background: var(--bg);
     color: var(--ink);
-    font-size: 14px;
-    line-height: 1.6;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 48px 32px;
+    margin: 0;
   }
+  h1, h2, h3 { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; line-height: 1.3; }
+  a { color: var(--indigo); }
 
-  /* ── HEADER ── */
-  .header {
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: 24px;
-    margin-bottom: 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
-  .header-left h1 {
-    font-family: 'Noto Serif JP', serif;
-    font-size: 36px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    line-height: 1.1;
-  }
-  .header-left .kanji {
-    font-family: 'Noto Serif JP', serif;
-    font-size: 13px;
-    color: var(--muted);
-    letter-spacing: 3px;
-    margin-top: 4px;
-  }
-  .header-right {
-    text-align: right;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.8;
-  }
-  .header-right strong {
-    color: var(--ink);
-    font-size: 13px;
-  }
+  /* language toggle: only one language visible at a time */
+  body[data-lang="en"] .lang-zh { display: none !important; }
+  body[data-lang="zh"] .lang-en { display: none !important; }
 
-  /* ── COMPLETED BANNER ── */
-  .completed-banner {
-    background: #DCFCE7;
-    border: 1px solid #86EFAC;
-    color: #166534;
-    border-radius: 8px;
-    padding: 12px 18px;
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 40px;
-  }
-  .completed-banner strong { font-weight: 700; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
 
-  /* ── BUDGET SUB-HEADS ── */
-  .budget-sub {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin: 22px 0 4px;
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
   }
-  .budget-sub:first-of-type { margin-top: 0; }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 0 20px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  }
+  .nav-brand {
+    font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 15px;
+    margin-right: 10px; padding: 9px 0; white-space: nowrap;
+  }
+  .nav a.nl {
+    font-size: 13.5px; font-weight: 500; color: var(--ink2);
+    text-decoration: none; padding: 9px 12px; min-height: 36px;
+    border-radius: 8px; display: inline-flex; align-items: center;
+  }
+  .nav a.nl:hover { background: var(--surface2); }
+  .lang-switch { margin-left: auto; display: flex; gap: 4px; padding: 6px 0; }
+  .lang-switch button {
+    font-family: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink2);
+  }
+  .lang-switch button.on { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  @media (prefers-color-scheme: dark) { .lang-switch button.on { color: #12161C; } }
 
-  /* ── SECTION TITLES ── */
-  .section {
-    margin-bottom: 40px;
+  /* ── HERO ── */
+  .hero {
+    margin: 26px 0 0; border-radius: var(--radius); overflow: hidden;
+    background: linear-gradient(135deg, #274156 0%, #3E6FA3 58%, #BC3F2A 135%);
+    color: #fff; padding: 44px 26px 20px;
   }
-  .section-title {
-    font-family: 'Noto Serif JP', serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-    margin-bottom: 20px;
+  .hero .jp {
+    font-family: 'Noto Serif TC', serif; font-size: 12.5px;
+    letter-spacing: 4px; opacity: .85;
   }
-
-  /* ── FLIGHTS ── */
-  .flights-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .flight-card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-    background: white;
-  }
-  .flight-card .airline {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .flight-card .route {
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    margin-bottom: 4px;
-  }
-  .flight-card .route .arrow {
-    color: var(--gold);
-    font-weight: 300;
-    margin: 0 4px;
-  }
-  .flight-card .details {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.8;
-  }
-  .flight-card .details strong {
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    padding: 2px 8px;
-    border-radius: 999px;
+  .hero h1 {
+    font-size: clamp(28px, 5.4vw, 42px); font-weight: 900; letter-spacing: .5px;
     margin-top: 6px;
   }
-  .tag-confirmed { background: #DCFCE7; color: #166534; }
-  .tag-lite { background: #FEF9C3; color: #854D0E; }
-  .tag-max { background: #DBEAFE; color: #1E40AF; }
+  .hero .sub { font-size: 14.5px; opacity: .92; margin-top: 6px; }
 
-  /* ── HOTELS ── */
-  .hotels-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
+  /* ── BANNER + STATS ── */
+  .done {
+    background: var(--green-soft); border: 1px solid var(--green);
+    border-radius: var(--radius); padding: 13px 18px; font-size: 14px; margin-top: 16px;
   }
-  .hotel-card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-    background: white;
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px 16px;
   }
-  .hotel-card .hotel-name {
-    font-family: 'Noto Serif JP', serif;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 4px;
+  .stat .num { font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 24px; }
+  .stat .lbl { font-size: 12.5px; color: var(--muted); }
+
+  /* ── SECTIONS ── */
+  section { margin-top: 52px; }
+  .sec-head { border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 20px; }
+  .sec-head h2 { font-size: 23px; font-weight: 900; }
+  .sec-head .sec-sub {
+    font-family: 'Noto Serif TC', serif; font-size: 13px; color: var(--muted); margin-top: 2px;
   }
-  .hotel-card .hotel-sub {
-    font-size: 11px;
-    color: var(--teal);
-    font-weight: 500;
-    margin-bottom: 10px;
+
+  /* ── CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px 18px;
   }
-  .hotel-card .hotel-detail {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.9;
+  .card .meta { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .card h3 { font-size: 16.5px; font-weight: 700; margin-top: 4px; }
+  .card .route { font-family: 'Noto Serif TC', serif; font-size: 25px; font-weight: 900; margin-top: 2px; }
+  .card .route .arr { color: var(--vermillion); font-weight: 300; margin: 0 4px; }
+  .card .body { font-size: 13.5px; color: var(--ink2); line-height: 1.7; margin-top: 6px; }
+  .card .price { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 900; margin-top: 10px; }
+  .card .price .currency { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .pill {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    padding: 2px 10px; border-radius: 999px;
+    background: var(--surface2); color: var(--ink2); margin-top: 8px; margin-right: 4px;
   }
-  .hotel-card .hotel-detail strong { color: var(--ink); font-weight: 500; }
-  .hotel-card .hotel-price {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-top: 10px;
+  .pill.ok { background: var(--green-soft); color: var(--green); }
+  .pill.warn { background: var(--vermillion-soft); color: var(--vermillion); }
+  .pill.info { background: var(--indigo-soft); color: var(--indigo); }
+
+  /* ── MAPS ── */
+  .map-block { margin-bottom: 24px; }
+  .map-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .map-head .map-title { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .map-head .map-title.teal { color: var(--indigo); }
+  .map-head .map-title.gold { color: var(--gold); }
+  .map-head .map-title.muted { color: var(--muted); }
+  .map-btn {
+    font-size: 11px; background: var(--indigo); color: #fff; padding: 5px 12px;
+    border-radius: 999px; text-decoration: none; font-weight: 600;
   }
-  .hotel-card .hotel-price .currency {
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 400;
+  @media (prefers-color-scheme: dark) { .map-btn { color: #12161C; } }
+  .map-frame { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .map-frame iframe { display: block; width: 100%; border: 0; }
+  .map-links { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .chip {
+    font-size: 11px; background: var(--surface2); padding: 5px 12px; border-radius: 999px;
+    text-decoration: none; color: var(--indigo); font-weight: 500;
   }
-  .tag-paid { background: #DCFCE7; color: #166534; }
-  .tag-onsite { background: #FEE2E2; color: #991B1B; }
-  .tag-tbd { background: var(--tag-bg); color: var(--muted); }
 
   /* ── TIMELINE ── */
-  .timeline {
-    position: relative;
-    padding-left: 80px;
+  .prologue {
+    background: var(--surface2); border-radius: var(--radius);
+    padding: 14px 18px; font-size: 13.5px; color: var(--ink2); margin-bottom: 20px;
   }
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 48px;
-    top: 8px;
-    bottom: 8px;
-    width: 1px;
-    background: var(--border);
+  .timeline { position: relative; margin-left: 8px; padding-left: 26px; border-left: 2px solid var(--line); }
+  .day { position: relative; margin-bottom: 20px; }
+  .day::before {
+    content: ''; position: absolute; left: -32px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--muted);
   }
-  .day-block {
-    position: relative;
-    margin-bottom: 6px;
-    display: flex;
-    gap: 0;
-  }
-  .day-label {
-    position: absolute;
-    left: -80px;
-    width: 72px;
-    text-align: right;
-    padding-top: 10px;
-  }
-  .day-label .date {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .day-label .weekday {
-    font-size: 10px;
-    color: #A8A29E;
-  }
-  .day-dot {
-    position: absolute;
-    left: -32px;
-    top: 14px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    border: 2px solid var(--border);
-    background: var(--paper);
-    z-index: 1;
-  }
-  .day-dot.active {
-    border-color: var(--gold);
-    background: var(--gold);
-  }
-  .day-dot.flight { border-color: var(--teal); background: var(--teal); }
-  .day-dot.ski { border-color: var(--snow); background: #3B82F6; border-color: #3B82F6; }
-
-  .day-content {
-    flex: 1;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-left: 0;
-  }
-  .day-content .day-title {
-    font-weight: 600;
-    font-size: 13px;
-    margin-bottom: 2px;
-  }
-  .day-content .day-sub {
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .day-content .day-notes {
-    margin-top: 6px;
-    font-size: 11px;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-    padding-top: 6px;
-    line-height: 1.7;
-  }
-  .emoji { margin-right: 4px; }
-
-  /* Macau block */
+  .day.ski::before { background: var(--blue); border-color: var(--blue); }
+  .day.flight::before { background: var(--vermillion); border-color: var(--vermillion); }
+  .day.star::before { background: var(--gold); border-color: var(--gold); }
+  .day .date { font-size: 12.5px; font-weight: 700; color: var(--vermillion); }
+  .day h3 { font-size: 17px; font-weight: 700; margin: 2px 0; }
+  .day .sub { font-size: 13.5px; color: var(--muted); }
+  .day .notes { font-size: 13.5px; max-width: 70ch; margin-top: 6px; color: var(--ink2); line-height: 1.8; }
   .macau-block {
-    background: #FFF9F0;
-    border: 1px solid #F5E6C8;
-    border-radius: 8px;
-    padding: 14px 18px;
-    margin-bottom: 6px;
-    position: relative;
-    margin-left: 0;
+    background: var(--gold-soft); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px 18px; margin-bottom: 20px;
   }
-  .macau-block .block-title {
-    font-weight: 600;
-    font-size: 13px;
-    color: #92400E;
-    margin-bottom: 2px;
-  }
-  .macau-block .block-sub {
-    font-size: 12px;
-    color: #A16207;
-  }
+  .macau-block .block-title { font-weight: 700; font-size: 15px; }
+  .macau-block .block-sub { font-size: 13.5px; color: var(--ink2); }
 
-  /* ── REMINDERS ── */
-  .reminders-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-  }
-  .reminder-card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px 16px;
-    background: white;
-  }
-  .reminder-card .reminder-date {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-  .reminder-card .reminder-title {
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .reminder-card .reminder-sub {
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.6;
-  }
+  /* ── BUDGET BARS ── */
+  .bar-row { display: grid; grid-template-columns: 118px 1fr 108px; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .bar-label { font-size: 14px; }
+  .bar-track { background: var(--surface2); height: 20px; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--indigo); border-radius: 6px; }
+  .bar-fill.hot { background: var(--vermillion); }
+  .bar-amt { font-family: 'Noto Serif TC', serif; font-weight: 900; text-align: right; font-size: 14px; }
 
-  /* ── COSTS ── */
-  .costs-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
+  /* ── LEDGERS ── */
+  details.ledger {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); margin-bottom: 10px;
   }
-  .costs-table th {
-    text-align: left;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--border);
+  details.ledger summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; gap: 12px; padding: 14px 18px; min-height: 48px;
+    font-size: 15px; font-weight: 700;
   }
-  .costs-table td {
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
+  details.ledger summary::-webkit-details-marker { display: none; }
+  details.ledger summary .sub { font-family: 'Noto Serif TC', serif; color: var(--vermillion); font-weight: 900; white-space: nowrap; }
+  .ledger .rows { padding: 0 18px 14px; }
+  .lrow {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px;
   }
-  .costs-table tr:last-child td { border-bottom: none; }
-  .costs-table .label { font-weight: 500; }
-  .costs-table .amount { font-weight: 600; text-align: right; white-space: nowrap; }
-  .costs-table .note { font-size: 11px; color: var(--muted); }
-  .costs-table tr.total td {
-    border-top: 2px solid var(--ink);
-    border-bottom: none;
-    padding-top: 14px;
+  .lrow:last-child { border-bottom: none; }
+  .lrow .l-name { font-weight: 500; }
+  .lrow .l-note { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .lrow .amt { font-weight: 700; white-space: nowrap; text-align: right; }
+  .lrow.total { border-top: 2px solid var(--ink); border-bottom: none; margin-top: 6px; padding-top: 12px; }
+  .lrow.total .l-name, .lrow.total .amt { font-weight: 700; font-size: 14px; }
+  .lrow.total .amt { font-family: 'Noto Serif TC', serif; color: var(--vermillion); font-weight: 900; }
+  .ledger-note { font-size: 12px; color: var(--muted); padding: 0 18px 14px; line-height: 1.6; }
+
+  /* ── TAX REFUND ── */
+  .taxbox { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 18px 14px; }
+  .taxbox .lrow .amt { font-family: 'Noto Serif TC', serif; font-weight: 900; }
+  .taxbox .tax-note { font-size: 13.5px; color: var(--ink2); line-height: 1.7; padding-top: 10px; }
+
+  /* ── GRAND TOTAL ── */
+  .grand {
+    background: var(--grand-bg); color: var(--grand-ink);
+    border-radius: var(--radius); padding: 20px 22px;
   }
-  .total-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px 16px;
-    flex-wrap: wrap;
+  .grand .grow {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 14px; padding: 5px 0; opacity: .92;
   }
-  .total-label, .total-values span {
-    font-weight: 700;
-    font-size: 14px;
+  .grand .grow .amt { font-weight: 700; white-space: nowrap; }
+  .grand .gtotal {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,.35); margin-top: 12px; padding-top: 14px;
   }
-  .total-values {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    margin-left: auto;
-    text-align: right;
-  }
-  .total-note {
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 400;
-    margin-top: 6px;
-  }
-  .costs-table .estimate { color: var(--muted); font-weight: 400; }
+  .grand .gtotal .lbl { font-size: 15px; font-weight: 700; }
+  .grand .gtotal .val { font-family: 'Noto Serif TC', serif; font-size: 34px; font-weight: 900; }
+  .grand .gnote { font-size: 13px; opacity: .85; margin-top: 10px; line-height: 1.6; }
 
   /* ── FOOTER ── */
   .footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-size: 11px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
+    margin-top: 56px; border-top: 1px solid var(--line); padding-top: 16px;
+    font-size: 12.5px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
 
+  @media (max-width: 760px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 32px 20px 16px; }
+    .bar-row { grid-template-columns: 92px 1fr 92px; }
+  }
   @media print {
-    body { padding: 24px; }
-    .flights-grid, .hotels-grid, .reminders-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav, .lang-switch { display: none; }
+    body { background: #fff; }
   }
 </style>
 </head>
-<body>
+<body data-lang="en">
+<div class="wrap" id="top">
 
-<!-- ── HEADER ── -->
-<div class="header">
-  <div class="header-left">
-    <h1>Japan Trip 2026</h1>
-    <div class="kanji">日本旅行 · 志賀高原 · 渋温泉</div>
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Japan Trip 2026</span>
+    <span class="lang-en">
+      <a class="nl" href="#flights">Flights</a>
+      <a class="nl" href="#hotels">Accommodation</a>
+      <a class="nl" href="#maps">Maps</a>
+      <a class="nl" href="#itinerary">Itinerary</a>
+      <a class="nl" href="#budget">Budget</a>
+      <a class="nl" href="#taxrefund">Tax Refund</a>
+      <a class="nl" href="#total">Total</a>
+    </span>
+    <span class="lang-zh">
+      <a class="nl" href="#flights">航班</a>
+      <a class="nl" href="#hotels">住宿</a>
+      <a class="nl" href="#maps">地圖</a>
+      <a class="nl" href="#itinerary">行程</a>
+      <a class="nl" href="#budget">預算</a>
+      <a class="nl" href="#taxrefund">退稅對比</a>
+      <a class="nl" href="#total">總計</a>
+    </span>
+    <span class="lang-switch">
+      <button type="button" id="btn-en" class="on" onclick="setLang('en')">EN</button>
+      <button type="button" id="btn-zh" onclick="setLang('zh')">中文</button>
+    </span>
   </div>
-  <div class="header-right">
-    <strong>Richard Fu</strong><br>
-    Oct 29 – Dec 7, 2026<br>
-    40 days · 4 countries<br>
-    Solo Travel
-  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="jp">日本旅行 · 志賀高原 · 渋温泉</div>
+  <h1 class="lang-en">Japan Trip 2026</h1>
+  <h1 class="lang-zh">東京長野之旅 2026</h1>
+  <div class="sub lang-en">Tokyo · Shiga Kogen · Shibu Onsen — Richard Fu · Oct 29 – Dec 7, 2026 · 40 days · 4 countries · Solo travel</div>
+  <div class="sub lang-zh">東京 · 志賀高原 · 渋温泉 — Richard Fu · 2026 年 10 月 29 日至 12 月 7 日 · 40 日 · 4 個國家 · 一個人旅行</div>
 </div>
 
-<!-- ── TRIP COMPLETE ── -->
-<div class="completed-banner">✅ <strong>Trip complete</strong> — Japan 23 Nov–7 Dec 2026 · Back home in Melbourne · All flights landed, all stays checked out</div>
+<!-- ── COMPLETED BANNER ── -->
+<div class="done lang-en">✅ <strong>Trip complete</strong> — Japan 23 Nov–7 Dec 2026 · Back home in Melbourne · All flights landed, all stays checked out</div>
+<div class="done lang-zh">✅ <strong>旅程完成</strong> — 日本 2026 年 11 月 23 日至 12 月 7 日 · 已回墨爾本 · 全部航班已落地，全部住宿已退房</div>
+
+<!-- ── STATS ── -->
+<div class="stats">
+  <div class="stat"><div class="num">≈ AUD $7,509</div><div class="lbl lang-en">Total spend</div><div class="lbl lang-zh">全程總計</div></div>
+  <div class="stat"><div class="num">15</div><div class="lbl lang-en">Days in Japan</div><div class="lbl lang-zh">日本日數</div></div>
+  <div class="stat"><div class="num">4</div><div class="lbl lang-en">Ski days</div><div class="lbl lang-zh">滑雪日</div></div>
+  <div class="stat"><div class="num">9/9</div><div class="lbl lang-en">Onsen baths completed</div><div class="lbl lang-zh">九湯完成</div></div>
+</div>
 
 <!-- ── FLIGHTS ── -->
-<div class="section">
-  <div class="section-title">✈ Confirmed Flights</div>
-  <div class="flights-grid">
-
-    <div class="flight-card">
-      <div class="airline">Qantas · QF29 · Ref: EYPCJS</div>
-      <div class="route">MEL <span class="arrow">→</span> HKG</div>
-      <div class="details">
+<section id="flights">
+  <div class="sec-head lang-en"><h2>✈ Confirmed Flights</h2><div class="sec-sub">フライト</div></div>
+  <div class="sec-head lang-zh"><h2>✈ 確認航班</h2><div class="sec-sub">フライト</div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="meta">Qantas · QF29 · Ref: EYPCJS</div>
+      <div class="route">MEL <span class="arr">→</span> HKG</div>
+      <div class="body">
         <strong>Oct 29 (Thu)</strong> · 11:05 → 17:35<br>
         T2 → T1 · Airbus A330-300<br>
         FF: QF9527609 Bronze · Both legs AUD $1,224.42
       </div>
-      <div><span class="tag tag-confirmed">✓ Confirmed</span></div>
+      <div><span class="pill ok">✓ Confirmed</span></div>
     </div>
-
-    <div class="flight-card">
-      <div class="airline">HK Express · UO622 · Ref: SFSP4R</div>
-      <div class="route">HKG <span class="arrow">→</span> HND</div>
-      <div class="details">
+    <div class="card">
+      <div class="meta">HK Express · UO622 · Ref: SFSP4R</div>
+      <div class="route">HKG <span class="arr">→</span> HND</div>
+      <div class="body">
         <strong>Nov 23 (Mon)</strong> · 17:55 → 22:45<br>
         T2 → T3 · 3h 50m · Fare Class U<br>
         Hand carry only (Cabin bag + small item)<br>
-        <em>No checked baggage — buy everything in Japan</em>
+        <em class="lang-en">No checked baggage — buy everything in Japan</em><em class="lang-zh">冇寄艙行李 — 去到日本先買</em>
       </div>
-      <div><span class="tag tag-confirmed">✓ Confirmed</span> <span class="tag tag-lite">Lite · Hand Carry Only</span></div>
+      <div><span class="pill ok">✓ Confirmed</span> <span class="pill">Lite · Hand Carry Only</span></div>
     </div>
-
-    <div class="flight-card">
-      <div class="airline">HK Express · UO857 · Ref: SFSP4R</div>
-      <div class="route">NRT <span class="arrow">→</span> HKG</div>
-      <div class="details">
+    <div class="card">
+      <div class="meta">HK Express · UO857 · Ref: SFSP4R</div>
+      <div class="route">NRT <span class="arr">→</span> HKG</div>
+      <div class="body">
         <strong>Dec 6 (Sun)</strong> · 08:15 → 12:40 scheduled<br>
-        Actual: 09:09 dep → 12:46 arr · Gate 91 · Seat 17F<br>
+        <span class="lang-en">Actual: 09:09 dep → 12:46 arr · Gate 91 · Seat 17F</span><span class="lang-zh">實際：09:09 起飛 → 12:46 到 · Gate 91 · 座位 17F</span><br>
         T2 → T1 · Fare Class O · 32kg checked ✓<br>
-        Both flights total: HKD $3,036 (paid)
+        <span class="lang-en">Both flights total: HKD $3,036 (paid)</span><span class="lang-zh">來回兩程合共：HKD $3,036（已付）</span>
       </div>
-      <div><span class="tag tag-confirmed">✓ Confirmed</span> <span class="tag tag-max">32kg Checked Bag</span></div>
+      <div><span class="pill ok">✓ Confirmed</span> <span class="pill info">32kg Checked Bag</span></div>
     </div>
-
-    <div class="flight-card">
-      <div class="airline">Qantas · QF30 · Ref: EYPCJS</div>
-      <div class="route">HKG <span class="arrow">→</span> MEL</div>
-      <div class="details">
+    <div class="card">
+      <div class="meta">Qantas · QF30 · Ref: EYPCJS</div>
+      <div class="route">HKG <span class="arr">→</span> MEL</div>
+      <div class="body">
         <strong>Dec 6 (Sun)</strong> · 19:30 → 08:00+1 scheduled<br>
-        Actual: ~20:21 dep → landed 08:16 · Gate 7 → Gate 12 · Seat 54K<br>
+        <span class="lang-en">Actual: ~20:21 dep → landed 08:16 · Gate 7 → Gate 12 · Seat 54K</span><span class="lang-zh">實際：約 20:21 起飛 → 08:16 落地 · Gate 7 → Gate 12 · 座位 54K</span><br>
         T1 → T2 · Airbus A330-300 · ~24 min late<br>
         FF: QF9527609 Bronze · Paid via PayPal
       </div>
-      <div><span class="tag tag-confirmed">✓ Confirmed</span></div>
+      <div><span class="pill ok">✓ Confirmed</span></div>
     </div>
-
   </div>
-</div>
+</section>
 
 <!-- ── HOTELS ── -->
-<div class="section">
-  <div class="section-title">🏯 Accommodation</div>
-  <div class="hotels-grid">
-
-    <div class="hotel-card">
-      <div class="hotel-name">小石屋旅館</div>
-      <div class="hotel-sub">渋温泉 · Shibu Onsen</div>
-      <div class="hotel-detail">
+<section id="hotels">
+  <div class="sec-head lang-en"><h2>🏯 Accommodation</h2><div class="sec-sub">宿泊</div></div>
+  <div class="sec-head lang-zh"><h2>🏯 住宿</h2><div class="sec-sub">宿泊</div></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>小石屋旅館</h3>
+      <div class="meta lang-en">Shibu Onsen</div>
+      <div class="meta lang-zh">渋温泉 · Shibu Onsen</div>
+      <div class="body">
         <strong>Nov 25–29</strong> · 4 nights<br>
-        朝食付 · Breakfast incl.<br>
-        男性用ドミトリー<br>
-        九湯めぐり access ✓<br>
-        じゃらん booking
+        <span class="lang-en">Breakfast included · Men's dormitory · Nine-bath tour access ✓ · Booked via Jalan</span><span class="lang-zh">朝食付 · Breakfast incl. · 男性用ドミトリー · 九湯めぐり access ✓ · じゃらん booking</span>
       </div>
-      <div class="hotel-price">¥28,000 <span class="currency">total</span></div>
-      <div><span class="tag tag-paid">✓ Paid Online</span></div>
+      <div class="price">¥28,000 <span class="currency">total</span></div>
+      <div><span class="pill ok">✓ Paid Online</span></div>
     </div>
-
-    <div class="hotel-card">
-      <div class="hotel-name">渋温泉 湯本旅館</div>
-      <div class="hotel-sub">渋温泉 · Shibu Onsen</div>
-      <div class="hotel-detail">
+    <div class="card">
+      <h3>渋温泉 湯本旅館</h3>
+      <div class="meta lang-en">Shibu Onsen</div>
+      <div class="meta lang-zh">渋温泉 · Shibu Onsen</div>
+      <div class="body">
         <strong>Nov 29–Dec 1</strong> · 2 nights<br>
-        女将手作り朝食付<br>
-        和室8畳 · 創業江戸初期<br>
-        九湯めぐり access ✓<br>
-        じゃらんクチコミ 4.9
+        <span class="lang-en">Homemade breakfast by the okami · 8-tatami Japanese room · Founded in the early Edo period · Nine-bath tour access ✓ · Jalan rating 4.9</span><span class="lang-zh">女将手作り朝食付 · 和室8畳 · 創業江戸初期 · 九湯めぐり access ✓ · じゃらんクチコミ 4.9</span>
       </div>
-      <div class="hotel-price">¥47,000 <span class="currency">total</span></div>
-      <div><span class="tag tag-paid">✓ Paid Online</span></div>
+      <div class="price">¥47,000 <span class="currency">total</span></div>
+      <div><span class="pill ok">✓ Paid Online</span></div>
     </div>
-
-    <div class="hotel-card">
-      <div class="hotel-name">Anshin oyado Tokyo Man 秋葉原</div>
-      <div class="hotel-sub">秋葉原 · Akihabara（男性カプセル）</div>
-      <div class="hotel-detail">
+    <div class="card">
+      <h3>Anshin oyado Tokyo Man 秋葉原</h3>
+      <div class="meta lang-en">Akihabara (men-only capsule)</div>
+      <div class="meta lang-zh">秋葉原 · Akihabara（男性カプセル）</div>
+      <div class="body">
         <strong>Nov 23–25</strong> · 2 nights<br>
-        Capsule（Men Only）+ Free breakfast<br>
-        206m from Akihabara Station<br>
-        24/7 Spa · Free Drinks Lounge<br>
-        Agoda · Booking ID 2053497626
+        <span class="lang-en">Capsule (men only) + free breakfast · 206m from Akihabara Station · 24/7 spa · Free drinks lounge · Agoda · Booking ID 2053497626</span><span class="lang-zh">Capsule（Men Only）+ Free breakfast · 206m from Akihabara Station · 24/7 Spa · Free Drinks Lounge · Agoda · Booking ID 2053497626</span>
       </div>
-      <div class="hotel-price">AUD $112 <span class="currency">total</span></div>
-      <div><span class="tag tag-paid">✓ Paid · Agoda</span></div>
+      <div class="price">AUD $112 <span class="currency">total</span></div>
+      <div><span class="pill ok">✓ Paid · Agoda</span></div>
     </div>
-    <div class="hotel-card">
-      <div class="hotel-name">Sotetsu Fresa Inn 長野善光寺口</div>
-      <div class="hotel-sub">長野市 · Nagano City</div>
-      <div class="hotel-detail">
+    <div class="card">
+      <h3>Sotetsu Fresa Inn 長野善光寺口</h3>
+      <div class="meta lang-en">Nagano City</div>
+      <div class="meta lang-zh">長野市 · Nagano City</div>
+      <div class="body">
         <strong>Dec 1–3</strong> · 2 nights<br>
-        Single Room Non-Smoking<br>
-        200m from Nagano Station<br>
-        Free cancellation before Nov 30<br>
-        Agoda · 8.8 Excellent（8,414 reviews）
+        <span class="lang-en">Single room, non-smoking · 200m from Nagano Station · Free cancellation before Nov 30 · Agoda · 8.8 Excellent (8,414 reviews)</span><span class="lang-zh">Single Room Non-Smoking · 200m from Nagano Station · Free cancellation before Nov 30 · Agoda · 8.8 Excellent（8,414 reviews）</span>
       </div>
-      <div class="hotel-price">AUD 146.84 <span class="currency">total</span></div>
-      <div><span class="tag tag-paid">✓ Paid · Agoda</span></div>
+      <div class="price">AUD 146.84 <span class="currency">total</span></div>
+      <div><span class="pill ok">✓ Paid · Agoda</span></div>
     </div>
-    <div class="hotel-card">
-      <div class="hotel-name">Anshin oyado Tokyo Man 秋葉原</div>
-      <div class="hotel-sub">秋葉原 · Akihabara（男性カプセル）</div>
-      <div class="hotel-detail">
+    <div class="card">
+      <h3>Anshin oyado Tokyo Man 秋葉原</h3>
+      <div class="meta lang-en">Akihabara (men-only capsule)</div>
+      <div class="meta lang-zh">秋葉原 · Akihabara（男性カプセル）</div>
+      <div class="body">
         <strong>Dec 3–6</strong> · 3 nights<br>
-        Capsule（Men Only）+ Free breakfast<br>
-        206m from Akihabara Station<br>
-        Free cancellation ✓<br>
-        Agoda · Booking ID 2053501301
+        <span class="lang-en">Capsule (men only) + free breakfast · 206m from Akihabara Station · Free cancellation ✓ · Agoda · Booking ID 2053501301</span><span class="lang-zh">Capsule（Men Only）+ Free breakfast · 206m from Akihabara Station · Free cancellation ✓ · Agoda · Booking ID 2053501301</span>
       </div>
-      <div class="hotel-price">AUD 182.16 <span class="currency">✓ paid 28 Nov</span></div>
-      <div><span class="tag tag-paid">✓ Paid · Agoda</span></div>
+      <div class="price">AUD 182.16 <span class="currency">✓ paid 28 Nov</span></div>
+      <div><span class="pill ok">✓ Paid · Agoda</span></div>
     </div>
-
   </div>
-</div>
+</section>
 
 <!-- ── MAPS ── -->
-<div class="section">
-  <div class="section-title">📍 Maps</div>
+<section id="maps">
+  <div class="sec-head lang-en"><h2>📍 Maps</h2><div class="sec-sub">地図</div></div>
+  <div class="sec-head lang-zh"><h2>📍 地圖</h2><div class="sec-sub">地図</div></div>
 
-  <!-- Shiga Kogen / Shibu Onsen Area -->
-  <div style="margin-bottom:24px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <div style="font-size:11px;font-weight:600;color:var(--teal);letter-spacing:1px;text-transform:uppercase;">⛷ 志賀高原 · 渋温泉エリア</div>
-      <a href="https://www.google.com/maps/dir/36.683472,138.4957763/36.7350796,138.4302783/36.73446,138.433203/36.732685,138.4621364/36.7416383,138.4147279/@36.715,138.455,13z" target="_blank"
-        style="font-size:11px;background:var(--teal);color:white;padding:5px 12px;border-radius:999px;text-decoration:none;font-weight:600;">
-        📍 Open All 5 Pins in Google Maps
-      </a>
+  <div class="map-block">
+    <div class="map-head">
+      <div class="map-title teal lang-en">⛷ Shiga Kogen · Shibu Onsen Area</div>
+      <div class="map-title teal lang-zh">⛷ 志賀高原 · 渋温泉エリア</div>
+      <a href="https://www.google.com/maps/dir/36.683472,138.4957763/36.7350796,138.4302783/36.73446,138.433203/36.732685,138.4621364/36.7416383,138.4147279/@36.715,138.455,13z" target="_blank" class="map-btn">📍 <span class="lang-en">Open All 5 Pins in Google Maps</span><span class="lang-zh">一次過開晒 5 個點</span></a>
     </div>
-    <iframe
-      src="https://maps.google.com/maps?ll=36.715,138.456&z=13&t=&ie=UTF8&iwloc=&output=embed"
-      width="100%" height="360" frameborder="0"
-      style="border:1px solid var(--border);border-radius:8px;display:block;"
-      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-      <a href="https://maps.google.com/?cid=4150992025451626422" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:5px 12px;border-radius:999px;text-decoration:none;color:var(--teal);font-weight:500;">⛷ 熊の湯スキー場 ↗</a>
-      <a href="https://maps.google.com/?cid=1390055914880155706" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:5px 12px;border-radius:999px;text-decoration:none;color:var(--teal);font-weight:500;">🏯 小石屋旅館 ↗</a>
-      <a href="https://maps.google.com/?cid=16533738723587904089" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:5px 12px;border-radius:999px;text-decoration:none;color:var(--teal);font-weight:500;">🛁 湯本旅館 ↗</a>
-      <a href="https://maps.google.com/?cid=17747995036593542687" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:5px 12px;border-radius:999px;text-decoration:none;color:var(--teal);font-weight:500;">🐒 地獄谷野猿公苑 ↗</a>
-      <a href="https://maps.google.com/?cid=14505171755232444056" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:5px 12px;border-radius:999px;text-decoration:none;color:var(--teal);font-weight:500;">🚉 湯田中駅 ↗</a>
+    <div class="map-frame">
+      <iframe src="https://maps.google.com/maps?ll=36.715,138.456&z=13&t=&ie=UTF8&iwloc=&output=embed" height="360" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-links">
+      <a href="https://maps.google.com/?cid=4150992025451626422" target="_blank" class="chip">⛷ 熊の湯スキー場 ↗</a>
+      <a href="https://maps.google.com/?cid=1390055914880155706" target="_blank" class="chip">🏯 小石屋旅館 ↗</a>
+      <a href="https://maps.google.com/?cid=16533738723587904089" target="_blank" class="chip">🛁 湯本旅館 ↗</a>
+      <a href="https://maps.google.com/?cid=17747995036593542687" target="_blank" class="chip">🐒 地獄谷野猿公苑 ↗</a>
+      <a href="https://maps.google.com/?cid=14505171755232444056" target="_blank" class="chip">🚉 湯田中駅 ↗</a>
     </div>
   </div>
 
-  <!-- Nagano City -->
-  <div style="margin-bottom:24px;">
-    <div style="font-size:11px;font-weight:600;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">⛩ 長野市（善光寺エリア）</div>
-    <iframe
-      src="https://maps.google.com/maps?q=善光寺+長野市&z=14&t=&ie=UTF8&iwloc=&output=embed"
-      width="100%" height="260" frameborder="0"
-      style="border:1px solid var(--border);border-radius:8px;display:block;"
-      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-      <a href="https://maps.google.com/?cid=17652590994378723118" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:5px 12px;border-radius:999px;text-decoration:none;color:var(--gold);font-weight:500;">⛩ 善光寺 ↗</a>
-      <a href="https://maps.google.com/?q=36.64470,138.18868" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:5px 12px;border-radius:999px;text-decoration:none;color:var(--gold);font-weight:500;">🚉 長野駅 ↗</a>
+  <div class="map-block">
+    <div class="map-head">
+      <div class="map-title gold lang-en">⛩ Nagano City (Zenkoji Area)</div>
+      <div class="map-title gold lang-zh">⛩ 長野市（善光寺エリア）</div>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://maps.google.com/maps?q=善光寺+長野市&z=14&t=&ie=UTF8&iwloc=&output=embed" height="260" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-links">
+      <a href="https://maps.google.com/?cid=17652590994378723118" target="_blank" class="chip">⛩ 善光寺 ↗</a>
+      <a href="https://maps.google.com/?q=36.64470,138.18868" target="_blank" class="chip">🚉 長野駅 ↗</a>
     </div>
   </div>
 
-  <!-- Tokyo -->
-  <div>
-    <div style="font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🗼 東京（秋葉原エリア）</div>
-    <iframe
-      src="https://maps.google.com/maps?q=秋葉原+東京&z=14&t=&ie=UTF8&iwloc=&output=embed"
-      width="100%" height="260" frameborder="0"
-      style="border:1px solid var(--border);border-radius:8px;display:block;"
-      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-      <a href="https://maps.google.com/?q=35.70236,139.77453" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;">🎮 秋葉原</a>
-      <a href="https://maps.google.com/?q=35.68123,139.76712" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;">🚉 東京駅</a>
-      <a href="https://maps.google.com/?q=35.76454,140.38603" target="_blank" style="font-size:11px;background:var(--tag-bg);padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;">✈️ 成田空港 NRT</a>
+  <div class="map-block">
+    <div class="map-head">
+      <div class="map-title muted lang-en">🗼 Tokyo (Akihabara Area)</div>
+      <div class="map-title muted lang-zh">🗼 東京（秋葉原エリア）</div>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://maps.google.com/maps?q=秋葉原+東京&z=14&t=&ie=UTF8&iwloc=&output=embed" height="260" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-links">
+      <a href="https://maps.google.com/?q=35.70236,139.77453" target="_blank" class="chip">🎮 秋葉原</a>
+      <a href="https://maps.google.com/?q=35.68123,139.76712" target="_blank" class="chip">🚉 東京駅</a>
+      <a href="https://maps.google.com/?q=35.76454,140.38603" target="_blank" class="chip">✈️ 成田空港 NRT</a>
     </div>
   </div>
-
-</div>
+</section>
 
 <!-- ── ITINERARY ── -->
-<div class="section">
-  <div class="section-title">📅 Day-by-Day Itinerary</div>
+<section id="itinerary">
+  <div class="sec-head lang-en"><h2>📅 Day-by-Day Itinerary</h2><div class="sec-sub">日程 · Nov 23 – Dec 7</div></div>
+  <div class="sec-head lang-zh"><h2>📅 每日行程</h2><div class="sec-sub">日程 · Nov 23 – Dec 7</div></div>
+
+  <div class="prologue lang-en">40 days, 4 countries — Melbourne → Macau → Hong Kong → Japan → Melbourne. Japan leg: Nov 23 – Dec 7, 2026.</div>
+  <div class="prologue lang-zh">40 日、4 個國家 — 墨爾本 → 澳門 → 香港 → 日本 → 墨爾本。日本段：2026 年 11 月 23 日至 12 月 7 日。</div>
+
   <div class="timeline">
 
-    <div class="day-block">
-      <div class="day-label"><div class="date">Oct 29</div><div class="weekday">Thu</div></div>
-      <div class="day-dot flight"></div>
-      <div class="day-content">
-        <div class="day-title">✈️ Melbourne → Hong Kong</div>
-        <div class="day-sub">QF29 · 11:05 dep · 17:35 arr</div>
-      </div>
+    <div class="day flight">
+      <div class="date">Oct 29 · Thu</div>
+      <h3 class="lang-en">✈️ Melbourne → Hong Kong</h3>
+      <h3 class="lang-zh">✈️ 墨爾本 → 香港</h3>
+      <div class="sub">QF29 · 11:05 dep · 17:35 arr</div>
     </div>
 
     <div class="macau-block">
-      <div class="block-title">🏠 Macau · Home Stay</div>
-      <div class="block-sub">Oct 29 – Nov 15 · ~2.5 weeks · Family time at home</div>
+      <div class="block-title lang-en">🏠 Macau · Home Stay</div>
+      <div class="block-title lang-zh">🏠 澳門 · 返屋企</div>
+      <div class="block-sub lang-en">Oct 29 – Nov 15 · ~2.5 weeks · Family time at home</div>
+      <div class="block-sub lang-zh">Oct 29 – Nov 15 · ~2.5 weeks · Family time at home</div>
     </div>
 
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 15</div><div class="weekday">Sun</div></div>
-      <div class="day-dot flight"></div>
-      <div class="day-content">
-        <div class="day-title">🚢 Macau → Hong Kong</div>
-        <div class="day-sub">Ferry · ~1 hour</div>
+    <div class="day flight">
+      <div class="date">Nov 15 · Sun</div>
+      <h3 class="lang-en">🚢 Macau → Hong Kong</h3>
+      <h3 class="lang-zh">🚢 澳門 → 香港</h3>
+      <div class="sub lang-en">Ferry · ~1 hour</div>
+      <div class="sub lang-zh">Ferry · ~1 hour</div>
+    </div>
+
+    <div class="day flight">
+      <div class="date">Nov 23 · Mon</div>
+      <h3 class="lang-en">✈️ Hong Kong → Tokyo HND</h3>
+      <h3 class="lang-zh">✈️ 香港 → 東京 HND</h3>
+      <div class="sub">UO622 · SFSP4R · 17:55 dep · 22:45 arr · Check in Tokyo hotel</div>
+      <div class="notes lang-en">⚠ Late arrival: Anshin Oyado check-in 12:00–24:00. HND arrival 22:45, reaching Akihabara by train ~00:15–00:45 — more than 30 min past check-in time may mean no entry. Confirm with the hotel before departure.</div>
+      <div class="notes lang-zh">⚠ 深夜抵達：Anshin oyado 入住 12:00–24:00，羽田 22:45 到，出關乘車到秋葉原約 00:15–00:45，超過預定時間 30 分鐘以上可能不讓入住，出發前務必先向旅館確認</div>
+    </div>
+
+    <div class="day star">
+      <div class="date">Nov 24 · Tue</div>
+      <h3 class="lang-en">🛍 Tokyo · Shopping Day</h3>
+      <h3 class="lang-zh">🛍 東京 · Shopping Day</h3>
+      <div class="sub lang-en">Ochanomizu ski gear → Ueno Ameyoko suitcase → Asakusa stroll</div>
+      <div class="sub lang-zh">御茶ノ水 ski gear → 上野アメ横 suitcase → 浅草 stroll</div>
+      <div class="notes lang-en">
+        🎿 Ochanomizu (1 stop from Akihabara): Victoria / L-Breath · Ski jacket + helmet<br>
+        🧳 Ueno Ameyoko: large suitcase (cheap, wide range)<br>
+        🟣 Shimamura (Ueno/Akihabara area): EVA Unit-01 costume · Fleece + glow-in-the-dark eyes · ~¥3,000<br>
+        ⛩ Senso-ji + Nakamise · Ueno Park · Early night
+      </div>
+      <div class="notes lang-zh">
+        🎿 御茶ノ水（秋葉原から1駅）: Victoria / L-Breath · Ski jacket + helmet<br>
+        🧳 上野アメ横: Large suitcase （安くて種類豊富）<br>
+        🟣 しまむら（上野/秋葉原周辺）: EVA初号機 着ぐるみ · Fleece + 夜光眼神 · ~¥3,000<br>
+        ⛩ 浅草寺 + 仲見世 · 上野公園 · 早めに就寝
       </div>
     </div>
 
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 23</div><div class="weekday">Mon</div></div>
-      <div class="day-dot flight"></div>
-      <div class="day-content">
-        <div class="day-title">✈️ Hong Kong → Tokyo HND</div>
-        <div class="day-sub">UO622 · SFSP4R · 17:55 dep · 22:45 arr · Check in Tokyo hotel</div>
-        <div class="day-notes">⚠ 深夜抵達：Anshin oyado 入住 12:00–24:00，羽田 22:45 到，出關乘車到秋葉原約 00:15–00:45，超過預定時間 30 分鐘以上可能不讓入住，出發前務必先向旅館確認</div>
+    <div class="day star">
+      <div class="date">Nov 25 · Wed</div>
+      <h3 class="lang-en">🚅 Tokyo → Shiga Kogen · Check In</h3>
+      <h3 class="lang-zh">🚅 東京 → 志賀高原 · Check In</h3>
+      <div class="sub lang-en">Shinkansen → Nagano → Snow Monkey → Koishiya Ryokan (17:00 check-in)</div>
+      <div class="sub lang-zh">Shinkansen → Nagano → Snow Monkey → 小石屋旅館 (17:00 入住)</div>
+      <div class="notes lang-en">12:04 🚅 Asama 611 Tokyo→Nagano (13:51 · non-reserved ¥7,920)<br>14:00 🍜 Kusabue soba (MIDORI Nagano 3F · walnut soba set ¥2,100)<br>15:32 🚃 Ltd. Exp. Snow Monkey Nagano→Yudanaka (16:17 · non-reserved ¥1,760)<br>16:17 🚌 Koishiya shuttle (booked) → 17:00 check-in<br>Dinner 🍜 Ramen Tokumi (ramen + gyoza ¥2,080)<br>Today's transport + lunch + dinner: ¥13,860</div>
+      <div class="notes lang-zh">12:04 🚅 Asama 611 東京→長野 (13:51 · 自由席 ¥7,920)<br>14:00 🍜 信州蕎麦の草笛 (MIDORI 長野 3F · くるみ蕎麦セット ¥2,100)<br>15:32 🚃 特急スノーモンキー 長野→湯田中 (16:17 · 自由席 ¥1,760)<br>16:17 🚌 小石屋旅館送迎 (予約済) → 17:00 check in<br>晚餐 🍜 ラーメン徳味 (拉麵+餃子 ¥2,080)<br>今日交通 + 午餐 + 晚餐: ¥13,860</div>
+    </div>
+
+    <div class="day ski">
+      <div class="date">Nov 26 · Thu</div>
+      <h3 class="lang-en">⛷️ Ski Day 1 · Kumanoyu Ski Area</h3>
+      <h3 class="lang-zh">⛷️ Ski Day 1 · 熊の湯スキー場</h3>
+      <div class="sub lang-en">Bus from Yudanaka · ~40–60 min each way · allow 75–90 min to the slopes</div>
+      <div class="sub lang-zh">Bus from Yudanaka · ~40–60 min each way · allow 75–90 min to the slopes</div>
+      <div class="notes lang-en">07:44 🚌 Shibu Onsen→Kumanoyu (¥1,300)<br>🎿 Lift: Kumanoyu-only 2-day pass ¥12,900 · Board rental 2 days ¥9,400<br>Lunch 🍛 Curry katsu rice ¥1,400<br>Return 16:42 bus (change at Yamanouchi, ¥1,300) → 17:33<br>Dinner 🍽️ Koishiya café: aged beef tataki ¥1,700 · Nagano wild-boar cheese cream pizza ¥1,400 (¥3,100 total)</div>
+      <div class="notes lang-zh">07:44 🚌 渋温泉→熊の湯 (¥1,300)<br>🎿 雪票：熊の湯限定2日券 ¥12,900 · 雪板租借2日 ¥9,400<br>午餐 🍛 咖喱豬扒飯 ¥1,400<br>回程 16:42 巴士（山之駅轉車，¥1,300）→ 17:33<br>晚餐 🍽️ 小石屋 café：熟成牛他他 ¥1,700 · 長野野豬芝士白汁 pizza ¥1,400（共 ¥3,100）</div>
+    </div>
+
+    <div class="day ski">
+      <div class="date">Nov 27 · Fri</div>
+      <h3 class="lang-en">⛷️ Ski Day 2 · Kumanoyu Ski Area</h3>
+      <h3 class="lang-zh">⛷️ Ski Day 2 · 熊の湯スキー場</h3>
+      <div class="sub lang-en">Full day skiing</div>
+      <div class="sub lang-zh">Full day skiing</div>
+      <div class="notes lang-en">Snow: hard, bumpy, hard to control speed<br>Snack 🍦 Kumanoyu ice cream ¥500</div>
+      <div class="notes lang-zh">雪況：硬雪、凹凸不平，較難控制速度<br>小食 🍦 熊の湯 ice cream ¥500</div>
+    </div>
+
+    <div class="day ski">
+      <div class="date">Nov 28 · Sat</div>
+      <h3 class="lang-en">🐒 Snow Monkey Park · Rainy Rest Day</h3>
+      <h3 class="lang-zh">🐒 Snow Monkey Park · 雨天休息日</h3>
+      <div class="sub lang-en">Morning: Jigokudani Monkey Park · Afternoon: baths 7 &amp; 8 of the nine-bath tour</div>
+      <div class="sub lang-zh">上午：地獄谷野猿公苑 · 下午：九湯めぐり 七・八番湯</div>
+      <div class="notes lang-en">Breakfast 🍳 Koishiya café: roast beef sandwich + cappuccino ¥1,600<br>10:00 🚌 Koishiya shuttle → Monkey Park (entry ¥800) · Walked back to Shibu Onsen (trail, no bus)<br>Lunch 🍜 Tamagawa: walnut soba (large) ¥1,290<br>Afternoon 🛁 Bath 7: Nanakuri-no-yu (the "egg-drop soup" bath) · Bath 8: Shinmei-taki-no-yu · Bath 9: Shibu Oyu — nine baths 9/9 complete ✓<br>Dinner 🍽️ Koishiya café: beer + fried squid &amp; king oyster mushroom + beef pasta ¥2,900</div>
+      <div class="notes lang-zh">早餐 🍳 小石屋 café：烤牛肉三文治＋卡布奇諾 ¥1,600<br>10:00 🚌 小石屋 shuttle → 野猿公苑（入場 ¥800）· 行返渋温泉（步道，冇搭巴士）<br>午餐 🍜 玉川本店：胡桃汁蕎麥麵大盛 ¥1,290<br>下晝 🛁 七番湯：七操の湯（蛋花湯）· 八番湯：神明滝の湯 · 九番湯：渋大湯 — 九湯 9/9 完成 ✓<br>晚餐 🍽️ 小石屋 café：啤酒＋炸魷魚鮑魚菇＋牛肉意粉 ¥2,900</div>
+    </div>
+
+    <div class="day ski">
+      <div class="date">Nov 29 · Sun</div>
+      <h3 class="lang-en">⛷️ Yokoteyama Closed → Kumanoyu · Check In Yumoto Ryokan</h3>
+      <h3 class="lang-zh">⛷️ 橫手山關閉 → 熊の湯 · Check In 湯本旅館</h3>
+      <div class="sub lang-en">Yokoteyama fully closed in the morning (wind/snow) · Switched to Kumanoyu · Yumoto Ryokan check-in (14:00)</div>
+      <div class="sub lang-zh">早上橫手山全場關閉（風雪）· 轉去熊の湯 · 湯本旅館 check in (14:00)</div>
+      <div class="notes lang-en">🎿 Kumanoyu-only 2-day pass ¥12,900 (Nov 29–30 · Kumanoyu only)</div>
+      <div class="notes lang-zh">🎿 熊の湯限定2日券 ¥12,900（11/29–30 · 熊の湯only）</div>
+    </div>
+
+    <div class="day ski">
+      <div class="date">Nov 30 · Mon</div>
+      <h3 class="lang-en">⛷️ Ski Day 5 · Kumanoyu (Day 2 of 2-Day Pass)</h3>
+      <h3 class="lang-zh">⛷️ Ski Day 5 · 熊の湯スキー場（2日券第2日）</h3>
+      <div class="sub lang-en">Kumanoyu-only 2-day pass · Sunny · Hard snow</div>
+      <div class="sub lang-zh">熊の湯限定2日券 · 天晴 · 雪硬</div>
+    </div>
+
+    <div class="day star">
+      <div class="date">Dec 1 · Tue</div>
+      <h3 class="lang-en">🏯 Check Out Yumoto → Togakushi Shrine → Nagano City</h3>
+      <h3 class="lang-zh">🏯 湯本退房 → 戶隱神社 → 長野市</h3>
+      <div class="sub lang-en">Nine baths completed 9/9 on Nov 28 · Togakushi Okusha approach · 11:50 bus</div>
+      <div class="sub lang-zh">九湯已於11/28完成9/9 · 戶隱奧社參道 · 11:50巴士</div>
+      <div class="notes lang-en">
+        09:30 Check out Yumoto Ryokan (shuttle confirmed) → 🚌 Yudanaka Station<br>
+        09:54 🚃 Nagano Dentetsu Ltd. Exp. Yukemuri → Nagano (arr ~10:39 / ¥1,760)<br>
+        🛄 Drop bags at Sotetsu (official check-in 15:00)<br>
+        🍜 Lunch from Nagano Station: Don Quijote onigiri + sandwich + drink ¥1,546<br>
+        11:50 🚌 Alpico sightseeing express, Nagano Station Zenkoji Exit bus stop 7 (across the road, in front of the Alpico office) → Togakushi Okusha entrance (arr ~12:49 · ¥2,500 · Booked 189986400 · Seat 03A)<br>
+        🚶 Okusha approach, 2 km return · 400-year cedars · ~1.5 hrs in the snow<br>
+        16:24 🚌 Okusha entrance → Nagano (arr 17:25 · ¥2,500)<br>
+        After 17:25 ✅ Check in Sotetsu Fresa Inn Nagano Zenkoji-guchi · Evening: BOOKOFF → Ramen Miso-ya dinner (large + bamboo shoots ¥1,470) → BISEN massage abandoned (no signage on the building, couldn't get in)
+      </div>
+      <div class="notes lang-zh">
+        09:30 湯本旅館退房（送迎已確認）→ 🚌 湯田中駅<br>
+        09:54 🚃 長野電鐵特急ゆけむり→長野站（約10:39 / ¥1,760）<br>
+        🛄 Sotetsu放低行李（15:00正式check-in）<br>
+        🍜 長野站買午餐：唐吉訶德 飯糰＋三文治＋飲品 ¥1,546<br>
+        11:50 🚌 Alpico觀光特急 長野站善光寺口7號站（站對面馬路 · Alpico案內所前）→戶隱奧社入口（約12:49 · ¥2,500 · 預約済 189986400 · 座位03A）<br>
+        🚶 奧社參道來回2km · 400年杉木 · 雪地行約1.5小時<br>
+        16:24 🚌 奧社入口→長野（17:25到 · ¥2,500）<br>
+        17:25後 ✅ Check in Sotetsu Fresa Inn 長野善光寺口 · 晚上 BOOKOFF → らぁめん みそ家晚餐（大盛＋筍 ¥1,470）→ BISEN按摩放棄（大廈冇招牌、入唔到）
       </div>
     </div>
 
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 24</div><div class="weekday">Tue</div></div>
-      <div class="day-dot active"></div>
-      <div class="day-content">
-        <div class="day-title">🛍 Tokyo · Shopping Day</div>
-        <div class="day-sub">御茶ノ水 ski gear → 上野アメ横 suitcase → 浅草 stroll</div>
-        <div class="day-notes">
-          🎿 御茶ノ水（秋葉原から1駅）: Victoria / L-Breath · Ski jacket + helmet<br>
-          🧳 上野アメ横: Large suitcase （安くて種類豊富）<br>
-          🟣 しまむら（上野/秋葉原周辺）: EVA初号機 着ぐるみ · Fleece + 夜光眼神 · ~¥3,000<br>
-          ⛩ 浅草寺 + 仲見世 · 上野公園 · 早めに就寝
-        </div>
+    <div class="day star">
+      <div class="date">Dec 2 · Wed</div>
+      <h3 class="lang-en">⛩ Zenkoji Day Trip</h3>
+      <h3 class="lang-zh">⛩ 善光寺 一日遊</h3>
+      <div class="sub lang-en">Morning service ~06:40 → Kaidan Meguri → Nakamise → Monzen town → Matsumoto Castle</div>
+      <div class="sub lang-zh">お朝事 ~06:40 → 戒壇巡禮 → 仲見世通り → 門前町 → 松本城</div>
+      <div class="notes lang-en">
+        05:45 up · Walk to Zenkoji morning service ~06:40 · Skipped Kaidan Meguri · Walked Nakamise<br>
+        10:00 🚃 Ltd. Exp. Shinano 8 Nagano→Matsumoto (arr 10:50 · non-reserved ¥2,430 cash · ticket machine doesn't take credit cards)<br>
+        Lunch: Takagi hot duck soba ¥1,600 + horse sashimi ¥1,900 (toji soba needs 2 people to order) · Yohashira Shrine on the way · Walked Nawate-dori<br>
+        Matsumoto Castle: paper ticket ¥1,300 bought on site (e-ticket Webket login stuck, couldn't buy) · Matsumoto City Museum + Art Museum Godzilla stamps · Art museum collection exhibition web ticket ¥700 (Kusama Yayoi, small; special exhibition ¥1,500 not worth it) · Godzilla Matsumoto 4 stamps collected, got the badge<br>
+        Dinner: Isshin (Shinshu salmon) → Rirakuru Matsumoto Fukashi massage 60 min → 20:48 🚃 Matsumoto→Nagano (arr 21:37)
+      </div>
+      <div class="notes lang-zh">
+        05:45起身 · 行去善光寺お朝事 ~06:40 · 戒壇巡禮唔去 · 仲見世通り行過<br>
+        10:00 🚃 特急しなの8號 長野→松本（10:50到 · 自由席¥2,430現金 · 售票機唔收信用卡）<br>
+        午餐：たかぎ 熱鴨蕎麥麵 ¥1,600＋馬刺身 ¥1,900（とうじそば要2人先叫得）· 四柱神社順路睇過 · 繩手通已行過<br>
+        松本城：現場紙飛 ¥1,300自己買（電子飛Webket登入卡住，買唔到）· 松本市立博物館＋美術館蓋哥斯拉印 · 美術館收藏展網票 ¥700（草間彌生，細，特別展¥1,500唔值）· 哥斯拉松本4印集齊，攞到徽章<br>
+        晚餐：一心（信州三文魚）→ りらくる松本深志店按摩60分鐘 → 20:48 🚃 松本→長野（21:37到）
       </div>
     </div>
 
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 25</div><div class="weekday">Wed</div></div>
-      <div class="day-dot active"></div>
-      <div class="day-content">
-        <div class="day-title">🚅 Tokyo → Shiga Kogen · Check In</div>
-        <div class="day-sub">Shinkansen → Nagano → Snow Monkey → 小石屋旅館 (17:00 入住)</div>
-        <div class="day-notes">12:04 🚅 Asama 611 東京→長野 (13:51 · 自由席 ¥7,920)<br>14:00 🍜 信州蕎麦の草笛 (MIDORI 長野 3F · くるみ蕎麦セット ¥2,100)<br>15:32 🚃 特急スノーモンキー 長野→湯田中 (16:17 · 自由席 ¥1,760)<br>16:17 🚌 小石屋旅館送迎 (予約済) → 17:00 check in<br>晚餐 🍜 ラーメン徳味 (拉麵+餃子 ¥2,080)<br>今日交通 + 午餐 + 晚餐: ¥13,860</div>
+    <div class="day star">
+      <div class="date">Dec 3 · Thu</div>
+      <h3 class="lang-en">🚅 Nagano → Tokyo → Ginza</h3>
+      <h3 class="lang-zh">🚅 長野 → 東京 → 銀座</h3>
+      <div class="sub lang-en">09:47 Hakutaka → Tokyo · MAPPA EXPO → Sushi Itsutsu</div>
+      <div class="sub lang-zh">09:47 はくたか → 東京 · MAPPA EXPO → 鮨 いつつ</div>
+      <div class="notes lang-en">
+        09:00 Check out Sotetsu Fresa Inn · Nagano Station: JR local ticket machines don't sell Shinkansen tickets — use the green reserved-seat machines<br>
+        09:47 🚅 Hakutaka 556 Nagano→Tokyo (arr 11:20 · non-reserved ¥7,920) · Missed the 09:30 Asama 612<br>
+        🛄 Free luggage storage at Anshin Oyado Akihabara (front desk won't store laptops)<br>
+        Lunch: Sakagura Restaurant Takara (Tokyo International Forum B1F) tonkatsu set ¥1,500 · Walked Imperial Palace Outer Gardens → Hibiya Park<br>
+        14:00 🎌 MAPPA EXPO (Yurakucho · paper ticket collected · Booking: 8950355658) · Merch after: postcards ×4 ¥1,400<br>
+        Afternoon tea: Royal pudding + lemon tea set ¥1,600<br>
+        18:00 🍣 Sushi Itsutsu, first seating (Ginza · omakase ¥12,100 · ✅ booked · arrive by 17:45)
+      </div>
+      <div class="notes lang-zh">
+        09:00 Sotetsu Fresa Inn checkout · 長野駅：JR普通售票機買唔到新幹線，要用綠色指定席售票機<br>
+        09:47 🚅 はくたか556 長野→東京（11:20到 · 自由席 ¥7,920）· 09:30 あさま612趕唔切<br>
+        🛄 秋葉原 Anshin oyado 免費寄行李（前台唔保管電腦）<br>
+        午餐：酒蔵レストラン宝（東京國際論壇B1F）とんかつ御膳 ¥1,500 · 皇居外苑→日比谷公園散步<br>
+        14:00 🎌 MAPPA EXPO（有楽町 · 紙飛已取 · Booking: 8950355658）· 展後周邊：明信片×4 ¥1,400<br>
+        下午茶：ローヤル 布甸＋檸檬茶套餐 ¥1,600<br>
+        18:00 🍣 鮨 いつつ 第一部（銀座 · おまかせ ¥12,100 · ✅ 予約済 · 17:45前到）
       </div>
     </div>
 
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 26</div><div class="weekday">Thu</div></div>
-      <div class="day-dot ski"></div>
-      <div class="day-content">
-        <div class="day-title">⛷️ Ski Day 1 · 熊の湯スキー場</div>
-        <div class="day-sub">Bus from Yudanaka · ~40–60 min each way · allow 75–90 min to the slopes</div>
-        <div class="day-notes">07:44 🚌 渋温泉→熊の湯 (¥1,300)<br>🎿 雪票：熊の湯限定2日券 ¥12,900 · 雪板租借2日 ¥9,400<br>午餐 🍛 咖喱豬扒飯 ¥1,400<br>回程 16:42 巴士（山之駅轉車，¥1,300）→ 17:33<br>晚餐 🍽️ 小石屋 café：熟成牛他他 ¥1,700 · 長野野豬芝士白汁 pizza ¥1,400（共 ¥3,100）</div>
+    <div class="day star">
+      <div class="date">Dec 4 · Fri</div>
+      <h3 class="lang-en">🎮 Akihabara Shopping Spree + 🌌 teamLab Borderless</h3>
+      <h3 class="lang-zh">🎮 秋葉原 爆買い DAY + 🌌 teamLab Borderless</h3>
+      <div class="sub lang-en">Figures · anime goods · games · electronics · teamLab Borderless in the evening</div>
+      <div class="sub lang-zh">フィギュア · アニメグッズ · ゲーム · 電子機器 · 晚上 teamLab Borderless</div>
+      <div class="notes lang-en">
+        10:00 🎮 Akihabara Electric Town START<br>
+        　　　 Figures / anime goods / games / DJI accessories etc.<br>
+        　　　 Mandarake · Yodobashi · Melonbooks · Gamers<br>
+        🛍 BicCamera AKIBA: Yuki Miku Otamatone ¥4,100 (7% coupon · paid ~¥3,813 · under ¥5,000 tax-free threshold, no refund; Loop Dream earplugs decided not to buy — using Anshin hotel's free foam earplugs)<br>
+        　　　 Don Quijote: Travelist Defender Frame 109L ¥19,999 (don't confuse with Premium Frame L ¥21,999) + eye drops + muscle tape + sake: Dassai 45 ¥3,590 + Kubota ¥5,490 + Yamazaki 12 ¥20,800 (2.14L, Australia duty-free limit 2.25L; alcohol gets tax refund only, doesn't count toward the 7% coupon)<br>
+        17:30 🚃 Akihabara → Kamiyacho (Hibiya line · ~30 min)<br>
+        18:30 🌌 teamLab Borderless (Azabudai Hills · Entrance Pass · ✅ bought ¥4,000 · 18:30–19:00 entry · bring confirmation QR code)<br>
+        ~20:30 ✨ Roppongi Keyakizaka Christmas lights + Tokyo Tower at night (lights off 22:00)<br>
+        21:30 🚃 Back to Anshin Oyado Akihabara
+      </div>
+      <div class="notes lang-zh">
+        10:00 🎮 秋葉原 電気街 START<br>
+        　　　 フィギュア / アニメグッズ / ゲーム / DJI アクセサリー etc.<br>
+        　　　 まんだらけ · ヨドバシ · メロンブックス · ゲーマーズ<br>
+        🛍 BicCamera AKIBA：雪初音Otamatone ¥4,100（7%券 · 實付~¥3,813 · 單買唔夠¥5,000免稅，冇退稅；Loop Dream耳塞已決定唔買，耳塞用Anshin酒店免費泡棉耳塞）<br>
+        　　　 唐吉訶德：Travelist Defender Frame 109L ¥19,999（唔好同Premium Frame L ¥21,999撈亂）＋眼藥水＋肌肉貼＋酒：獺祭45 ¥3,590＋久保田 ¥5,490＋山崎12年 ¥20,800（2.14L，澳洲免稅額2.25L；酒只退稅，唔計7%券）<br>
+        17:30 🚃 秋葉原 → 神谷町（日比谷線 · 約30分）<br>
+        18:30 🌌 teamLab Borderless（麻布台ヒルズ · Entrance Pass · ✅ 購入済 ¥4,000 · 18:30–19:00 入場 · 帶確認信 QR code）<br>
+        ~20:30 ✨ 六本木 Keyakizaka 聖誕燈飾 + 東京鐵塔夜景（燈 22:00 關）<br>
+        21:30 🚃 回秋葉原 Anshin oyado
       </div>
     </div>
 
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 27</div><div class="weekday">Fri</div></div>
-      <div class="day-dot ski"></div>
-      <div class="day-content">
-        <div class="day-title">⛷️ Ski Day 2 · 熊の湯スキー場</div>
-        <div class="day-sub">Full day skiing</div>
-        <div class="day-notes">雪況：硬雪、凹凸不平，較難控制速度<br>小食 🍦 熊の湯 ice cream ¥500</div>
+    <div class="day flight">
+      <div class="date">Dec 5 · Sat</div>
+      <h3 class="lang-en">🏐 Volleyball + 👟 Shibuya Shoe Shopping + 🏨 Tokyo Akihabara</h3>
+      <h3 class="lang-zh">🏐 排球 + 👟 渋谷買波鞋 + 🏨 Tokyo 秋葉原</h3>
+      <div class="sub lang-en">Tokyo Great Bears vs Hokkaido 14:05 → Yoyogi → Shibuya shoe shopping → Akihabara (stay)</div>
+      <div class="sub lang-zh">東京グレートベアーズ vs 北海道 14:05 → 代々木 → 渋谷買波鞋 → 秋葉原（住宿）</div>
+      <div class="notes lang-en">
+        14:05 🏐 Tokyo Great Bears vs Voreas Hokkaido (Yoyogi National Gymnasium No. 1)<br>
+        ~16:30 Match ends<br>
+        17:00 👟 Shibuya shoe shopping (one stop from Yoyogi): Super Sports Xebio Shibuya Koen-dori (Udagawacho 19-3) · GALLERY·2 Shibuya (Udagawacho 36-10, volleyball specialist, discounted shoes) · Mizuno Shop Shibuya Parco 5F<br>
+        Mizuno Wave Lightning Z8 (26.5 cm): Xebio MID ¥12,300 (30% off) · official site low-cut ¥16,500 · Wave Momentum Pro ¥9,471<br>
+        ⚠ Call ahead to confirm 26.5 cm stock (Xebio Shibuya: 03-5456-6170)<br>
+        19:30 🚃 Shibuya → Akihabara<br>
+        Evening 🏨 Anshin Oyado Akihabara dinner · sleep<br>
+        ⚠ Dec 6 08:00 UO857: first Skyliner 05:25 from Nippori, arrives Narita T2 06:01 — enough time, no need to stay near Narita the night before (see Dec 6)
+      </div>
+      <div class="notes lang-zh">
+        14:05 🏐 東京グレートベアーズ vs ヴォレアス北海道（国立代々木第一体育館）<br>
+        〜16:30 試合終了<br>
+        17:00 👟 渋谷 買波鞋（代々木→渋谷一個站）：Super Sports Xebio 渋谷公園通り店（宇田川町19-3）· GALLERY・2 渋谷店（宇田川町36-10，排球專門店，有特價鞋）· Mizuno Shop 渋谷Parco 5F<br>
+        Mizuno Wave Lightning Z8（26.5cm）：Xebio MID ¥12,300（30% off）· 官網低筒 ¥16,500 · Wave Momentum Pro ¥9,471<br>
+        ⚠ 去之前打電話確認26.5cm有冇貨（Xebio 渋谷：03-5456-6170）<br>
+        19:30 🚃 渋谷 → 秋葉原<br>
+        夜 🏨 秋葉原 Anshin oyado 晚餐 · 就寝<br>
+        ⚠ 12/6 08:00 UO857：新首班Skyliner 05:25日暮里發，06:01到成田T2，時間夠，唔使前一晚住成田（詳見Dec 6）
       </div>
     </div>
 
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 28</div><div class="weekday">Sat</div></div>
-      <div class="day-dot ski"></div>
-      <div class="day-content">
-        <div class="day-title">🐒 Snow Monkey Park · 雨天休息日</div>
-        <div class="day-sub">上午：地獄谷野猿公苑 · 下午：九湯めぐり 七・八番湯</div>
-        <div class="day-notes">早餐 🍳 小石屋 café：烤牛肉三文治＋卡布奇諾 ¥1,600<br>10:00 🚌 小石屋 shuttle → 野猿公苑（入場 ¥800）· 行返渋温泉（步道，冇搭巴士）<br>午餐 🍜 玉川本店：胡桃汁蕎麥麵大盛 ¥1,290<br>下晝 🛁 七番湯：七操の湯（蛋花湯）· 八番湯：神明滝の湯 · 九番湯：渋大湯 — 九湯 9/9 完成 ✓<br>晚餐 🍽️ 小石屋 café：啤酒＋炸魷魚鮑魚菇＋牛肉意粉 ¥2,900</div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 29</div><div class="weekday">Sun</div></div>
-      <div class="day-dot ski"></div>
-      <div class="day-content">
-        <div class="day-title">⛷️ 橫手山關閉 → 熊の湯 · Check In 湯本旅館</div>
-        <div class="day-sub">早上橫手山全場關閉（風雪）· 轉去熊の湯 · 湯本旅館 check in (14:00)</div>
-        <div class="day-notes">🎿 熊の湯限定2日券 ¥12,900（11/29–30 · 熊の湯only）</div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-label"><div class="date">Nov 30</div><div class="weekday">Mon</div></div>
-      <div class="day-dot ski"></div>
-      <div class="day-content">
-        <div class="day-title">⛷️ Ski Day 5 · 熊の湯スキー場（2日券第2日）</div>
-        <div class="day-sub">熊の湯限定2日券 · 天晴 · 雪硬</div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-label"><div class="date">Dec 1</div><div class="weekday">Tue</div></div>
-      <div class="day-dot active"></div>
-      <div class="day-content">
-        <div class="day-title">🏯 湯本退房 → 戶隱神社 → 長野市</div>
-        <div class="day-sub">九湯已於11/28完成9/9 · 戶隱奧社參道 · 11:50巴士</div>
-        <div class="day-notes">
-          09:30 湯本旅館退房（送迎已確認）→ 🚌 湯田中駅<br>
-          09:54 🚃 長野電鐵特急ゆけむり→長野站（約10:39 / ¥1,760）<br>
-          🛄 Sotetsu放低行李（15:00正式check-in）<br>
-          🍜 長野站買午餐：唐吉訶德 飯糰＋三文治＋飲品 ¥1,546<br>
-          11:50 🚌 Alpico觀光特急 長野站善光寺口7號站（站對面馬路 · Alpico案內所前）→戶隱奧社入口（約12:49 · ¥2,500 · 預約済 189986400 · 座位03A）<br>
-          🚶 奧社參道來回2km · 400年杉木 · 雪地行約1.5小時<br>
-          16:24 🚌 奧社入口→長野（17:25到 · ¥2,500）<br>
-          17:25後 ✅ Check in Sotetsu Fresa Inn 長野善光寺口 · 晚上 BOOKOFF → らぁめん みそ家晚餐（大盛＋筍 ¥1,470）→ BISEN按摩放棄（大廈冇招牌、入唔到）
-        </div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-label"><div class="date">Dec 2</div><div class="weekday">Wed</div></div>
-      <div class="day-dot active"></div>
-      <div class="day-content">
-        <div class="day-title">⛩ 善光寺 一日遊</div>
-        <div class="day-sub">お朝事 ~06:40 → 戒壇巡禮 → 仲見世通り → 門前町 → 松本城</div>
-        <div class="day-notes">
-          05:45起身 · 行去善光寺お朝事 ~06:40 · 戒壇巡禮唔去 · 仲見世通り行過<br>
-          10:00 🚃 特急しなの8號 長野→松本（10:50到 · 自由席¥2,430現金 · 售票機唔收信用卡）<br>
-          午餐：たかぎ 熱鴨蕎麥麵 ¥1,600＋馬刺身 ¥1,900（とうじそば要2人先叫得）· 四柱神社順路睇過 · 繩手通已行過<br>
-          松本城：現場紙飛 ¥1,300自己買（電子飛Webket登入卡住，買唔到）· 松本市立博物館＋美術館蓋哥斯拉印 · 美術館收藏展網票 ¥700（草間彌生，細，特別展¥1,500唔值）· 哥斯拉松本4印集齊，攞到徽章<br>
-          晚餐：一心（信州三文魚）→ りらくる松本深志店按摩60分鐘 → 20:48 🚃 松本→長野（21:37到）
-        </div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-label"><div class="date">Dec 3</div><div class="weekday">Thu</div></div>
-      <div class="day-dot active"></div>
-      <div class="day-content">
-        <div class="day-title">🚅 長野 → 東京 → 銀座</div>
-        <div class="day-sub">09:47 はくたか → 東京 · MAPPA EXPO → 鮨 いつつ</div>
-        <div class="day-notes">
-          09:00 Sotetsu Fresa Inn checkout · 長野駅：JR普通售票機買唔到新幹線，要用綠色指定席售票機<br>
-          09:47 🚅 はくたか556 長野→東京（11:20到 · 自由席 ¥7,920）· 09:30 あさま612趕唔切<br>
-          🛄 秋葉原 Anshin oyado 免費寄行李（前台唔保管電腦）<br>
-          午餐：酒蔵レストラン宝（東京國際論壇B1F）とんかつ御膳 ¥1,500 · 皇居外苑→日比谷公園散步<br>
-          14:00 🎌 MAPPA EXPO（有楽町 · 紙飛已取 · Booking: 8950355658）· 展後周邊：明信片×4 ¥1,400<br>
-          下午茶：ローヤル 布甸＋檸檬茶套餐 ¥1,600<br>
-          18:00 🍣 鮨 いつつ 第一部（銀座 · おまかせ ¥12,100 · ✅ 予約済 · 17:45前到）
-        </div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-label"><div class="date">Dec 4</div><div class="weekday">Fri</div></div>
-      <div class="day-dot active"></div>
-      <div class="day-content">
-        <div class="day-title">🎮 秋葉原 爆買い DAY + 🌌 teamLab Borderless</div>
-        <div class="day-sub">フィギュア · アニメグッズ · ゲーム · 電子機器 · 晚上 teamLab Borderless</div>
-        <div class="day-notes">
-          10:00 🎮 秋葉原 電気街 START<br>
-          　　　 フィギュア / アニメグッズ / ゲーム / DJI アクセサリー etc.<br>
-          　　　 まんだらけ · ヨドバシ · メロンブックス · ゲーマーズ<br>
-          🛍 BicCamera AKIBA：雪初音Otamatone ¥4,100（7%券 · 實付~¥3,813 · 單買唔夠¥5,000免稅，冇退稅；Loop Dream耳塞已決定唔買，耳塞用Anshin酒店免費泡棉耳塞）<br>
-          　　　 唐吉訶德：Travelist Defender Frame 109L ¥19,999（唔好同Premium Frame L ¥21,999撈亂）＋眼藥水＋肌肉貼＋酒：獺祭45 ¥3,590＋久保田 ¥5,490＋山崎12年 ¥20,800（2.14L，澳洲免稅額2.25L；酒只退稅，唔計7%券）<br>
-          17:30 🚃 秋葉原 → 神谷町（日比谷線 · 約30分）<br>
-          18:30 🌌 teamLab Borderless（麻布台ヒルズ · Entrance Pass · ✅ 購入済 ¥4,000 · 18:30–19:00 入場 · 帶確認信 QR code）<br>
-          ~20:30 ✨ 六本木 Keyakizaka 聖誕燈飾 + 東京鐵塔夜景（燈 22:00 關）<br>
-          21:30 🚃 回秋葉原 Anshin oyado
-        </div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-label"><div class="date">Dec 5</div><div class="weekday">Sat</div></div>
-      <div class="day-dot flight"></div>
-      <div class="day-content">
-        <div class="day-title">🏐 排球 + 👟 渋谷買波鞋 + 🏨 Tokyo 秋葉原</div>
-        <div class="day-sub">東京グレートベアーズ vs 北海道 14:05 → 代々木 → 渋谷買波鞋 → 秋葉原（住宿）</div>
-        <div class="day-notes">
-          14:05 🏐 東京グレートベアーズ vs ヴォレアス北海道（国立代々木第一体育館）<br>
-          〜16:30 試合終了<br>
-          17:00 👟 渋谷 買波鞋（代々木→渋谷一個站）：Super Sports Xebio 渋谷公園通り店（宇田川町19-3）· GALLERY・2 渋谷店（宇田川町36-10，排球專門店，有特價鞋）· Mizuno Shop 渋谷Parco 5F<br>
-          Mizuno Wave Lightning Z8（26.5cm）：Xebio MID ¥12,300（30% off）· 官網低筒 ¥16,500 · Wave Momentum Pro ¥9,471<br>
-          ⚠ 去之前打電話確認26.5cm有冇貨（Xebio 渋谷：03-5456-6170）<br>
-          19:30 🚃 渋谷 → 秋葉原<br>
-          夜 🏨 秋葉原 Anshin oyado 晚餐 · 就寝<br>
-          ⚠ 12/6 08:00 UO857：新首班Skyliner 05:25日暮里發，06:01到成田T2，時間夠，唔使前一晚住成田（詳見Dec 6）
-        </div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-label"><div class="date">Dec 6</div><div class="weekday">Sun</div></div>
-      <div class="day-dot flight"></div>
-      <div class="day-content">
-        <div class="day-title">✈️ Tokyo NRT → Hong Kong → Melbourne</div>
-        <div class="day-sub">NRT 09:09 → HKG 12:46 · QF30 20:21 dep → MEL 08:16+1 · Home!</div>
-        <div class="day-notes">04:50 🏨 Anshin oyado checkout · 04:50 🚃 山手線 秋葉原→日暮里（04:58着 · 2號月台）<br>
-          05:25 🚅 スカイライナー1号 日暮里→成田空港第2ビル（06:01着 · ¥2,580 · 全席指定，網上預先買飛 ¥2,310 · Face Check in Go 北口Gate A）<br>
-          06:01 ✈️ 成田T2着 → 海關退稅kiosk驗證 ✓（Victoria ¥552 · Switch ¥1,876 · Anker ~¥653 · Donki ¥11,357）→ HK Express check-in＋22kg行李寄艙 06:39<br>
-          09:09 ✈️ UO857 NRT → HKG 12:46（Gate 91 · 遲 ~16 分鐘）· QF30 20:21 dep → MEL 08:16+1（Gate 7 → Gate 12 · 遲 ~24 分鐘）<br>
-          ~7h in HKG · Fortress Citygate 取小米手環10 ✓ · S1巴士來回 · Kyra lounge · QF30 Gate 7</div>
-      </div>
+    <div class="day flight">
+      <div class="date">Dec 6 · Sun</div>
+      <h3 class="lang-en">✈️ Tokyo NRT → Hong Kong → Melbourne</h3>
+      <h3 class="lang-zh">✈️ Tokyo NRT → Hong Kong → Melbourne</h3>
+      <div class="sub">NRT 09:09 → HKG 12:46 · QF30 20:21 dep → MEL 08:16+1 · Home!</div>
+      <div class="notes lang-en">04:50 🏨 Anshin Oyado checkout · 04:50 🚃 Yamanote Line Akihabara→Nippori (arr 04:58 · Platform 2)<br>
+        05:25 🚅 Skyliner No. 1 Nippori→Narita Airport Terminal 2 (arr 06:01 · ¥2,580 · all reserved, e-ticket bought online ¥2,310 · Face Check-in Go, North Exit Gate A)<br>
+        06:01 ✈️ Arrive Narita T2 → customs tax-refund kiosk validation ✓ (Victoria ¥552 · Switch ¥1,876 · Anker ~¥653 · Donki ¥11,357) → HK Express check-in + 22 kg checked bag 06:39<br>
+        09:09 ✈️ UO857 NRT → HKG 12:46 (Gate 91 · ~16 min late) · QF30 20:21 dep → MEL 08:16+1 (Gate 7 → Gate 12 · ~24 min late)<br>
+        ~7h in HKG · Fortress Citygate picked up Xiaomi Band 10 ✓ · S1 bus return · Kyra lounge · QF30 Gate 7</div>
+      <div class="notes lang-zh">04:50 🏨 Anshin oyado checkout · 04:50 🚃 山手線 秋葉原→日暮里（04:58着 · 2號月台）<br>
+        05:25 🚅 スカイライナー1号 日暮里→成田空港第2ビル（06:01着 · ¥2,580 · 全席指定，網上預先買飛 ¥2,310 · Face Check in Go 北口Gate A）<br>
+        06:01 ✈️ 成田T2着 → 海關退稅kiosk驗證 ✓（Victoria ¥552 · Switch ¥1,876 · Anker ~¥653 · Donki ¥11,357）→ HK Express check-in＋22kg行李寄艙 06:39<br>
+        09:09 ✈️ UO857 NRT → HKG 12:46（Gate 91 · 遲 ~16 分鐘）· QF30 20:21 dep → MEL 08:16+1（Gate 7 → Gate 12 · 遲 ~24 分鐘）<br>
+        ~7h in HKG · Fortress Citygate 取小米手環10 ✓ · S1巴士來回 · Kyra lounge · QF30 Gate 7</div>
     </div>
 
   </div>
-</div>
+</section>
 
-<!-- ── COSTS ── -->
-<div class="section">
-  <div class="section-title">💴 Budget Summary</div>
-  <div class="budget-sub">✈ Flights 機票</div>
-  <table class="costs-table">
-    <thead>
-      <tr>
-        <th>Item</th>
-        <th>Details</th>
-        <th class="amount">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="label">✈ Qantas MEL ↔ HKG</td>
-        <td class="note">QF29 + QF30 · Ref: EYPCJS · Paid via PayPal</td>
-        <td class="amount">AUD $1,224.42 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">✈ HK Express (Both Legs)</td>
-        <td class="note">UO622 + UO857 · Ref: SFSP4R · Paid via Visa</td>
-        <td class="amount">HKD $3,036 ✓</td>
-      </tr>
-      <tr class="total">
-        <td colspan="3">
-          <div class="total-inner"><span class="total-label">小計 Subtotal</span><span class="total-values"><span>≈ AUD $1,813</span></span></div>
-          <div class="total-note">原幣：AUD $1,224.42 + HKD $3,036 · ✓ = Confirmed · 新幹線＋Skyliner 只計入 Transport 一節</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+<!-- ── BUDGET ── -->
+<section id="budget">
+  <div class="sec-head lang-en"><h2>💴 Budget Overview</h2><div class="sec-sub">予算 · ≈ AUD $7,509 total</div></div>
+  <div class="sec-head lang-zh"><h2>💴 預算總覽</h2><div class="sec-sub">予算 · 全程總計 ≈ AUD $7,509</div></div>
 
-  <div class="budget-sub">🏯 Hotels</div>
-  <table class="costs-table">
-    <thead>
-      <tr>
-        <th>Item</th>
-        <th>Details</th>
-        <th class="amount">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="label">🏯 Anshin oyado 秋葉原 (Nov)</td>
-        <td class="note">2 nights · Nov 23–25 · Men capsule + breakfast · Agoda #2053497626</td>
-        <td class="amount">AUD $112 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🏯 小石屋旅館</td>
-        <td class="note">4 nights · Nov 25–29 · Breakfast · じゃらん</td>
-        <td class="amount">¥28,000 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🛁 湯本旅館</td>
-        <td class="note">2 nights · Nov 29–Dec 1 · Breakfast · Paid online 27 Nov (card) · 入湯税 ¥700 paid at checkout</td>
-        <td class="amount">¥47,000 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🏨 Sotetsu Fresa Inn 長野</td>
-        <td class="note">2 nights · Dec 1–3 · Paid 28 Nov via Agoda app (card ••0322) · 宿泊税 ¥400 paid at check-in Dec 1</td>
-        <td class="amount">AUD 146.84 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🏯 Anshin oyado 秋葉原 (Dec)</td>
-        <td class="note">3 nights · Dec 3–6 · Men capsule (lower bunk) + breakfast · Paid 28 Nov · Agoda #2053501301</td>
-        <td class="amount">AUD 182.16 ✓</td>
-      </tr>
-      <tr class="total">
-        <td colspan="3">
-          <div class="total-inner"><span class="total-label">小計 Subtotal</span><span class="total-values"><span>≈ AUD $1,150</span></span></div>
-          <div class="total-note">原幣：AUD $441.00 + ¥75,000 · ✓ = Confirmed</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="bar-row"><div class="bar-label lang-en">✈ Flights</div><div class="bar-label lang-zh">✈ 機票</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-amt">≈ AUD $1,813</div></div>
+  <div class="bar-row"><div class="bar-label lang-en">🛍️ Shopping</div><div class="bar-label lang-zh">🛍️ 購物</div><div class="bar-track"><div class="bar-fill hot" style="width:99%"></div></div><div class="bar-amt">≈ AUD $1,799</div></div>
+  <div class="bar-row"><div class="bar-label lang-en">🎒 Activities</div><div class="bar-label lang-zh">🎒 活動</div><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><div class="bar-amt">≈ AUD $1,683</div></div>
+  <div class="bar-row"><div class="bar-label lang-en">🏯 Hotels</div><div class="bar-label lang-zh">🏯 住宿</div><div class="bar-track"><div class="bar-fill" style="width:63%"></div></div><div class="bar-amt">≈ AUD $1,150</div></div>
+  <div class="bar-row"><div class="bar-label lang-en">🍽️ Food</div><div class="bar-label lang-zh">🍽️ 飲食</div><div class="bar-track"><div class="bar-fill" style="width:37%"></div></div><div class="bar-amt">≈ AUD $670</div></div>
+  <div class="bar-row"><div class="bar-label lang-en">🚆 Transport</div><div class="bar-label lang-zh">🚆 交通</div><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><div class="bar-amt">≈ AUD $394</div></div>
 
-  <div class="budget-sub">🎒 Activities, Gear &amp; Insurance</div>
-  <table class="costs-table">
-    <thead>
-      <tr>
-        <th>Item</th>
-        <th>Details</th>
-        <th class="amount">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="label">📷 DJI Osmo 360 II Adventure</td>
-        <td class="note">Camera + 4 batteries + selfie stick · DJI AU · TRS 退稅 −AUD $98.09（GST）</td>
-        <td class="amount">AUD $980.91 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎿 志賀高原 Lift Ticket + 雪板租借</td>
-        <td class="note">Nov 26–27 · 熊の湯限定2日券 ¥12,900 · 雪板租借2日 ¥9,400</td>
-        <td class="amount">¥22,300 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎿 熊の湯限定2日券</td>
-        <td class="note">Nov 29–30 · 熊の湯only · 橫手山11/29關閉後轉去熊の湯</td>
-        <td class="amount">¥12,900 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎿 雪板租借</td>
-        <td class="note">Nov 29–30 · 熊の湯2日 · Swallow</td>
-        <td class="amount">¥9,400 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🏐 排球 東京グレートベアーズ</td>
-        <td class="note">Dec 5 · 14:05 · S2C 3列13番 · 注文ID 36061082</td>
-        <td class="amount">¥4,830 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎌 MAPPA EXPO 入場券（券A）</td>
-        <td class="note">Dec 3 14:00 entry · 有楽町 · チェンソーマン レゼ篇 · pickup by 12/3 23:59 · Booking #8950355658</td>
-        <td class="amount">¥4,495 ✓</td>
-      </tr>
-      <tr><td class="label">Bupa Travel Insurance</td><td class="note">International Plus + Snowsports · bought 19 Nov · cover from 23 Nov (to confirm with Bupa)</td><td class="amount">AUD $192.80 ✓</td></tr>
-      <tr class="total">
-        <td colspan="3">
-          <div class="total-inner"><span class="total-label">小計 Subtotal</span><span class="total-values"><span>≈ AUD $1,683</span></span></div>
-          <div class="total-note">原幣：AUD $1,173.71 + ¥53,925 · ✓ = Confirmed · DJI 已扣 TRS 退稅 AUD $98.09 · 雪具已計入 Shopping 明細；鮨いつつ晚餐實付 ¥13,860 已計入 Food · Food &amp; local transport in separate sections below</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+  <!-- Flights ledger -->
+  <details class="ledger lang-en">
+    <summary><span>✈ Flights</span><span class="sub">≈ AUD $1,813</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">✈ Qantas MEL ↔ HKG</div><div class="l-note">QF29 + QF30 · Ref: EYPCJS · Paid via PayPal</div></div><div class="amt">AUD $1,224.42 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">✈ HK Express (Both Legs)</div><div class="l-note">UO622 + UO857 · Ref: SFSP4R · Paid via Visa</div></div><div class="amt">HKD $3,036 ✓</div></div>
+      <div class="lrow total"><div class="l-name">Subtotal</div><div class="amt">≈ AUD $1,813</div></div>
+    </div>
+    <div class="ledger-note">Original currencies: AUD $1,224.42 + HKD $3,036 · ✓ = Confirmed · Shinkansen + Skyliner counted only under Transport</div>
+  </details>
+  <details class="ledger lang-zh">
+    <summary><span>✈ 機票</span><span class="sub">≈ AUD $1,813</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">✈ Qantas MEL ↔ HKG</div><div class="l-note">QF29 + QF30 · Ref: EYPCJS · Paid via PayPal</div></div><div class="amt">AUD $1,224.42 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">✈ HK Express (Both Legs)</div><div class="l-note">UO622 + UO857 · Ref: SFSP4R · Paid via Visa</div></div><div class="amt">HKD $3,036 ✓</div></div>
+      <div class="lrow total"><div class="l-name">小計 Subtotal</div><div class="amt">≈ AUD $1,813</div></div>
+    </div>
+    <div class="ledger-note">原幣：AUD $1,224.42 + HKD $3,036 · ✓ = Confirmed · 新幹線＋Skyliner 只計入 Transport 一節</div>
+  </details>
 
-<!-- ── TRANSPORT ── -->
-<div class="section">
-  <div class="section-title">🚆 Transport &amp; Travel 交通開支</div>
-  <table class="costs-table">
-    <thead>
-      <tr>
-        <th>Date</th>
-        <th>Route</th>
-        <th class="amount">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="label">Nov 23 (Sun)</td>
-        <td class="note">羽田→秋葉原 · 單軌＋山手線</td>
-        <td class="amount">約¥700 est.</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 25 (Tue)</td>
-        <td class="note">新幹線 東京→長野 · Asama 611 · 12:04→13:51 · 自由席</td>
-        <td class="amount">¥7,920 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 25 (Tue)</td>
-        <td class="note">長野電鐵 長野→湯田中 · スノーモンキー 15:32→16:17</td>
-        <td class="amount">¥1,760 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 26 (Thu)</td>
-        <td class="note">渋温泉↔熊の湯 · 巴士來回 07:44去／16:42返</td>
-        <td class="amount">¥2,600 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 27 (Fri)</td>
-        <td class="note">渋温泉↔熊の湯 · 巴士來回</td>
-        <td class="amount">¥2,600 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 29 (Sun)</td>
-        <td class="note">渋温泉↔熊の湯 · 去程司機免車費 ¥0＋回程 ¥1,300</td>
-        <td class="amount">¥1,300 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 30 (Mon)</td>
-        <td class="note">渋温泉↔熊の湯 · 巴士來回 08:34去（經山の駅）</td>
-        <td class="amount">¥2,600 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 1 (Tue)</td>
-        <td class="note">長野電鐵 湯田中→長野 · 09:54發</td>
-        <td class="amount">¥1,760 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 1 (Tue)</td>
-        <td class="note">戸隠巴士來回 · 長野站 11:50去／16:24返 · 予約制</td>
-        <td class="amount">¥5,000 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 2 (Wed)</td>
-        <td class="note">特急しなの 長野→松本 · 10:00發 自由席</td>
-        <td class="amount">¥2,430 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 2 (Wed)</td>
-        <td class="note">快速 松本→長野 · 20:04→21:07</td>
-        <td class="amount">¥1,221 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 3 (Thu)</td>
-        <td class="note">新幹線 長野→東京 · はくたか 09:47→11:20 自由席 · 東京→秋葉原同票 ¥0</td>
-        <td class="amount">¥7,920 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 3 (Thu)</td>
-        <td class="note">東京市內 · 秋葉原↔有樂町／銀座 山手線</td>
-        <td class="amount">約¥350 est.</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 4 (Fri)</td>
-        <td class="note">東京市內 · 秋葉原→淡路町→神谷町 ¥178＋六本木→秋葉原 日比谷線</td>
-        <td class="amount">約¥400 est.</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 5 (Sat)</td>
-        <td class="note">東京市內 · 秋葉原→代代木→澀谷→秋葉原（預計）</td>
-        <td class="amount">約¥600 est.</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 6 (Sun)</td>
-        <td class="note">成田去程 · 山手線 秋葉原→日暮里 約¥200＋Skyliner 日暮里→成田T2 ¥2,310（已付）</td>
-        <td class="amount">約¥2,510</td>
-      </tr>
-      <tr class="total">
-        <td colspan="3">
-          <div class="total-inner"><span class="total-label">合計（已知＋預計）</span><span class="total-values"><span>≈ AUD $394</span></span></div>
-          <div class="total-note">原幣：約¥41,700 · ✓ = Confirmed · est. = Estimate · 市內地鐵為略估</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+  <!-- Hotels ledger -->
+  <details class="ledger lang-en">
+    <summary><span>🏯 Hotels</span><span class="sub">≈ AUD $1,150</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">🏯 Anshin Oyado Akihabara (Nov)</div><div class="l-note">2 nights · Nov 23–25 · Men capsule + breakfast · Agoda #2053497626</div></div><div class="amt">AUD $112 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🏯 Koishiya Ryokan</div><div class="l-note">4 nights · Nov 25–29 · Breakfast · Jalan</div></div><div class="amt">¥28,000 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🛁 Yumoto Ryokan</div><div class="l-note">2 nights · Nov 29–Dec 1 · Breakfast · Paid online 27 Nov (card) · Bath tax ¥700 paid at checkout</div></div><div class="amt">¥47,000 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🏨 Sotetsu Fresa Inn Nagano</div><div class="l-note">2 nights · Dec 1–3 · Paid 28 Nov via Agoda app (card ••0322) · Accommodation tax ¥400 paid at check-in Dec 1</div></div><div class="amt">AUD 146.84 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🏯 Anshin Oyado Akihabara (Dec)</div><div class="l-note">3 nights · Dec 3–6 · Men capsule (lower bunk) + breakfast · Paid 28 Nov · Agoda #2053501301</div></div><div class="amt">AUD 182.16 ✓</div></div>
+      <div class="lrow total"><div class="l-name">Subtotal</div><div class="amt">≈ AUD $1,150</div></div>
+    </div>
+    <div class="ledger-note">Original currencies: AUD $441.00 + ¥75,000 · ✓ = Confirmed</div>
+  </details>
+  <details class="ledger lang-zh">
+    <summary><span>🏯 住宿</span><span class="sub">≈ AUD $1,150</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">🏯 Anshin oyado 秋葉原 (Nov)</div><div class="l-note">2 nights · Nov 23–25 · Men capsule + breakfast · Agoda #2053497626</div></div><div class="amt">AUD $112 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🏯 小石屋旅館</div><div class="l-note">4 nights · Nov 25–29 · Breakfast · じゃらん</div></div><div class="amt">¥28,000 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🛁 湯本旅館</div><div class="l-note">2 nights · Nov 29–Dec 1 · Breakfast · Paid online 27 Nov (card) · 入湯税 ¥700 paid at checkout</div></div><div class="amt">¥47,000 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🏨 Sotetsu Fresa Inn 長野</div><div class="l-note">2 nights · Dec 1–3 · Paid 28 Nov via Agoda app (card ••0322) · 宿泊税 ¥400 paid at check-in Dec 1</div></div><div class="amt">AUD 146.84 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🏯 Anshin oyado 秋葉原 (Dec)</div><div class="l-note">3 nights · Dec 3–6 · Men capsule (lower bunk) + breakfast · Paid 28 Nov · Agoda #2053501301</div></div><div class="amt">AUD 182.16 ✓</div></div>
+      <div class="lrow total"><div class="l-name">小計 Subtotal</div><div class="amt">≈ AUD $1,150</div></div>
+    </div>
+    <div class="ledger-note">原幣：AUD $441.00 + ¥75,000 · ✓ = Confirmed</div>
+  </details>
 
-<!-- ── FOOD ── -->
-<div class="section">
-  <div class="section-title">🍽️ Food &amp; Dining 飲食開支</div>
-  <table class="costs-table">
-    <thead>
-      <tr>
-        <th>Date</th>
-        <th>Meals</th>
-        <th class="amount">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="label">Nov 23 (Mon)</td>
-        <td class="note">宵夜：吉野家 牛肉涮涮鍋</td>
-        <td class="amount">¥1,126</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 24 (Tue)</td>
-        <td class="note">早餐：安心宿免費 · 午餐：肉の万世 牛扒 180g · 晚餐：安心宿免費</td>
-        <td class="amount">¥3,289</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 25 (Wed)</td>
-        <td class="note">早餐：安心宿免費 · 午餐：草笛套餐（胡桃蕎麥） · 晚餐：德味 拉麵＋餃子</td>
-        <td class="amount">¥4,180</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 26 (Thu)</td>
-        <td class="note">午餐：熊の湯 咖喱豬扒飯 · 晚餐：小石屋café 熟成牛他他＋野豬芝士白汁pizza</td>
-        <td class="amount">¥4,500</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 27 (Fri)</td>
-        <td class="note">早餐：熊の湯 咖喱豬扒飯 ¥1,400 · 小食：熊の湯雪糕 ¥500 · 晚餐：即食（野菜包 ¥500＋墨魚丸 ¥500＋吉野家牛肉麵 ¥600）</td>
-        <td class="amount">¥3,500</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 28 (Sat)</td>
-        <td class="note">早餐：小石屋café 烤牛肉三文治＋卡布奇諾 ¥1,600 · 午餐：玉川 胡桃汁蕎麥麵大盛 ¥1,290 · 小食：溫泉包＋橘子包 ¥580 · 晚餐：小石屋café 啤酒＋炸物＋牛肉意粉 ¥2,900</td>
-        <td class="amount">¥6,370</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 29 (Sun)</td>
-        <td class="note">早餐：橘子包（28號已計）¥0 · 午餐：熊の湯 叉燒拉麵 ¥1,300 · 小食：JFC炸雞 ¥600 · 晚餐：玉川 鴨蕎麥麵大盛 ¥1,290</td>
-        <td class="amount">¥3,190</td>
-      </tr>
-      <tr>
-        <td class="label">Nov 30 (Mon)</td>
-        <td class="note">早餐：湯本（包）¥0 · 午餐：熊の湯 咖喱豬扒飯 ¥1,400 · 晚餐：居酒屋ちょっくん おまかせ＋餃子＋芋燒酎 ¥2,800</td>
-        <td class="amount">¥4,200</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 1 (Tue)</td>
-        <td class="note">午餐：唐吉訶德長野站前店 飯糰＋三文治＋飲品 ¥1,546 · 下午茶：戸隠奥社 蕎麥糰子＋蕎麥啤酒＋鯉燒 ¥1,330 · 晚餐：らぁめん みそ家 味噌叉燒麵大盛＋筍 ¥1,470</td>
-        <td class="amount">¥4,346</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 2 (Wed)</td>
-        <td class="note">早餐：竹風堂 栗粒あんどら焼山 ¥280 · 午餐：たかぎ 熱鴨蕎麥麵 ¥1,600＋馬刺身 ¥1,900 · 晚餐：一心 信州三文魚＋岩魚＋飯團×2＋大生啤 ¥4,500（隔籬夫婦請清酒）</td>
-        <td class="amount">¥8,280</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 3 (Thu)</td>
-        <td class="note">午餐：酒蔵レストラン宝 とんかつ御膳 ¥1,500（沙律免費加一次） · 下午茶：ローヤル 布甸＋檸檬茶套餐 ¥1,600 · 晚餐：鮨いつつ おまかせ＋啤酒＋梅酒 ¥13,860</td>
-        <td class="amount">¥16,960</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 4 (Fri)</td>
-        <td class="note">午餐：昭和食堂 體力丼（特大） ¥1,780 · 小食：FamilyMart 三矢飲品＋Coolish ¥268 · 晚餐：筋肉食堂 和牛菲力150g＋蒜蓉飯＋蛋白特飲 ¥7,458</td>
-        <td class="amount">¥9,506</td>
-      </tr>
-      <tr>
-        <td class="label">Dec 5 (Sat)</td>
-        <td class="note">午餐：無 · 晚餐：大戸屋渋谷道玄坂店 M35 炭烤花鱼定食＋大盛五谷飯＋雞肉雜菜湯 ¥1,480</td>
-        <td class="amount">¥1,480</td>
-      </tr>
-      <tr class="total">
-        <td colspan="3">
-          <div class="total-inner"><span class="total-label">合計（已知）</span><span class="total-values"><span>≈ AUD $670</span></span></div>
-          <div class="total-note">原幣：¥70,927 · 12月5日已計晚餐</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+  <!-- Activities ledger -->
+  <details class="ledger lang-en">
+    <summary><span>🎒 Activities, Gear &amp; Insurance</span><span class="sub">≈ AUD $1,683</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">📷 DJI Osmo 360 II Adventure</div><div class="l-note">Camera + 4 batteries + selfie stick · DJI AU · TRS refund −AUD $98.09 (GST)</div></div><div class="amt">AUD $980.91 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 Shiga Kogen Lift Ticket + Board Rental</div><div class="l-note">Nov 26–27 · Kumanoyu-only 2-day pass ¥12,900 · Board rental 2 days ¥9,400</div></div><div class="amt">¥22,300 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 Kumanoyu-Only 2-Day Pass</div><div class="l-note">Nov 29–30 · Kumanoyu only · Switched to Kumanoyu after Yokoteyama closed Nov 29</div></div><div class="amt">¥12,900 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 Board Rental</div><div class="l-note">Nov 29–30 · Kumanoyu 2 days · Swallow</div></div><div class="amt">¥9,400 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🏐 Volleyball — Tokyo Great Bears</div><div class="l-note">Dec 5 · 14:05 · S2C Row 3 Seat 13 · Order ID 36061082</div></div><div class="amt">¥4,830 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎌 MAPPA EXPO Entry Ticket (Ticket A)</div><div class="l-note">Dec 3 14:00 entry · Yurakucho · Chainsaw Man: Reze Arc · Pickup by 12/3 23:59 · Booking #8950355658</div></div><div class="amt">¥4,495 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Bupa Travel Insurance</div><div class="l-note">International Plus + Snowsports · bought 19 Nov · cover from 23 Nov (to confirm with Bupa)</div></div><div class="amt">AUD $192.80 ✓</div></div>
+      <div class="lrow total"><div class="l-name">Subtotal</div><div class="amt">≈ AUD $1,683</div></div>
+    </div>
+    <div class="ledger-note">Original currencies: AUD $1,173.71 + ¥53,925 · ✓ = Confirmed · DJI after TRS refund AUD $98.09 · Ski gear counted in Shopping; Sushi Itsutsu dinner actually paid ¥13,860 counted under Food · Food &amp; local transport in separate sections below</div>
+  </details>
+  <details class="ledger lang-zh">
+    <summary><span>🎒 Activities, Gear &amp; Insurance</span><span class="sub">≈ AUD $1,683</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">📷 DJI Osmo 360 II Adventure</div><div class="l-note">Camera + 4 batteries + selfie stick · DJI AU · TRS 退稅 −AUD $98.09（GST）</div></div><div class="amt">AUD $980.91 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 志賀高原 Lift Ticket + 雪板租借</div><div class="l-note">Nov 26–27 · 熊の湯限定2日券 ¥12,900 · 雪板租借2日 ¥9,400</div></div><div class="amt">¥22,300 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 熊の湯限定2日券</div><div class="l-note">Nov 29–30 · 熊の湯only · 橫手山11/29關閉後轉去熊の湯</div></div><div class="amt">¥12,900 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 雪板租借</div><div class="l-note">Nov 29–30 · 熊の湯2日 · Swallow</div></div><div class="amt">¥9,400 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🏐 排球 東京グレートベアーズ</div><div class="l-note">Dec 5 · 14:05 · S2C 3列13番 · 注文ID 36061082</div></div><div class="amt">¥4,830 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎌 MAPPA EXPO 入場券（券A）</div><div class="l-note">Dec 3 14:00 entry · 有楽町 · チェンソーマン レゼ篇 · pickup by 12/3 23:59 · Booking #8950355658</div></div><div class="amt">¥4,495 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Bupa Travel Insurance</div><div class="l-note">International Plus + Snowsports · bought 19 Nov · cover from 23 Nov (to confirm with Bupa)</div></div><div class="amt">AUD $192.80 ✓</div></div>
+      <div class="lrow total"><div class="l-name">小計 Subtotal</div><div class="amt">≈ AUD $1,683</div></div>
+    </div>
+    <div class="ledger-note">原幣：AUD $1,173.71 + ¥53,925 · ✓ = Confirmed · DJI 已扣 TRS 退稅 AUD $98.09 · 雪具已計入 Shopping 明細；鮨いつつ晚餐實付 ¥13,860 已計入 Food · Food &amp; local transport in separate sections below</div>
+  </details>
 
-<!-- ── SHOPPING ── -->
-<div class="section">
-  <div class="section-title">🛍️ Shopping 購物清單</div>
-  <table class="costs-table">
-    <thead>
-      <tr>
-        <th>Item</th>
-        <th>Details</th>
-        <th class="amount">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="label">🎿 DC Jacket M</td>
-        <td class="note">Nov 24 · Murasaki Sports 御茶ノ水</td>
-        <td class="amount">¥19,800 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎿 DC Gloves</td>
-        <td class="note">Nov 24 · Murasaki Sports 御茶ノ水</td>
-        <td class="amount">¥5,280 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎿 Oakley MOD BC Helmet S</td>
-        <td class="note">Nov 24 · Switch East · 免稅（成田退稅 ¥1,876）</td>
-        <td class="amount">¥25,800 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎿 Victoria 小物＋薄內層</td>
-        <td class="note">Nov 24 · Victoria 御茶ノ水 · 小物 ¥4,200＋內層 ¥2,700 · 免稅（Global Blue ¥552）</td>
-        <td class="amount">¥6,900 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎌 MAPPA 明信片 ×4</td>
-        <td class="note">Dec 3 · MAPPA EXPO 會場 · Chainsaw Man＋進擊的巨人</td>
-        <td class="amount">¥1,400 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎵 Otamatone 雪初音</td>
-        <td class="note">Dec 4 · BicCamera AKIBA 7F · 官網價 match ¥4,100</td>
-        <td class="amount">¥4,100 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎀 金色之闇 BiCute Bunnies</td>
-        <td class="note">Dec 4 · Trader · 未開封</td>
-        <td class="amount">¥1,400 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🔪 Kai 匠創 Sashimi 210mm</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 單據價 ¥6,480 税抜 · 寄艙行李</td>
-        <td class="amount">¥6,480 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🧳 Legend Walker 5517-67</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 83L／97L可擴展 · 單據價 ¥14,999 税抜</td>
-        <td class="amount">¥14,999 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🍶 日本酒＋威士忌 ×3</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 獺祭23 180ml ¥2,290＋久保田萬寿 ¥5,490＋竹鶴 ¥7,000 · 單據價 · 共 1.6L</td>
-        <td class="amount">¥14,780 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">⚖️ Siffler 行李秤 7213</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 手動充電免電池 · 50kg · 單據價 ¥1,999 税抜</td>
-        <td class="amount">¥1,999 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎀 Momo BiCute Bunnies</td>
-        <td class="note">Dec 5 · Trader · 已買 · 同金色之闇成套</td>
-        <td class="amount">¥980 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🤖 METAL BUILD Crossbone X3</td>
-        <td class="note">Dec 5 · アキバのエックス 秋葉原会館店 · 已開封 · 平過網上 · 已買</td>
-        <td class="amount">¥23,980 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🪵 檜木砧板 360×200mm</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 砧板＋架 · 單據價 ¥4,999 税抜</td>
-        <td class="amount">¥4,999 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🔪 關孫六 小三德＋磨刀器套裝</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 片刃專用 · 單據價 ¥8,000 税抜</td>
-        <td class="amount">¥8,000 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🍚 站立式飯勺</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 單據價 ¥450 税抜</td>
-        <td class="amount">¥450 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">💊 藥妝雜項 16件</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · サロンパス×3、眼藥水、ロキソニン、龍角散、面膜等 · 單據價</td>
-        <td class="amount">¥32,145 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🌀 iFan Collar Ice 2</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 頸掛風扇＋製冷 · 單據價 ¥4,000 税抜 · 手提行李（鋰電池）</td>
-        <td class="amount">¥4,000 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🎧 ECLEAR Earplug（原款・白）</td>
-        <td class="note">Dec 5 · Don Quijote 秋葉原 · 睡眠耳塞 · 單據價 ¥1,799 税抜</td>
-        <td class="amount">¥1,799 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🔋 Anker MagSafe 充電寶</td>
-        <td class="note">Dec 5 · Anker Store 渋谷 · Black Friday 31% off · MagSafe · ¥5,480 税込 · 手提行李（鋰電池）· 退稅 ~¥653 已於 12/6 成田驗證</td>
-        <td class="amount">¥4,982 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🔌 Anker 充電線（最平嗰款）</td>
-        <td class="note">Dec 5 · Anker Store 渋谷 · 為咗湊夠 ¥5,000 退稅門檻加買 · ¥1,703 税込</td>
-        <td class="amount">¥1,548 税抜 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🔥 Iwatani Cassette Gas Torch CB-TC-CKWHP</td>
-        <td class="note">Dec 5 · Yodobashi Akiba · 炙りの達人 · 頭 only（gas 另買）· 寄艙行李</td>
-        <td class="amount">¥3,150 ✓</td>
-      </tr>
-      <tr>
-        <td class="label">🔑 Key Duplication</td>
-        <td class="note">Dec 5 · Mister Minit, Atre Akihabara 1, 3F · 電單車匙（無晶片）</td>
-        <td class="amount">¥1,320 ✓</td>
-      </tr>
-      <tr class="total">
-        <td colspan="3">
-          <div class="total-inner"><span class="total-label">合計</span><span class="total-values"><span>≈ AUD $1,799</span></span></div>
-          <div class="total-note">原幣：¥190,291 · Donki 項目為税抜價；Donki 一單實付 ¥124,934 · 退稅已於 12/6 成田海關驗證（Donki ¥11,357 經 J-TaxRefund 已全數退回）</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+  <!-- Transport ledger -->
+  <details class="ledger lang-en">
+    <summary><span>🚆 Transport &amp; Travel</span><span class="sub">≈ AUD $394</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">Nov 23 (Sun)</div><div class="l-note">Haneda→Akihabara · Monorail + Yamanote Line</div></div><div class="amt">~¥700 est.</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 25 (Tue)</div><div class="l-note">Shinkansen Tokyo→Nagano · Asama 611 · 12:04→13:51 · Non-reserved</div></div><div class="amt">¥7,920 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 25 (Tue)</div><div class="l-note">Nagano Dentetsu Nagano→Yudanaka · Snow Monkey 15:32→16:17</div></div><div class="amt">¥1,760 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 26 (Thu)</div><div class="l-note">Shibu Onsen↔Kumanoyu · Return bus 07:44 out / 16:42 back</div></div><div class="amt">¥2,600 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 27 (Fri)</div><div class="l-note">Shibu Onsen↔Kumanoyu · Return bus</div></div><div class="amt">¥2,600 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 29 (Sun)</div><div class="l-note">Shibu Onsen↔Kumanoyu · Outbound driver waived fare ¥0 + return ¥1,300</div></div><div class="amt">¥1,300 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 30 (Mon)</div><div class="l-note">Shibu Onsen↔Kumanoyu · Return bus 08:34 out (via Yamanouchi)</div></div><div class="amt">¥2,600 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 1 (Tue)</div><div class="l-note">Nagano Dentetsu Yudanaka→Nagano · 09:54 dep</div></div><div class="amt">¥1,760 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 1 (Tue)</div><div class="l-note">Togakushi return bus · Nagano Station 11:50 out / 16:24 back · Reservation required</div></div><div class="amt">¥5,000 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 2 (Wed)</div><div class="l-note">Ltd. Exp. Shinano Nagano→Matsumoto · 10:00 dep, non-reserved</div></div><div class="amt">¥2,430 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 2 (Wed)</div><div class="l-note">Rapid Matsumoto→Nagano · 20:04→21:07</div></div><div class="amt">¥1,221 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 3 (Thu)</div><div class="l-note">Shinkansen Nagano→Tokyo · Hakutaka 09:47→11:20, non-reserved · Tokyo→Akihabara same ticket ¥0</div></div><div class="amt">¥7,920 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 3 (Thu)</div><div class="l-note">Tokyo city · Akihabara↔Yurakucho/Ginza, Yamanote Line</div></div><div class="amt">~¥350 est.</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 4 (Fri)</div><div class="l-note">Tokyo city · Akihabara→Awajicho→Kamiyacho ¥178 + Roppongi→Akihabara, Hibiya Line</div></div><div class="amt">~¥400 est.</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 5 (Sat)</div><div class="l-note">Tokyo city · Akihabara→Yoyogi→Shibuya→Akihabara (estimate)</div></div><div class="amt">~¥600 est.</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 6 (Sun)</div><div class="l-note">Narita outbound · Yamanote Line Akihabara→Nippori ~¥200 + Skyliner Nippori→Narita T2 ¥2,310 (paid)</div></div><div class="amt">~¥2,510</div></div>
+      <div class="lrow total"><div class="l-name">Total (confirmed + estimated)</div><div class="amt">≈ AUD $394</div></div>
+    </div>
+    <div class="ledger-note">Original currency: ~¥41,700 · ✓ = Confirmed · est. = Estimate · City metro fares are rough estimates</div>
+  </details>
+  <details class="ledger lang-zh">
+    <summary><span>🚆 交通開支</span><span class="sub">≈ AUD $394</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">Nov 23 (Sun)</div><div class="l-note">羽田→秋葉原 · 單軌＋山手線</div></div><div class="amt">約¥700 est.</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 25 (Tue)</div><div class="l-note">新幹線 東京→長野 · Asama 611 · 12:04→13:51 · 自由席</div></div><div class="amt">¥7,920 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 25 (Tue)</div><div class="l-note">長野電鐵 長野→湯田中 · スノーモンキー 15:32→16:17</div></div><div class="amt">¥1,760 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 26 (Thu)</div><div class="l-note">渋温泉↔熊の湯 · 巴士來回 07:44去／16:42返</div></div><div class="amt">¥2,600 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 27 (Fri)</div><div class="l-note">渋温泉↔熊の湯 · 巴士來回</div></div><div class="amt">¥2,600 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 29 (Sun)</div><div class="l-note">渋温泉↔熊の湯 · 去程司機免車費 ¥0＋回程 ¥1,300</div></div><div class="amt">¥1,300 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 30 (Mon)</div><div class="l-note">渋温泉↔熊の湯 · 巴士來回 08:34去（經山の駅）</div></div><div class="amt">¥2,600 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 1 (Tue)</div><div class="l-note">長野電鐵 湯田中→長野 · 09:54發</div></div><div class="amt">¥1,760 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 1 (Tue)</div><div class="l-note">戸隠巴士來回 · 長野站 11:50去／16:24返 · 予約制</div></div><div class="amt">¥5,000 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 2 (Wed)</div><div class="l-note">特急しなの 長野→松本 · 10:00發 自由席</div></div><div class="amt">¥2,430 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 2 (Wed)</div><div class="l-note">快速 松本→長野 · 20:04→21:07</div></div><div class="amt">¥1,221 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 3 (Thu)</div><div class="l-note">新幹線 長野→東京 · はくたか 09:47→11:20 自由席 · 東京→秋葉原同票 ¥0</div></div><div class="amt">¥7,920 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 3 (Thu)</div><div class="l-note">東京市內 · 秋葉原↔有樂町／銀座 山手線</div></div><div class="amt">約¥350 est.</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 4 (Fri)</div><div class="l-note">東京市內 · 秋葉原→淡路町→神谷町 ¥178＋六本木→秋葉原 日比谷線</div></div><div class="amt">約¥400 est.</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 5 (Sat)</div><div class="l-note">東京市內 · 秋葉原→代代木→澀谷→秋葉原（預計）</div></div><div class="amt">約¥600 est.</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 6 (Sun)</div><div class="l-note">成田去程 · 山手線 秋葉原→日暮里 約¥200＋Skyliner 日暮里→成田T2 ¥2,310（已付）</div></div><div class="amt">約¥2,510</div></div>
+      <div class="lrow total"><div class="l-name">合計（已知＋預計）</div><div class="amt">≈ AUD $394</div></div>
+    </div>
+    <div class="ledger-note">原幣：約¥41,700 · ✓ = Confirmed · est. = Estimate · 市內地鐵為略估</div>
+  </details>
+
+  <!-- Food ledger -->
+  <details class="ledger lang-en">
+    <summary><span>🍽️ Food &amp; Dining</span><span class="sub">≈ AUD $670</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">Nov 23 (Mon)</div><div class="l-note">Late night: Yoshinoya beef shabu-shabu pot</div></div><div class="amt">¥1,126</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 24 (Tue)</div><div class="l-note">Breakfast: Anshin free · Lunch: Mansei steak 180g · Dinner: Anshin free</div></div><div class="amt">¥3,289</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 25 (Wed)</div><div class="l-note">Breakfast: Anshin free · Lunch: Kusabue set (walnut soba) · Dinner: Tokumi ramen + gyoza</div></div><div class="amt">¥4,180</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 26 (Thu)</div><div class="l-note">Lunch: Kumanoyu curry katsu rice · Dinner: Koishiya café aged beef tataki + wild-boar cheese cream pizza</div></div><div class="amt">¥4,500</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 27 (Fri)</div><div class="l-note">Breakfast: Kumanoyu curry katsu rice ¥1,400 · Snack: Kumanoyu ice cream ¥500 · Dinner: instant food (veggie pack ¥500 + cuttlefish balls ¥500 + Yoshinoya beef noodles ¥600)</div></div><div class="amt">¥3,500</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 28 (Sat)</div><div class="l-note">Breakfast: Koishiya café roast beef sandwich + cappuccino ¥1,600 · Lunch: Tamagawa walnut soba (large) ¥1,290 · Snack: onsen buns + mandarin buns ¥580 · Dinner: Koishiya café beer + fried food + beef pasta ¥2,900</div></div><div class="amt">¥6,370</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 29 (Sun)</div><div class="l-note">Breakfast: mandarin buns (counted Nov 28) ¥0 · Lunch: Kumanoyu char siu ramen ¥1,300 · Snack: JFC fried chicken ¥600 · Dinner: Tamagawa duck soba (large) ¥1,290</div></div><div class="amt">¥3,190</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 30 (Mon)</div><div class="l-note">Breakfast: Yumoto (included) ¥0 · Lunch: Kumanoyu curry katsu rice ¥1,400 · Dinner: izakaya Chokkun omakase + gyoza + sweet potato shochu ¥2,800</div></div><div class="amt">¥4,200</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 1 (Tue)</div><div class="l-note">Lunch: Don Quijote Nagano Station onigiri + sandwich + drink ¥1,546 · Afternoon tea: Togakushi Okusha soba dango + soba beer + koi-yaki ¥1,330 · Dinner: Ramen Miso-ya miso char siu noodles (large) + bamboo shoots ¥1,470</div></div><div class="amt">¥4,346</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 2 (Wed)</div><div class="l-note">Breakfast: Chikufudo chestnut dorayaki ¥280 · Lunch: Takagi hot duck soba ¥1,600 + horse sashimi ¥1,900 · Dinner: Isshin Shinshu salmon + rockfish + onigiri ×2 + large draft beer ¥4,500 (the couple next door bought us sake)</div></div><div class="amt">¥8,280</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 3 (Thu)</div><div class="l-note">Lunch: Sakagura Restaurant Takara tonkatsu set ¥1,500 (free salad refill once) · Afternoon tea: Royal pudding + lemon tea set ¥1,600 · Dinner: Sushi Itsutsu omakase + beer + plum wine ¥13,860</div></div><div class="amt">¥16,960</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 4 (Fri)</div><div class="l-note">Lunch: Showa Shokudo stamina bowl (extra large) ¥1,780 · Snack: FamilyMart Mitsuya drink + Coolish ¥268 · Dinner: Kinniku Shokudo wagyu fillet 150g + garlic rice + protein drink ¥7,458</div></div><div class="amt">¥9,506</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 5 (Sat)</div><div class="l-note">Lunch: none · Dinner: Ootoya Shibuya Dogenzaka M35 charcoal-grilled atka mackerel set + large five-grain rice + chicken &amp; veggie soup ¥1,480</div></div><div class="amt">¥1,480</div></div>
+      <div class="lrow total"><div class="l-name">Total (known)</div><div class="amt">≈ AUD $670</div></div>
+    </div>
+    <div class="ledger-note">Original currency: ¥70,927 · Dinner on Dec 5 included</div>
+  </details>
+  <details class="ledger lang-zh">
+    <summary><span>🍽️ 飲食開支</span><span class="sub">≈ AUD $670</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">Nov 23 (Mon)</div><div class="l-note">宵夜：吉野家 牛肉涮涮鍋</div></div><div class="amt">¥1,126</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 24 (Tue)</div><div class="l-note">早餐：安心宿免費 · 午餐：肉の万世 牛扒 180g · 晚餐：安心宿免費</div></div><div class="amt">¥3,289</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 25 (Wed)</div><div class="l-note">早餐：安心宿免費 · 午餐：草笛套餐（胡桃蕎麥） · 晚餐：德味 拉麵＋餃子</div></div><div class="amt">¥4,180</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 26 (Thu)</div><div class="l-note">午餐：熊の湯 咖喱豬扒飯 · 晚餐：小石屋café 熟成牛他他＋野豬芝士白汁pizza</div></div><div class="amt">¥4,500</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 27 (Fri)</div><div class="l-note">早餐：熊の湯 咖喱豬扒飯 ¥1,400 · 小食：熊の湯雪糕 ¥500 · 晚餐：即食（野菜包 ¥500＋墨魚丸 ¥500＋吉野家牛肉麵 ¥600）</div></div><div class="amt">¥3,500</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 28 (Sat)</div><div class="l-note">早餐：小石屋café 烤牛肉三文治＋卡布奇諾 ¥1,600 · 午餐：玉川 胡桃汁蕎麥麵大盛 ¥1,290 · 小食：溫泉包＋橘子包 ¥580 · 晚餐：小石屋café 啤酒＋炸物＋牛肉意粉 ¥2,900</div></div><div class="amt">¥6,370</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 29 (Sun)</div><div class="l-note">早餐：橘子包（28號已計）¥0 · 午餐：熊の湯 叉燒拉麵 ¥1,300 · 小食：JFC炸雞 ¥600 · 晚餐：玉川 鴨蕎麥麵大盛 ¥1,290</div></div><div class="amt">¥3,190</div></div>
+      <div class="lrow"><div><div class="l-name">Nov 30 (Mon)</div><div class="l-note">早餐：湯本（包）¥0 · 午餐：熊の湯 咖喱豬扒飯 ¥1,400 · 晚餐：居酒屋ちょっくん おまかせ＋餃子＋芋燒酎 ¥2,800</div></div><div class="amt">¥4,200</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 1 (Tue)</div><div class="l-note">午餐：唐吉訶德長野站前店 飯糰＋三文治＋飲品 ¥1,546 · 下午茶：戸隠奥社 蕎麥糰子＋蕎麥啤酒＋鯉燒 ¥1,330 · 晚餐：らぁめん みそ家 味噌叉燒麵大盛＋筍 ¥1,470</div></div><div class="amt">¥4,346</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 2 (Wed)</div><div class="l-note">早餐：竹風堂 栗粒あんどら焼山 ¥280 · 午餐：たかぎ 熱鴨蕎麥麵 ¥1,600＋馬刺身 ¥1,900 · 晚餐：一心 信州三文魚＋岩魚＋飯團×2＋大生啤 ¥4,500（隔籬夫婦請清酒）</div></div><div class="amt">¥8,280</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 3 (Thu)</div><div class="l-note">午餐：酒蔵レストラン宝 とんかつ御膳 ¥1,500（沙律免費加一次） · 下午茶：ローヤル 布甸＋檸檬茶套餐 ¥1,600 · 晚餐：鮨いつつ おまかせ＋啤酒＋梅酒 ¥13,860</div></div><div class="amt">¥16,960</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 4 (Fri)</div><div class="l-note">午餐：昭和食堂 體力丼（特大） ¥1,780 · 小食：FamilyMart 三矢飲品＋Coolish ¥268 · 晚餐：筋肉食堂 和牛菲力150g＋蒜蓉飯＋蛋白特飲 ¥7,458</div></div><div class="amt">¥9,506</div></div>
+      <div class="lrow"><div><div class="l-name">Dec 5 (Sat)</div><div class="l-note">午餐：無 · 晚餐：大戸屋渋谷道玄坂店 M35 炭烤花鱼定食＋大盛五谷飯＋雞肉雜菜湯 ¥1,480</div></div><div class="amt">¥1,480</div></div>
+      <div class="lrow total"><div class="l-name">合計（已知）</div><div class="amt">≈ AUD $670</div></div>
+    </div>
+    <div class="ledger-note">原幣：¥70,927 · 12月5日已計晚餐</div>
+  </details>
+
+  <!-- Shopping ledger -->
+  <details class="ledger lang-en">
+    <summary><span>🛍️ Shopping</span><span class="sub">≈ AUD $1,799</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">🎿 DC Jacket M</div><div class="l-note">Nov 24 · Murasaki Sports Ochanomizu</div></div><div class="amt">¥19,800 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 DC Gloves</div><div class="l-note">Nov 24 · Murasaki Sports Ochanomizu</div></div><div class="amt">¥5,280 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 Oakley MOD BC Helmet S</div><div class="l-note">Nov 24 · Switch East · Tax-free (Narita refund ¥1,876)</div></div><div class="amt">¥25,800 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 Victoria Small Items + Thin Base Layer</div><div class="l-note">Nov 24 · Victoria Ochanomizu · Small items ¥4,200 + base layer ¥2,700 · Tax-free (Global Blue ¥552)</div></div><div class="amt">¥6,900 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎌 MAPPA Postcards ×4</div><div class="l-note">Dec 3 · MAPPA EXPO venue · Chainsaw Man + Attack on Titan</div></div><div class="amt">¥1,400 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎵 Otamatone Yuki Miku</div><div class="l-note">Dec 4 · BicCamera AKIBA 7F · Price-matched official site ¥4,100</div></div><div class="amt">¥4,100 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎀 Golden Darkness BiCute Bunnies</div><div class="l-note">Dec 4 · Trader · Unopened</div></div><div class="amt">¥1,400 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔪 Kai Shoso Sashimi 210mm</div><div class="l-note">Dec 5 · Don Quijote Akihabara · Receipt price ¥6,480 excl. tax · Checked luggage</div></div><div class="amt">¥6,480 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🧳 Legend Walker 5517-67</div><div class="l-note">Dec 5 · Don Quijote Akihabara · 83L / 97L expandable · Receipt price ¥14,999 excl. tax</div></div><div class="amt">¥14,999 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🍶 Sake + Whisky ×3</div><div class="l-note">Dec 5 · Don Quijote Akihabara · Dassai 23 180ml ¥2,290 + Kubota Manju ¥5,490 + Taketsuru ¥7,000 · Receipt price · 1.6L total</div></div><div class="amt">¥14,780 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">⚖️ Siffler Luggage Scale 7213</div><div class="l-note">Dec 5 · Don Quijote Akihabara · Hand-crank charging, no battery · 50kg · Receipt price ¥1,999 excl. tax</div></div><div class="amt">¥1,999 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎀 Momo BiCute Bunnies</div><div class="l-note">Dec 5 · Trader · Bought · Completes the set with Golden Darkness</div></div><div class="amt">¥980 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🤖 METAL BUILD Crossbone X3</div><div class="l-note">Dec 5 · Akiba no X, Akihabara Kaikan · Opened · Cheaper than online · Bought</div></div><div class="amt">¥23,980 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🪵 Hinoki Cutting Board 360×200mm</div><div class="l-note">Dec 5 · Don Quijote Akihabara · Board + stand · Receipt price ¥4,999 excl. tax</div></div><div class="amt">¥4,999 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔪 Seki Magoroku Santoku + Sharpener Set</div><div class="l-note">Dec 5 · Don Quijote Akihabara · For single-bevel blades · Receipt price ¥8,000 excl. tax</div></div><div class="amt">¥8,000 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🍚 Standing Rice Scoop</div><div class="l-note">Dec 5 · Don Quijote Akihabara · Receipt price ¥450 excl. tax</div></div><div class="amt">¥450 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">💊 Drugstore Items ×16</div><div class="l-note">Dec 5 · Don Quijote Akihabara · Salonpas ×3, eye drops, Loxonin, Ryukakusan, face masks etc. · Receipt price</div></div><div class="amt">¥32,145 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🌀 iFan Collar Ice 2</div><div class="l-note">Dec 5 · Don Quijote Akihabara · Neck fan + cooling · Receipt price ¥4,000 excl. tax · Carry-on (lithium battery)</div></div><div class="amt">¥4,000 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎧 ECLEAR Earplugs (Original · White)</div><div class="l-note">Dec 5 · Don Quijote Akihabara · Sleep earplugs · Receipt price ¥1,799 excl. tax</div></div><div class="amt">¥1,799 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔋 Anker MagSafe Power Bank</div><div class="l-note">Dec 5 · Anker Store Shibuya · Black Friday 31% off · MagSafe · ¥5,480 incl. tax · Carry-on (lithium battery) · Refund ~¥653 validated at Narita Dec 6</div></div><div class="amt">¥4,982 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔌 Anker Charging Cable (Cheapest)</div><div class="l-note">Dec 5 · Anker Store Shibuya · Added to reach the ¥5,000 refund threshold · ¥1,703 incl. tax</div></div><div class="amt">¥1,548 excl. tax ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔥 Iwatani Cassette Gas Torch CB-TC-CKWHP</div><div class="l-note">Dec 5 · Yodobashi Akiba · Aburi-no-Tatsujin · Head only (gas sold separately) · Checked luggage</div></div><div class="amt">¥3,150 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔑 Key Duplication</div><div class="l-note">Dec 5 · Mister Minit, Atre Akihabara 1, 3F · Motorbike key (no chip)</div></div><div class="amt">¥1,320 ✓</div></div>
+      <div class="lrow total"><div class="l-name">Total</div><div class="amt">≈ AUD $1,799</div></div>
+    </div>
+    <div class="ledger-note">Original currency: ¥190,291 · Donki items at excl.-tax prices; Donki single receipt actually paid ¥124,934 · Refunds validated at Narita customs Dec 6 (Donki ¥11,357 fully refunded via J-TaxRefund)</div>
+  </details>
+  <details class="ledger lang-zh">
+    <summary><span>🛍️ 購物清單</span><span class="sub">≈ AUD $1,799</span></summary>
+    <div class="rows">
+      <div class="lrow"><div><div class="l-name">🎿 DC Jacket M</div><div class="l-note">Nov 24 · Murasaki Sports 御茶ノ水</div></div><div class="amt">¥19,800 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 DC Gloves</div><div class="l-note">Nov 24 · Murasaki Sports 御茶ノ水</div></div><div class="amt">¥5,280 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 Oakley MOD BC Helmet S</div><div class="l-note">Nov 24 · Switch East · 免稅（成田退稅 ¥1,876）</div></div><div class="amt">¥25,800 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎿 Victoria 小物＋薄內層</div><div class="l-note">Nov 24 · Victoria 御茶ノ水 · 小物 ¥4,200＋內層 ¥2,700 · 免稅（Global Blue ¥552）</div></div><div class="amt">¥6,900 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎌 MAPPA 明信片 ×4</div><div class="l-note">Dec 3 · MAPPA EXPO 會場 · Chainsaw Man＋進擊的巨人</div></div><div class="amt">¥1,400 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎵 Otamatone 雪初音</div><div class="l-note">Dec 4 · BicCamera AKIBA 7F · 官網價 match ¥4,100</div></div><div class="amt">¥4,100 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎀 金色之闇 BiCute Bunnies</div><div class="l-note">Dec 4 · Trader · 未開封</div></div><div class="amt">¥1,400 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔪 Kai 匠創 Sashimi 210mm</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 單據價 ¥6,480 税抜 · 寄艙行李</div></div><div class="amt">¥6,480 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🧳 Legend Walker 5517-67</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 83L／97L可擴展 · 單據價 ¥14,999 税抜</div></div><div class="amt">¥14,999 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🍶 日本酒＋威士忌 ×3</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 獺祭23 180ml ¥2,290＋久保田萬寿 ¥5,490＋竹鶴 ¥7,000 · 單據價 · 共 1.6L</div></div><div class="amt">¥14,780 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">⚖️ Siffler 行李秤 7213</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 手動充電免電池 · 50kg · 單據價 ¥1,999 税抜</div></div><div class="amt">¥1,999 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎀 Momo BiCute Bunnies</div><div class="l-note">Dec 5 · Trader · 已買 · 同金色之闇成套</div></div><div class="amt">¥980 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🤖 METAL BUILD Crossbone X3</div><div class="l-note">Dec 5 · アキバのエックス 秋葉原会館店 · 已開封 · 平過網上 · 已買</div></div><div class="amt">¥23,980 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🪵 檜木砧板 360×200mm</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 砧板＋架 · 單據價 ¥4,999 税抜</div></div><div class="amt">¥4,999 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔪 關孫六 小三德＋磨刀器套裝</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 片刃專用 · 單據價 ¥8,000 税抜</div></div><div class="amt">¥8,000 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🍚 站立式飯勺</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 單據價 ¥450 税抜</div></div><div class="amt">¥450 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">💊 藥妝雜項 16件</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · サロンパス×3、眼藥水、ロキソニン、龍角散、面膜等 · 單據價</div></div><div class="amt">¥32,145 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🌀 iFan Collar Ice 2</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 頸掛風扇＋製冷 · 單據價 ¥4,000 税抜 · 手提行李（鋰電池）</div></div><div class="amt">¥4,000 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🎧 ECLEAR Earplug（原款・白）</div><div class="l-note">Dec 5 · Don Quijote 秋葉原 · 睡眠耳塞 · 單據價 ¥1,799 税抜</div></div><div class="amt">¥1,799 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔋 Anker MagSafe 充電寶</div><div class="l-note">Dec 5 · Anker Store 渋谷 · Black Friday 31% off · MagSafe · ¥5,480 税込 · 手提行李（鋰電池）· 退稅 ~¥653 已於 12/6 成田驗證</div></div><div class="amt">¥4,982 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔌 Anker 充電線（最平嗰款）</div><div class="l-note">Dec 5 · Anker Store 渋谷 · 為咗湊夠 ¥5,000 退稅門檻加買 · ¥1,703 税込</div></div><div class="amt">¥1,548 税抜 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔥 Iwatani Cassette Gas Torch CB-TC-CKWHP</div><div class="l-note">Dec 5 · Yodobashi Akiba · 炙りの達人 · 頭 only（gas 另買）· 寄艙行李</div></div><div class="amt">¥3,150 ✓</div></div>
+      <div class="lrow"><div><div class="l-name">🔑 Key Duplication</div><div class="l-note">Dec 5 · Mister Minit, Atre Akihabara 1, 3F · 電單車匙（無晶片）</div></div><div class="amt">¥1,320 ✓</div></div>
+      <div class="lrow total"><div class="l-name">合計</div><div class="amt">≈ AUD $1,799</div></div>
+    </div>
+    <div class="ledger-note">原幣：¥190,291 · Donki 項目為税抜價；Donki 一單實付 ¥124,934 · 退稅已於 12/6 成田海關驗證（Donki ¥11,357 經 J-TaxRefund 已全數退回）</div>
+  </details>
+</section>
 
 <!-- ── TAX REFUND ── -->
-<div class="section">
-  <div class="section-title">🧾 Tax Refund 退稅手續費對比</div>
-  <table class="costs-table">
-    <thead>
-      <tr>
-        <th>Item</th>
-        <th>Details</th>
-        <th class="amount">手續費</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="label">🌐 Global Blue · Victoria + Switch East</td>
-        <td class="note">Victoria ¥7,590（稅 ¥690）＋ Switch ¥25,800（稅 ¥2,345）· 稅共 ¥3,035 · app estimated ¥2,428（已暗扣 20%）· 實收 ¥2,295（Wise JPY，12/8）</td>
-        <td class="amount">¥740 · 24.4% ⚠️最貴</td>
-      </tr>
-      <tr>
-        <td class="label">🧾 Smaregi · Anker 渋谷</td>
-        <td class="note">¥7,183（稅 ¥653）· 手續費 ¥129 · 實收 ¥524（Wise JPY，12/9）</td>
-        <td class="amount">¥129 · 19.8%</td>
-      </tr>
-      <tr>
-        <td class="label">💳 JPrefund · Murasaki Sports</td>
-        <td class="note">¥25,080（稅 ¥2,280）· 實收 ¥1,929（Wise 銀行轉帳，12/9）</td>
-        <td class="amount">¥351 · 15.4%</td>
-      </tr>
-      <tr>
-        <td class="label">🛒 J-TaxRefund · Don Quijote</td>
-        <td class="note">¥113,577 未稅（稅 ¥11,357）· 實收 ¥11,357 全數（Wise JPY，12/7）· Donki 包手續費</td>
-        <td class="amount">¥0 · 0% ✓最平</td>
-      </tr>
-      <tr class="total">
-        <td colspan="3">
-          <div class="total-inner"><span class="total-label">合計</span><span class="total-values"><span>手續費 ¥1,220</span></span></div>
-          <div class="total-note">稅總共 ¥17,325 · 實收 ¥16,105 · 手續費整體約 7.0% · Global Blue app 顯示嘅 estimated refund 已經暗扣 20%，實收再扣多 ¥133 · Yodobashi ¥543 從未入 Global Blue 系統，攞唔返</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<section id="taxrefund">
+  <div class="sec-head lang-en"><h2>🧾 Tax Refund Fee Comparison</h2><div class="sec-sub">税金還付 · Which agent takes the biggest cut?</div></div>
+  <div class="sec-head lang-zh"><h2>🧾 退稅手續費對比</h2><div class="sec-sub">税金還付 · 邊間收得最貴？</div></div>
+  <div class="taxbox">
+    <div class="lrow">
+      <div><div class="l-name">🌐 Global Blue · Victoria + Switch East</div><div class="l-note lang-en">Victoria ¥7,590 (tax ¥690) + Switch ¥25,800 (tax ¥2,345) · Total tax ¥3,035 · App estimate ¥2,428 (20% already deducted) · Actually received ¥2,295 (Wise JPY, Dec 8)</div><div class="l-note lang-zh">Victoria ¥7,590（稅 ¥690）＋ Switch ¥25,800（稅 ¥2,345）· 稅共 ¥3,035 · app estimated ¥2,428（已暗扣 20%）· 實收 ¥2,295（Wise JPY，12/8）</div></div>
+      <div class="amt">¥740 · 24.4% <span class="pill warn">⚠ <span class="lang-en">Most expensive</span><span class="lang-zh">最貴</span></span></div>
+    </div>
+    <div class="lrow">
+      <div><div class="l-name">🧾 Smaregi · Anker Shibuya</div><div class="l-note lang-en">¥7,183 (tax ¥653) · Fee ¥129 · Received ¥524 (Wise JPY, Dec 9)</div><div class="l-note lang-zh">¥7,183（稅 ¥653）· 手續費 ¥129 · 實收 ¥524（Wise JPY，12/9）</div></div>
+      <div class="amt">¥129 · 19.8%</div>
+    </div>
+    <div class="lrow">
+      <div><div class="l-name">💳 JPrefund · Murasaki Sports</div><div class="l-note lang-en">¥25,080 (tax ¥2,280) · Received ¥1,929 (Wise bank transfer, Dec 9)</div><div class="l-note lang-zh">¥25,080（稅 ¥2,280）· 實收 ¥1,929（Wise 銀行轉帳，12/9）</div></div>
+      <div class="amt">¥351 · 15.4%</div>
+    </div>
+    <div class="lrow">
+      <div><div class="l-name">🛒 J-TaxRefund · Don Quijote</div><div class="l-note lang-en">¥113,577 excl. tax (tax ¥11,357) · Received ¥11,357 in full (Wise JPY, Dec 7) · Donki covers the fee</div><div class="l-note lang-zh">¥113,577 未稅（稅 ¥11,357）· 實收 ¥11,357 全數（Wise JPY，12/7）· Donki 包手續費</div></div>
+      <div class="amt">¥0 · 0% <span class="pill ok">✓ <span class="lang-en">Cheapest</span><span class="lang-zh">最平</span></span></div>
+    </div>
+    <div class="lrow total"><div class="l-name lang-en">Total fees</div><div class="l-name lang-zh">手續費合計</div><div class="amt">¥1,220</div></div>
+    <div class="tax-note lang-en">Total tax ¥17,325 · Received ¥16,105 · Overall fees ~7.0% · Global Blue's in-app "estimated refund" already has 20% deducted, then another ¥133 was deducted on payout · Yodobashi ¥543 never entered Global Blue's system — lost.</div>
+    <div class="tax-note lang-zh">稅總共 ¥17,325 · 實收 ¥16,105 · 手續費整體約 7.0% · Global Blue app 顯示嘅 estimated refund 已經暗扣 20%，實收再扣多 ¥133 · Yodobashi ¥543 從未入 Global Blue 系統，攞唔返</div>
+  </div>
+</section>
 
 <!-- ── FINAL TOTAL ── -->
-<div class="section">
-  <div class="section-title">💰 Final Total 全程總計</div>
-  <table class="costs-table">
-    <thead>
-      <tr>
-        <th>Item</th>
-        <th>Details</th>
-        <th class="amount">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="label">✈ Flights</td>
-        <td class="note">AUD $1,224.42 + HKD $3,036</td>
-        <td class="amount">≈ AUD $1,813</td>
-      </tr>
-      <tr>
-        <td class="label">🏯 Hotels</td>
-        <td class="note">AUD $441.00 + ¥75,000</td>
-        <td class="amount">≈ AUD $1,150</td>
-      </tr>
-      <tr>
-        <td class="label">🎒 Activities, Gear &amp; Insurance</td>
-        <td class="note">AUD $1,173.71 + ¥53,925</td>
-        <td class="amount">≈ AUD $1,683</td>
-      </tr>
-      <tr>
-        <td class="label">🚆 Transport &amp; Travel</td>
-        <td class="note">¥41,671（新幹線＋Skyliner＋市內交通）</td>
-        <td class="amount">≈ AUD $394</td>
-      </tr>
-      <tr>
-        <td class="label">🍽️ Food &amp; Dining</td>
-        <td class="note">¥70,927</td>
-        <td class="amount">≈ AUD $670</td>
-      </tr>
-      <tr>
-        <td class="label">🛍️ Shopping</td>
-        <td class="note">¥190,291</td>
-        <td class="amount">≈ AUD $1,799</td>
-      </tr>
-      <tr class="total">
-        <td colspan="3">
-          <div class="total-inner"><span class="total-label">Final Total 合計</span><span class="total-values"><span>≈ AUD $7,509</span></span></div>
-          <div class="total-note">按 2026-12-06 匯率換算：1 AUD ≈ ¥105.8、HK$5.16 · 小計經四捨五入，總數或有 ±$1 誤差 · 每項開支只計一次：新幹線＋Skyliner 只在 Transport，雪具只在 Shopping，鮨いつつ晚餐只在 Food</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<section id="total">
+  <div class="sec-head lang-en"><h2>💰 Final Total</h2><div class="sec-sub">合計</div></div>
+  <div class="sec-head lang-zh"><h2>💰 全程總計</h2><div class="sec-sub">合計</div></div>
+  <div class="grand">
+    <div class="grow"><span class="lang-en">✈ Flights</span><span class="lang-zh">✈ 機票</span><span class="amt">≈ AUD $1,813</span></div>
+    <div class="grow"><span class="lang-en">🏯 Hotels</span><span class="lang-zh">🏯 住宿</span><span class="amt">≈ AUD $1,150</span></div>
+    <div class="grow"><span class="lang-en">🎒 Activities, Gear &amp; Insurance</span><span class="lang-zh">🎒 活動、裝備及保險</span><span class="amt">≈ AUD $1,683</span></div>
+    <div class="grow"><span class="lang-en">🚆 Transport &amp; Travel</span><span class="lang-zh">🚆 交通</span><span class="amt">≈ AUD $394</span></div>
+    <div class="grow"><span class="lang-en">🍽️ Food &amp; Dining</span><span class="lang-zh">🍽️ 飲食</span><span class="amt">≈ AUD $670</span></div>
+    <div class="grow"><span class="lang-en">🛍️ Shopping</span><span class="lang-zh">🛍️ 購物</span><span class="amt">≈ AUD $1,799</span></div>
+    <div class="gtotal"><span class="lbl lang-en">Final Total</span><span class="lbl lang-zh">全程總計</span><span class="val">≈ AUD $7,509</span></div>
+    <div class="gnote lang-en">Converted at 2026-12-06 rates: 1 AUD ≈ ¥105.8, HK$5.16 · Subtotals rounded, total may differ by ±$1 · Each expense counted once: Shinkansen + Skyliner only under Transport, ski gear only under Shopping, Sushi Itsutsu dinner only under Food · Transport original currency: ¥41,671 (Shinkansen + Skyliner + city transport)</div>
+    <div class="gnote lang-zh">按 2026-12-06 匯率換算：1 AUD ≈ ¥105.8、HK$5.16 · 小計經四捨五入，總數或有 ±$1 誤差 · 每項開支只計一次：新幹線＋Skyliner 只在 Transport，雪具只在 Shopping，鮨いつつ晚餐只在 Food · 交通原幣：¥41,671（新幹線＋Skyliner＋市內交通）</div>
+  </div>
+</section>
 
 <!-- ── FOOTER ── -->
 <div class="footer">
-  <div>Japan Trip 2026 · Richard Fu · Last updated Dec 9, 2026</div>
-  <div>Print: File → Print → Save as PDF</div>
+  <div class="lang-en">Japan Trip 2026 · Richard Fu · Last updated Dec 9, 2026</div>
+  <div class="lang-zh">東京長野之旅 2026 · Richard Fu · 最後更新：2026 年 12 月 9 日</div>
+  <div class="lang-en">Print: File → Print → Save as PDF</div>
+  <div class="lang-zh">列印：檔案 → 列印 → 另存為 PDF</div>
 </div>
 
+</div>
+<script>
+  function setLang(l) {
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = l === 'zh' ? 'zh-Hant-HK' : 'en';
+    var en = document.getElementById('btn-en'), zh = document.getElementById('btn-zh');
+    if (en) en.classList.toggle('on', l === 'en');
+    if (zh) zh.classList.toggle('on', l === 'zh');
+    try { localStorage.setItem('trip-lang', l); } catch (e) {}
+  }
+  (function () {
+    try {
+      var saved = localStorage.getItem('trip-lang');
+      if (saved === 'zh') setLang('zh');
+    } catch (e) {}
+  })();
+</script>
 </body>
 </html>
-
-
-
-
