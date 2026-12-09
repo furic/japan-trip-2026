@@ -120,7 +120,7 @@ This session validated a few things about using Claude as a personal assistant:
 
 ## Post-Trip Verdict — What Worked, What Didn't (Dec 2026)
 
-The trip ran Nov 23 – Dec 7, 2026: Melbourne → Hong Kong → Tokyo → Shibu Onsen / Shiga Kogen → Nagano → Tokyo → Hong Kong → Melbourne. Final cost ≈ AUD $7,509, tracked to the yen on the live site. The broad verdict: the AI-planned itinerary held up. The failures were almost all the same kind — the AI trusted information from days earlier instead of re-checking live state on the day.
+The trip ran Nov 23 – Dec 7, 2026: Melbourne → Hong Kong → Tokyo → Shibu Onsen / Shiga Kogen → Nagano → Tokyo → Hong Kong → Melbourne. Final cost ≈ AUD $7,509, tracked to the yen on the live site. This section covers only the AI assistant's part: planning the itinerary and changing it on the fly during the trip. The broad verdict: the AI-planned itinerary held up. The failures were almost all the same kind — the AI trusted information from days earlier instead of re-checking live state on the day.
 
 Note on attribution: the itinerary was planned with Claude; the live assistance during the trip — including the failures listed below — was Muse.
 
@@ -140,7 +140,6 @@ Note on attribution: the itinerary was planned with Claude; the live assistance 
 - **Restaurant hours not checked.** Madume in Ochanomizu was recommended for ~15:15 and was closed for its afternoon break. Same root cause: no live hours check for an off-peak visit.
 - **Shinkansen ticketing not explained in advance.** JR local ticket machines don't sell Shinkansen tickets; I went to the wrong machine at Nagano and missed the 09:30 Asama. Lesson: warn about separate machines and entrances before the traveller is standing in front of the wrong one.
 - **Unverifiable walk-in.** A Nagano massage shop (BISEN) had no street sign, a keypad door and no intercom; I couldn't get in and gave up. Lesson: don't send someone to a walk-in without a confirmed reservation or entry code.
-- **Tax refund lost.** A ¥543 Yodobashi refund never entered Global Blue's system and couldn't be recovered at Narita, where the Global Blue point is only a drop box with no staff.
 
 ### The pattern
 
