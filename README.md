@@ -84,20 +84,9 @@ Nov 23  HKG → Tokyo HND  (UO622)
         ├── Dec 1: 九湯めぐり (9 Onsen Bath Tour) ♨️
         ├── Dec 2: → Nagano City, Zenkoji Temple ⛩
         ├── Dec 3-4: → Tokyo
-Dec 5   Tokyo NRT → HKG  (UO857)
-Dec 6   HKG → MEL  (QF30)
+Dec 6   Tokyo NRT → HKG  (UO857)
+Dec 7   HKG → MEL  (QF30, arrives 08:16)
 ```
-
----
-
-## Confirmed Bookings
-
-| Item | Ref | Cost |
-|------|-----|------|
-| QF29/QF30 MEL↔HKG | EYPCJS | AUD $1,224 |
-| UO622/UO857 HKG↔Tokyo | SFSP4R | HKD $3,036 |
-| 小石屋旅館 Nov 25–29 | じゃらん | ¥28,000 (paid) |
-| 湯本旅館 Nov 29–Dec 1 | じゃらん | ¥47,000 (pay on site) |
 
 ---
 
