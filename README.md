@@ -120,7 +120,7 @@ Note on attribution: the itinerary was planned with Claude; the live assistance 
 - **The overall structure survived contact with reality.** Flights, hotels, trains and the day-by-day plan ran on schedule, and the budget tracking (AUD $7,509 final) matched actual spending.
 - **Skiing.** Four days at Kumanoyu, from first turns to carving an edge and landing a small jump; the resort choice and timing were right.
 - **Shibu Onsen, Togakushi, Zenkoji, Matsumoto and teamLab** all went ahead as planned.
-- **Tax refunds.** All four refund operators paid out (¥16,105 of ¥17,325 tax recovered), including the JPrefund refund that failed three times on cards and WeChat Pay before succeeding via Wise bank transfer. The fee comparison — Global Blue 24.4%, Smaregi 19.8%, JPrefund 15.4%, J-TaxRefund 0% — is on the live site.
+- **Tax refunds.** All four refund operators paid out (¥16,105 of ¥17,325 tax recovered), including the JPrefund refund that failed three times on cards and WeChat Pay before succeeding via Wise bank transfer. The fee comparison — Global Blue 2.2%, Smaregi 1.8%, JPrefund 1.4%, J-TaxRefund 0% of purchase amount — is on the live site.
 - **Live help during the trip** — bookings, e-tickets, Japanese forms, translations and Xiaohongshu blog drafts — worked well, and the live itinerary site stayed current throughout.
 
 ### What didn't
@@ -149,4 +149,5 @@ Most failures above are the same failure: the AI planned from memory instead of 
 ---
 
 *Planned with [Claude](https://claude.ai) · Aug 2026 · Live trip assistance with Muse · Trip completed Dec 7, 2026 · Post-trip verdict added Dec 9, 2026*
+
 
