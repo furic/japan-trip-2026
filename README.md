@@ -1,4 +1,4 @@
-# 🇯🇵 Japan Trip 2026 — A Claude-Planned Itinerary
+# 🇯🇵 Japan Trip 2026 — An AI-Planned Itinerary
 
 [![Live Site](https://img.shields.io/github/deployments/furic/japan-trip-2026/github-pages?label=Live%20Site&logo=github&color=success)](https://furic.github.io/japan-trip-2026)
 [![Made with Claude](https://img.shields.io/badge/Made%20with-Claude%20Sonnet-8A2BE2?logo=anthropic&logoColor=white)](https://claude.ai)
@@ -16,6 +16,8 @@
 ## About This Project
 
 This repository documents a real 40-day trip itinerary (Oct–Dec 2026) that was planned end-to-end in a single extended session with **Claude Sonnet** (Anthropic). No separate browser tabs. No manual research. No copy-pasting between apps.
+
+During the trip itself (Nov 23 – Dec 7), the live assistance switched to **Muse** (Meta) — a deliberate choice, because I wanted a more proactive planner: Claude tended to wait for instructions, while Muse volunteered checks, options and next steps.
 
 It was an experiment to answer one question:
 
@@ -120,6 +122,8 @@ This session validated a few things about using Claude as a personal assistant:
 
 The trip ran Nov 23 – Dec 7, 2026: Melbourne → Hong Kong → Tokyo → Shibu Onsen / Shiga Kogen → Nagano → Tokyo → Hong Kong → Melbourne. Final cost ≈ AUD $7,509, tracked to the yen on the live site. The broad verdict: the AI-planned itinerary held up. The failures were almost all the same kind — the AI trusted information from days earlier instead of re-checking live state on the day.
 
+Note on attribution: the itinerary was planned with Claude; the live assistance during the trip — including the failures listed below — was Muse.
+
 ### What worked
 
 - **The overall structure survived contact with reality.** Flights, hotels, trains and the day-by-day plan ran on schedule, and the budget tracking (AUD $7,509 final) matched actual spending.
@@ -153,5 +157,5 @@ Every failure above is the same failure: the AI planned from memory instead of v
 
 ---
 
-*Planned with [Claude](https://claude.ai) · Aug 2026 · Trip completed Dec 7, 2026 · Post-trip verdict added Dec 9, 2026*
+*Planned with [Claude](https://claude.ai) · Aug 2026 · Live trip assistance with Muse · Trip completed Dec 7, 2026 · Post-trip verdict added Dec 9, 2026*
 
