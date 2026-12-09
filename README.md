@@ -2,6 +2,8 @@
 
 [![Live Site](https://img.shields.io/github/deployments/furic/japan-trip-2026/github-pages?label=Live%20Site&logo=github&color=success)](https://furic.github.io/japan-trip-2026)
 [![Made with Claude](https://img.shields.io/badge/Made%20with-Claude%20Sonnet-8A2BE2?logo=anthropic&logoColor=white)](https://claude.ai)
+[![Assisted by Muse](https://img.shields.io/badge/Assisted_by-Muse-7C3AED?logo=meta&logoColor=white)](https://muse.ai)
+[![Trip Completed](https://img.shields.io/badge/Trip-Completed_Dec_2026-2E7D55)](https://furic.github.io/japan-trip-2026)
 [![Japan Trip](https://img.shields.io/badge/Japan-Oct%E2%80%93Dec%202026-DC143C)](https://furic.github.io/japan-trip-2026)
 [![HTML](https://img.shields.io/badge/HTML-100%25-E34F26?logo=html5&logoColor=white)](https://github.com/furic/japan-trip-2026)
 
