@@ -21,7 +21,7 @@ It was an experiment to answer one question:
 
 > *Can an AI assistant handle the full complexity of personal logistics — research, comparison, booking assistance, communication, and documentation — without the human needing to context-switch?*
 
-The planning phase suggests yes — but the real verdict comes after the trip (Nov–Dec 2026), when the itinerary is tested against reality: transport timings, hotel accuracy, on-the-ground logistics, and whether any AI hallucinations surface.
+The trip is now complete (Nov 23 – Dec 7, 2026) — the verdict is in the [Post-Trip Verdict](#post-trip-verdict--what-worked-what-didnt-dec-2026) section below: the itinerary held up, and the failures were almost all stale live information rather than bad planning.
 
 ---
 
@@ -116,6 +116,32 @@ This session validated a few things about using Claude as a personal assistant:
 
 **Overall verdict:** For trip planning specifically, Claude functions as a capable co-pilot that handles research, logistics, and coordination — reducing what would typically be 6–8 hours of planning to a single focused session.
 
+## Post-Trip Verdict — What Worked, What Didn't (Dec 2026)
+
+The trip ran Nov 23 – Dec 7, 2026: Melbourne → Hong Kong → Tokyo → Shibu Onsen / Shiga Kogen → Nagano → Tokyo → Hong Kong → Melbourne. Final cost ≈ AUD $7,509, tracked to the yen on the live site. The broad verdict: the AI-planned itinerary held up. The failures were almost all the same kind — the AI trusted information from days earlier instead of re-checking live state on the day.
+
+### What worked
+
+- **The overall structure survived contact with reality.** Flights, hotels, trains and the day-by-day plan ran on schedule, and the budget tracking (AUD $7,509 final) matched actual spending.
+- **Skiing.** Four days at Kumanoyu, from first turns to carving an edge and landing a small jump; the resort choice and timing were right.
+- **Shibu Onsen, Togakushi, Zenkoji, Matsumoto and teamLab** all went ahead as planned.
+- **Tax refunds.** All four refund operators paid out (¥16,105 of ¥17,325 tax recovered), including the JPrefund refund that failed three times on cards and WeChat Pay before succeeding via Wise bank transfer. The fee comparison — Global Blue 24.4%, Smaregi 19.8%, JPrefund 15.4%, J-TaxRefund 0% — is on the live site.
+- **Live help during the trip** — bookings, e-tickets, Japanese forms, translations and Xiaohongshu blog drafts — worked well, and the live itinerary site stayed current throughout.
+
+### What didn't
+
+- **Stale shop information.** A week-old plan sent me to Super Sports Xebio Shibuya Koen-dori for a Mizuno shoe deal — the branch had closed and become a W Concept store. I walked there for nothing. Lesson: verify a specific branch still exists and is open on the day; never trust a plan from days ago.
+- **No cheaper transport options offered.** When time was ample, the AI defaulted to the fastest route. Matsumoto → Nagano: the slower option saved ¥1,200 for ~30 minutes extra, and I had to ask for it. Lesson: when time is ample and a slower option saves money, offer the choice instead of defaulting to fastest.
+- **Ski resort status not checked.** Yokoteyama was closed for strong wind on Nov 29; the AI never checked lift status before I set out, so I walked there and found it closed. Lesson: check daily operating status before setting out, not after arrival.
+- **Restaurant hours not checked.** Madume in Ochanomizu was recommended for ~15:15 and was closed for its afternoon break. Same root cause: no live hours check for an off-peak visit.
+- **Shinkansen ticketing not explained in advance.** JR local ticket machines don't sell Shinkansen tickets; I went to the wrong machine at Nagano and missed the 09:30 Asama. Lesson: warn about separate machines and entrances before the traveller is standing in front of the wrong one.
+- **Unverifiable walk-in.** A Nagano massage shop (BISEN) had no street sign, a keypad door and no intercom; I couldn't get in and gave up. Lesson: don't send someone to a walk-in without a confirmed reservation or entry code.
+- **Tax refund lost.** A ¥543 Yodobashi refund never entered Global Blue's system and couldn't be recovered at Narita, where the Global Blue point is only a drop box with no staff.
+
+### The pattern
+
+Every failure above is the same failure: the AI planned from memory instead of verifying live state — open or closed, operating or not, still the same shop. The itinerary was right; the ground truth had moved. For the next trip: re-check hours, status and existence on the day, offer the cheaper option when time allows, and flag anything that can't be verified before sending someone there.
+
 ---
 
 ## Files
@@ -127,4 +153,5 @@ This session validated a few things about using Claude as a personal assistant:
 
 ---
 
-*Planned with [Claude](https://claude.ai) · August 2026*
+*Planned with [Claude](https://claude.ai) · Aug 2026 · Trip completed Dec 7, 2026 · Post-trip verdict added Dec 9, 2026*
+
