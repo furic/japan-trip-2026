@@ -9,7 +9,7 @@
 
 
 > **An experiment in AI-assisted personal travel planning**
-> *From first search to confirmed bookings, entirely orchestrated by Claude*
+> *Planned by Claude, travelled with Muse — from first search to confirmed bookings*
 
 **Live itinerary →** [furic.github.io/japan-trip-2026](https://furic.github.io/japan-trip-2026)
 
