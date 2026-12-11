@@ -176,7 +176,7 @@
   @media (prefers-color-scheme: dark) { .map-btn { color: #12161C; } }
   .map-frame { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .map-frame iframe { display: block; width: 100%; border: 0; }
-  #shiga-map { height: 360px; width: 100%; z-index: 0; }
+  .trip-map { height: 360px; width: 100%; z-index: 0; }
   .pin-icon { background: none; border: none; }
   .pin-icon span {
     display: flex; align-items: center; justify-content: center;
@@ -481,13 +481,14 @@
     <div class="map-head">
       <div class="map-title teal lang-en">⛷ Shiga Kogen · Shibu Onsen Area</div>
       <div class="map-title teal lang-zh">⛷ 志賀高原 · 渋温泉エリア</div>
-      <a href="https://www.google.com/maps/dir/36.683472,138.4957763/36.7350796,138.4302783/36.73446,138.433203/36.732685,138.4621364/36.7416383,138.4147279/@36.715,138.455,13z" target="_blank" class="map-btn">📍 <span class="lang-en">Open All 5 Pins in Google Maps</span><span class="lang-zh">一次過開晒 5 個點</span></a>
+      <a href="https://www.google.com/maps/dir/36.683472,138.4957763/36.67727623,138.51027394/36.7350796,138.4302783/36.73446,138.433203/36.732685,138.4621364/36.7416383,138.4147279" target="_blank" class="map-btn">📍 <span class="lang-en">Open All 6 Pins in Google Maps</span><span class="lang-zh">一次過開晒 6 個點</span></a>
     </div>
     <div class="map-frame">
-      <div id="shiga-map"></div>
+      <div id="shiga-map" class="trip-map"></div>
     </div>
     <div class="map-links">
       <a href="https://maps.google.com/?cid=4150992025451626422" target="_blank" class="chip">⛷ 熊の湯スキー場 ↗</a>
+      <a href="https://maps.google.com/?q=36.67727623,138.51027394" target="_blank" class="chip">⛷ 横手山スキー場 ↗</a>
       <a href="https://maps.google.com/?cid=1390055914880155706" target="_blank" class="chip">🏯 小石屋旅館 ↗</a>
       <a href="https://maps.google.com/?cid=16533738723587904089" target="_blank" class="chip">🛁 湯本旅館 ↗</a>
       <a href="https://maps.google.com/?cid=17747995036593542687" target="_blank" class="chip">🐒 地獄谷野猿公苑 ↗</a>
@@ -497,30 +498,61 @@
 
   <div class="map-block">
     <div class="map-head">
-      <div class="map-title gold lang-en">⛩ Nagano City (Zenkoji Area)</div>
-      <div class="map-title gold lang-zh">⛩ 長野市（善光寺エリア）</div>
+      <div class="map-title gold lang-en">⛩ Nagano · Togakushi</div>
+      <div class="map-title gold lang-zh">⛩ 長野 · 戸隠エリア</div>
+      <a href="https://www.google.com/maps/dir/36.64470,138.18868/36.66160265,138.18770434/36.76102986,138.06904089" target="_blank" class="map-btn">📍 <span class="lang-en">Open All 3 Pins in Google Maps</span><span class="lang-zh">一次過開晒 3 個點</span></a>
     </div>
     <div class="map-frame">
-      <iframe src="https://maps.google.com/maps?q=善光寺+長野市&z=14&t=&ie=UTF8&iwloc=&output=embed" height="260" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div id="nagano-map" class="trip-map"></div>
     </div>
     <div class="map-links">
       <a href="https://maps.google.com/?cid=17652590994378723118" target="_blank" class="chip">⛩ 善光寺 ↗</a>
       <a href="https://maps.google.com/?q=36.64470,138.18868" target="_blank" class="chip">🚉 長野駅 ↗</a>
+      <a href="https://maps.google.com/?q=36.76102986,138.06904089" target="_blank" class="chip">🌲 戸隠神社奥社 ↗</a>
     </div>
   </div>
 
   <div class="map-block">
     <div class="map-head">
-      <div class="map-title muted lang-en">🗼 Tokyo (Akihabara Area)</div>
-      <div class="map-title muted lang-zh">🗼 東京（秋葉原エリア）</div>
+      <div class="map-title teal lang-en">🏯 Matsumoto</div>
+      <div class="map-title teal lang-zh">🏯 松本エリア</div>
+      <a href="https://www.google.com/maps/dir/36.24303416,137.968244/36.23865909,137.96886542/36.23531784,137.96924588/36.23496336,137.97037126/36.23465837,137.972402/36.23161301,137.97654153" target="_blank" class="map-btn">📍 <span class="lang-en">Open All 6 Pins in Google Maps</span><span class="lang-zh">一次過開晒 6 個點</span></a>
     </div>
     <div class="map-frame">
-      <iframe src="https://maps.google.com/maps?q=秋葉原+東京&z=14&t=&ie=UTF8&iwloc=&output=embed" height="260" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div id="matsumoto-map" class="trip-map"></div>
     </div>
     <div class="map-links">
-      <a href="https://maps.google.com/?q=35.70236,139.77453" target="_blank" class="chip">🎮 秋葉原</a>
-      <a href="https://maps.google.com/?q=35.68123,139.76712" target="_blank" class="chip">🚉 東京駅</a>
-      <a href="https://maps.google.com/?q=35.76454,140.38603" target="_blank" class="chip">✈️ 成田空港 NRT</a>
+      <a href="https://maps.google.com/?q=36.23865909,137.96886542" target="_blank" class="chip">🏯 松本城 ↗</a>
+      <a href="https://maps.google.com/?q=36.23531784,137.96924588" target="_blank" class="chip">🏛 松本市立博物館 ↗</a>
+      <a href="https://maps.google.com/?q=36.23161301,137.97654153" target="_blank" class="chip">🎨 松本市美術館 ↗</a>
+      <a href="https://maps.google.com/?q=36.23465837,137.972402" target="_blank" class="chip">🐸 縄手通り ↗</a>
+      <a href="https://maps.google.com/?q=36.23496336,137.97037126" target="_blank" class="chip">⛩ 四柱神社 ↗</a>
+      <a href="https://maps.google.com/?q=36.24303416,137.968244" target="_blank" class="chip">🏫 旧開智学校 ↗</a>
+    </div>
+  </div>
+
+  <div class="map-block">
+    <div class="map-head">
+      <div class="map-title muted lang-en">🗼 Tokyo</div>
+      <div class="map-title muted lang-zh">🗼 東京エリア</div>
+      <a href="https://www.google.com/maps/dir/35.65966559,139.70079597/35.66765888,139.7001969/35.66206854,139.74326866/35.67361903,139.75587101/35.68019212,139.75810386/35.67692888,139.76386857/35.67108219,139.76468276/35.68123,139.76712/35.694999,139.762664/35.70236,139.77453" target="_blank" class="map-btn">📍 <span class="lang-en">Open All 10 Pins in Google Maps</span><span class="lang-zh">一次過開晒 10 個點</span></a>
+    </div>
+    <div class="map-frame">
+      <div id="tokyo-map" class="trip-map"></div>
+    </div>
+    <div class="map-links">
+      <a href="https://maps.google.com/?q=35.70236,139.77453" target="_blank" class="chip">🎮 秋葉原 ↗</a>
+      <a href="https://maps.google.com/?q=35.694999,139.762664" target="_blank" class="chip">🎿 御茶ノ水 ↗</a>
+      <a href="https://maps.google.com/?q=35.68123,139.76712" target="_blank" class="chip">🚉 東京駅 ↗</a>
+      <a href="https://maps.google.com/?q=35.67692888,139.76386857" target="_blank" class="chip">🎌 東京国際フォーラム ↗</a>
+      <a href="https://maps.google.com/?q=35.68019212,139.75810386" target="_blank" class="chip">🌳 皇居外苑 ↗</a>
+      <a href="https://maps.google.com/?q=35.67361903,139.75587101" target="_blank" class="chip">🌿 日比谷公園 ↗</a>
+      <a href="https://maps.google.com/?q=35.67108219,139.76468276" target="_blank" class="chip">🍣 銀座 ↗</a>
+      <a href="https://maps.google.com/?q=35.66206854,139.74326866" target="_blank" class="chip">✨ teamLab Borderless ↗</a>
+      <a href="https://maps.google.com/?q=35.65966559,139.70079597" target="_blank" class="chip">🛍 渋谷 ↗</a>
+      <a href="https://maps.google.com/?q=35.66765888,139.7001969" target="_blank" class="chip">🏐 代々木第一体育館 ↗</a>
+      <a href="https://maps.google.com/?q=35.5507187,139.78801125" target="_blank" class="chip">✈️ 羽田空港 HND ↗</a>
+      <a href="https://maps.google.com/?q=35.76454,140.38603" target="_blank" class="chip">✈️ 成田空港 NRT ↗</a>
     </div>
   </div>
 </section>
@@ -1111,31 +1143,65 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   (function () {
-    var el = document.getElementById('shiga-map');
-    if (!el || typeof L === 'undefined') return;
-    var pins = [
-      { name: '熊の湯スキー場', emoji: '⛷', lat: 36.683472, lng: 138.4957763, cid: '4150992025451626422', dir: 'top' },
-      { name: '小石屋旅館', emoji: '🏯', lat: 36.7350796, lng: 138.4302783, cid: '1390055914880155706', dir: 'top', dx: -12, dy: -6 },
-      { name: '湯本旅館', emoji: '🛁', lat: 36.73446, lng: 138.433203, cid: '16533738723587904089', dir: 'bottom', dx: 12, dy: 6 },
-      { name: '地獄谷野猿公苑', emoji: '🐒', lat: 36.732685, lng: 138.4621364, cid: '17747995036593542687', dir: 'top' },
-      { name: '湯田中駅', emoji: '🚉', lat: 36.7416383, lng: 138.4147279, cid: '14505171755232444056', dir: 'top' }
+    if (typeof L === 'undefined') return;
+    var MAPS = [
+      { id: 'shiga-map', pins: [
+        { name: '熊の湯スキー場', emoji: '⛷', lat: 36.683472, lng: 138.4957763, cid: '4150992025451626422', dir: 'top' },
+        { name: '横手山スキー場', emoji: '⛷', lat: 36.67727623, lng: 138.51027394, dir: 'bottom', note: '11/29 強風で休業 · closed (strong wind)' },
+        { name: '小石屋旅館', emoji: '🏯', lat: 36.7350796, lng: 138.4302783, cid: '1390055914880155706', dir: 'top', dx: -12, dy: -6 },
+        { name: '湯本旅館', emoji: '🛁', lat: 36.73446, lng: 138.433203, cid: '16533738723587904089', dir: 'bottom', dx: 12, dy: 6 },
+        { name: '地獄谷野猿公苑', emoji: '🐒', lat: 36.732685, lng: 138.4621364, cid: '17747995036593542687', dir: 'top' },
+        { name: '湯田中駅', emoji: '🚉', lat: 36.7416383, lng: 138.4147279, cid: '14505171755232444056', dir: 'top' }
+      ]},
+      { id: 'nagano-map', pins: [
+        { name: '善光寺', emoji: '⛩', lat: 36.66160265, lng: 138.18770434, cid: '17652590994378723118', dir: 'top' },
+        { name: '長野駅', emoji: '🚉', lat: 36.64470, lng: 138.18868, dir: 'bottom' },
+        { name: '戸隠神社奥社', emoji: '🌲', lat: 36.76102986, lng: 138.06904089, dir: 'top' }
+      ]},
+      { id: 'matsumoto-map', pins: [
+        { name: '松本城', emoji: '🏯', lat: 36.23865909, lng: 137.96886542, dir: 'top' },
+        { name: '松本市立博物館', emoji: '🏛', lat: 36.23531784, lng: 137.96924588, dir: 'left', dx: -10, dy: -4 },
+        { name: '松本市美術館', emoji: '🎨', lat: 36.23161301, lng: 137.97654153, dir: 'bottom' },
+        { name: '縄手通り', emoji: '🐸', lat: 36.23465837, lng: 137.972402, dir: 'bottom', dx: 10, dy: 4 },
+        { name: '四柱神社', emoji: '⛩', lat: 36.23496336, lng: 137.97037126, dir: 'top' },
+        { name: '旧開智学校', emoji: '🏫', lat: 36.24303416, lng: 137.968244, dir: 'top' }
+      ]},
+      { id: 'tokyo-map', pins: [
+        { name: '秋葉原', emoji: '🎮', lat: 35.70236, lng: 139.77453, dir: 'top' },
+        { name: '御茶ノ水', emoji: '🎿', lat: 35.694999, lng: 139.762664, dir: 'top' },
+        { name: '東京駅', emoji: '🚉', lat: 35.68123, lng: 139.76712, dir: 'right' },
+        { name: '東京国際フォーラム', emoji: '🎌', lat: 35.67692888, lng: 139.76386857, dir: 'right', note: 'MAPPA EXPO' },
+        { name: '皇居外苑', emoji: '🌳', lat: 35.68019212, lng: 139.75810386, dir: 'top' },
+        { name: '日比谷公園', emoji: '🌿', lat: 35.67361903, lng: 139.75587101, dir: 'left' },
+        { name: '銀座', emoji: '🍣', lat: 35.67108219, lng: 139.76468276, dir: 'bottom', note: '鮨 いつつ' },
+        { name: 'teamLab Borderless', emoji: '✨', lat: 35.66206854, lng: 139.74326866, dir: 'bottom' },
+        { name: '渋谷', emoji: '🛍', lat: 35.65966559, lng: 139.70079597, dir: 'bottom' },
+        { name: '代々木第一体育館', emoji: '🏐', lat: 35.66765888, lng: 139.7001969, dir: 'top', note: '12/5 バレーボール観戦' }
+      ]}
     ];
-    var map = L.map('shiga-map', { scrollWheelZoom: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'
-    }).addTo(map);
-    var bounds = [];
-    pins.forEach(function (p) {
-      var icon = L.divIcon({ className: 'pin-icon', html: '<span>' + p.emoji + '</span>', iconSize: [30, 30], iconAnchor: [15 - (p.dx || 0), 15 - (p.dy || 0)] });
-      L.marker([p.lat, p.lng], { icon: icon }).addTo(map)
-        .bindTooltip(p.name, { permanent: true, direction: p.dir, offset: [0, p.dir === 'bottom' ? 16 : -16], className: 'pin-label' })
-        .bindPopup('<strong>' + p.emoji + ' ' + p.name + '</strong><br><a href="https://maps.google.com/?cid=' + p.cid + '" target="_blank">Google Maps ↗</a>');
-      bounds.push([p.lat, p.lng]);
+    MAPS.forEach(function (m) {
+      var el = document.getElementById(m.id);
+      if (!el) return;
+      var map = L.map(m.id, { scrollWheelZoom: false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'
+      }).addTo(map);
+      var bounds = [];
+      m.pins.forEach(function (p) {
+        var icon = L.divIcon({ className: 'pin-icon', html: '<span>' + p.emoji + '</span>', iconSize: [30, 30], iconAnchor: [15 - (p.dx || 0), 15 - (p.dy || 0)] });
+        var link = p.cid ? 'https://maps.google.com/?cid=' + p.cid : 'https://maps.google.com/?q=' + p.lat + ',' + p.lng;
+        var offset = [p.dir === 'right' ? 16 : p.dir === 'left' ? -16 : 0,
+                      p.dir === 'bottom' ? 16 : p.dir === 'top' ? -16 : 0];
+        L.marker([p.lat, p.lng], { icon: icon }).addTo(map)
+          .bindTooltip(p.name, { permanent: true, direction: p.dir, offset: offset, className: 'pin-label' })
+          .bindPopup('<strong>' + p.emoji + ' ' + p.name + '</strong>' + (p.note ? '<br>' + p.note : '') + '<br><a href="' + link + '" target="_blank">Google Maps ↗</a>');
+        bounds.push([p.lat, p.lng]);
+      });
+      map.fitBounds(bounds, { padding: [36, 36] });
+      map.on('click', function () { map.scrollWheelZoom.enable(); });
+      map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
     });
-    map.fitBounds(bounds, { padding: [36, 36] });
-    map.on('click', function () { map.scrollWheelZoom.enable(); });
-    map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
   })();
 </script>
 </body>
