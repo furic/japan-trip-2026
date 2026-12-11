@@ -1115,8 +1115,8 @@
     if (!el || typeof L === 'undefined') return;
     var pins = [
       { name: '熊の湯スキー場', emoji: '⛷', lat: 36.683472, lng: 138.4957763, cid: '4150992025451626422', dir: 'top' },
-      { name: '小石屋旅館', emoji: '🏯', lat: 36.7350796, lng: 138.4302783, cid: '1390055914880155706', dir: 'top' },
-      { name: '湯本旅館', emoji: '🛁', lat: 36.73446, lng: 138.433203, cid: '16533738723587904089', dir: 'bottom' },
+      { name: '小石屋旅館', emoji: '🏯', lat: 36.7350796, lng: 138.4302783, cid: '1390055914880155706', dir: 'top', dx: -12, dy: -6 },
+      { name: '湯本旅館', emoji: '🛁', lat: 36.73446, lng: 138.433203, cid: '16533738723587904089', dir: 'bottom', dx: 12, dy: 6 },
       { name: '地獄谷野猿公苑', emoji: '🐒', lat: 36.732685, lng: 138.4621364, cid: '17747995036593542687', dir: 'top' },
       { name: '湯田中駅', emoji: '🚉', lat: 36.7416383, lng: 138.4147279, cid: '14505171755232444056', dir: 'top' }
     ];
@@ -1127,7 +1127,7 @@
     }).addTo(map);
     var bounds = [];
     pins.forEach(function (p) {
-      var icon = L.divIcon({ className: 'pin-icon', html: '<span>' + p.emoji + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] });
+      var icon = L.divIcon({ className: 'pin-icon', html: '<span>' + p.emoji + '</span>', iconSize: [30, 30], iconAnchor: [15 - (p.dx || 0), 15 - (p.dy || 0)] });
       L.marker([p.lat, p.lng], { icon: icon }).addTo(map)
         .bindTooltip(p.name, { permanent: true, direction: p.dir, offset: [0, p.dir === 'bottom' ? 16 : -16], className: 'pin-label' })
         .bindPopup('<strong>' + p.emoji + ' ' + p.name + '</strong><br><a href="https://maps.google.com/?cid=' + p.cid + '" target="_blank">Google Maps ↗</a>');
