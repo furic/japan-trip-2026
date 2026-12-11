@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Japan Trip 2026 · Richard Fu</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
 
@@ -175,6 +176,23 @@
   @media (prefers-color-scheme: dark) { .map-btn { color: #12161C; } }
   .map-frame { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .map-frame iframe { display: block; width: 100%; border: 0; }
+  #shiga-map { height: 360px; width: 100%; z-index: 0; }
+  .pin-icon { background: none; border: none; }
+  .pin-icon span {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--vermillion);
+    font-size: 15px; line-height: 1;
+    box-shadow: 0 1px 5px rgba(0,0,0,.35);
+  }
+  .leaflet-tooltip.pin-label {
+    background: rgba(30,36,46,.9); color: #fff; border: none;
+    border-radius: 6px; padding: 2px 7px;
+    font-family: 'Noto Sans TC', sans-serif; font-size: 11px; font-weight: 700;
+    box-shadow: none; white-space: nowrap;
+  }
+  .leaflet-tooltip.pin-label::before { display: none; }
+  .leaflet-popup-content { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; }
   .map-links { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   .chip {
     font-size: 11px; background: var(--surface2); padding: 5px 12px; border-radius: 999px;
@@ -466,7 +484,7 @@
       <a href="https://www.google.com/maps/dir/36.683472,138.4957763/36.7350796,138.4302783/36.73446,138.433203/36.732685,138.4621364/36.7416383,138.4147279/@36.715,138.455,13z" target="_blank" class="map-btn">📍 <span class="lang-en">Open All 5 Pins in Google Maps</span><span class="lang-zh">一次過開晒 5 個點</span></a>
     </div>
     <div class="map-frame">
-      <iframe src="https://maps.google.com/maps?ll=36.715,138.456&z=13&t=&ie=UTF8&iwloc=&output=embed" height="360" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div id="shiga-map"></div>
     </div>
     <div class="map-links">
       <a href="https://maps.google.com/?cid=4150992025451626422" target="_blank" class="chip">⛷ 熊の湯スキー場 ↗</a>
@@ -1067,8 +1085,8 @@
 
 <!-- ── FOOTER ── -->
 <div class="footer">
-  <div class="lang-en">Japan Trip 2026 · Richard Fu · Last updated Dec 9, 2026</div>
-  <div class="lang-zh">東京長野之旅 2026 · Richard Fu · 最後更新：2026 年 12 月 9 日</div>
+  <div class="lang-en">Japan Trip 2026 · Richard Fu · Last updated Dec 12, 2026</div>
+  <div class="lang-zh">東京長野之旅 2026 · Richard Fu · 最後更新：2026 年 12 月 12 日</div>
   <div class="lang-en">Print: File → Print → Save as PDF</div>
   <div class="lang-zh">列印：檔案 → 列印 → 另存為 PDF</div>
 </div>
@@ -1088,6 +1106,36 @@
       var saved = localStorage.getItem('trip-lang');
       if (saved === 'zh') setLang('zh');
     } catch (e) {}
+  })();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  (function () {
+    var el = document.getElementById('shiga-map');
+    if (!el || typeof L === 'undefined') return;
+    var pins = [
+      { name: '熊の湯スキー場', emoji: '⛷', lat: 36.683472, lng: 138.4957763, cid: '4150992025451626422', dir: 'top' },
+      { name: '小石屋旅館', emoji: '🏯', lat: 36.7350796, lng: 138.4302783, cid: '1390055914880155706', dir: 'top' },
+      { name: '湯本旅館', emoji: '🛁', lat: 36.73446, lng: 138.433203, cid: '16533738723587904089', dir: 'bottom' },
+      { name: '地獄谷野猿公苑', emoji: '🐒', lat: 36.732685, lng: 138.4621364, cid: '17747995036593542687', dir: 'top' },
+      { name: '湯田中駅', emoji: '🚉', lat: 36.7416383, lng: 138.4147279, cid: '14505171755232444056', dir: 'top' }
+    ];
+    var map = L.map('shiga-map', { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    var bounds = [];
+    pins.forEach(function (p) {
+      var icon = L.divIcon({ className: 'pin-icon', html: '<span>' + p.emoji + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] });
+      L.marker([p.lat, p.lng], { icon: icon }).addTo(map)
+        .bindTooltip(p.name, { permanent: true, direction: p.dir, offset: [0, p.dir === 'bottom' ? 16 : -16], className: 'pin-label' })
+        .bindPopup('<strong>' + p.emoji + ' ' + p.name + '</strong><br><a href="https://maps.google.com/?cid=' + p.cid + '" target="_blank">Google Maps ↗</a>');
+      bounds.push([p.lat, p.lng]);
+    });
+    map.fitBounds(bounds, { padding: [36, 36] });
+    map.on('click', function () { map.scrollWheelZoom.enable(); });
+    map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
   })();
 </script>
 </body>
