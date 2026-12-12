@@ -303,6 +303,18 @@
     .nav, .lang-switch { display: none; }
     body { background: #fff; }
   }
+
+  .blog-note { font-size: 12.5px; color: var(--muted); margin: -8px 0 16px; }
+  .blog-status { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .blog-status .pill { font-size: 12.5px; padding: 7px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink2); }
+  article.post { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; }
+  article.post h3 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+  .p-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .ver-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .ver-btn { font-size: 13px; font-weight: 700; padding: 8px 16px; min-height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink2); cursor: pointer; }
+  .ver-btn.on { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .ver-btn.copy-btn { margin-left: auto; }
+  .post-body { white-space: pre-wrap; font-size: 14.5px; line-height: 1.9; }
 </style>
 </head>
 <body data-lang="en">
@@ -320,6 +332,7 @@
       <a class="nl" href="#budget">Budget</a>
       <a class="nl" href="#taxrefund">Tax Refund</a>
       <a class="nl" href="#total">Total</a>
+      <a class="nl" href="#blog">Blog</a>
     </span>
     <span class="lang-zh">
       <a class="nl" href="#maps">地圖</a>
@@ -329,6 +342,7 @@
       <a class="nl" href="#budget">預算</a>
       <a class="nl" href="#taxrefund">退稅對比</a>
       <a class="nl" href="#total">總計</a>
+      <a class="nl" href="#blog">博客</a>
     </span>
     <span class="lang-switch">
       <button type="button" id="btn-en" class="on" onclick="setLang('en')">EN</button>
@@ -1116,6 +1130,139 @@
   </div>
 </section>
 
+<!-- ── BLOG ── -->
+<section id="blog">
+  <div class="sec-head lang-en"><h2>📝 Travel Blog</h2><div class="sec-sub">Xiaohongshu series · Cantonese first, Simplified after</div></div>
+  <div class="sec-head lang-zh"><h2>📝 旅行 Blog</h2><div class="sec-sub">ブログ</div></div>
+  <div class="blog-note lang-zh">小紅書連載 · 廣東話版行先，簡體版喺後面</div>
+  <div class="blog-status">
+    <span class="pill"><span class="lang-en">Day 1–8 · Published on Xiaohongshu</span><span class="lang-zh">Day 1–8 · 已喺小紅書發佈</span></span>
+    <span class="pill"><span class="lang-en">Day 9–11 · Drafts below, unpublished</span><span class="lang-zh">Day 9–11 · 草稿收錄喺下面，未發佈</span></span>
+    <span class="pill"><span class="lang-en">Day 12–14 · Not written yet</span><span class="lang-zh">Day 12–14 · 未寫</span></span>
+  </div>
+  <article class="post" data-title-yue="東京長野之旅2026 Day9：戶隱奧社" data-title-zh="东京长野之旅2026 Day9：户隐奥社">
+    <h3 class="p-title">東京長野之旅2026 Day9：戶隱奧社</h3>
+    <div class="p-meta"><span class="lang-en">Dec 1 (Tue) · Draft (revised & confirmed Dec 2)</span><span class="lang-zh">12 月 1 日（星期二）· 草稿（12 月 2 日修訂確認）</span></div>
+    <div class="ver-bar">
+      <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
+      <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
+      <button type="button" class="ver-btn copy-btn" onclick="copyPost(this)">複製全文</button>
+    </div>
+    <div class="post-body" data-ver="yue">12月1日（星期二）
+
+今朝喺湯本食完早餐、浸埋最後一浸，退房前老闆娘叫我按習俗敲一敲「平安鐘」，保佑一路平安。七日六夜嘅澀溫泉行程結束，我諗大概冇幾多人會好似我咁留咁多日深度遊，好多都係一兩日，之後好似之前室友咁，走馬看花一日浸晒九番湯。一開始我都覺得好似放太多日，餐廳冇幾間、夜晚除咗浸溫泉冇嘢做，但咁樣先可以真正體驗九湯，同埋好好感受小溫泉街嘅慢節奏氛圍。
+
+老闆娘開車送我返到湯田中之後，搭電車返長野。行李放低喺酒店 Sotetsu 後，就馬不停蹄咁搭巴士去戶隱。去到奧社入口落車，沿住兩公里杉並木行上去，兩邊都係幾百年嘅大杉，雪地行起嚟特別靜。行到奧社最高點，坐低食咗喺長野站買嘅飯團。
+
+食完飯團，抖夠就開始落山。奧社嗰條路全程都係雪路，落返嚟要一路小心唔好滑親，好費膝蓋。落到嚟仲有時間，本來想行小路去植物園，但周圍完全冇一個人，小徑上面又積住厚雪，行咗一小段就唔敢再行落去，返返去奧社入口間茶屋歇一陣，叫咗蕎麥糰子、蕎麥啤酒同一件鯉燒，啤酒同鯉燒都係戶隱當地做嘅。
+
+搭返程巴士返到長野，晚餐去咗車站隔籬嘅らぁめん みそ家，叫咗味噌叉燒麵大盛加筍，信州味噌湯底配粗捲麵，食完成個人暖晒。
+
+#東京長野之旅 #日本旅行 #長野 #澀溫泉 #溫泉 #戶隱神社 #日本遊記</div>
+    <div class="post-body" data-ver="zh" hidden>12月1日（星期二）
+
+今早在汤本吃完早餐、泡了最后一汤，退房前老板娘让我按习俗敲一下「平安钟」，保佑一路平安。七日六夜的涩温泉行程结束，我想大概没多少人会像我这样留这么多天深度游，很多都是一两天，然后像之前室友那样，走马看花一天泡完九番汤。一开始我也觉得好像放太多天了，餐厅没多少间、晚上除了泡温泉没事情做，但这样才可以真的体验九汤、并好好感受小温泉街的慢节奏氛围。
+
+老板娘开车送我回汤田中之后，搭电车回长野。把行李放在 Sotetsu 酒店后，就马不停蹄地搭巴士去户隐。到了奥社入口下车，沿着两公里杉并木走上去，两边都是几百年的大杉，雪地里走起来特别安静。走到奥社最高点，坐下吃了在长野站买的饭团。
+
+吃完饭团，歇够了就开始下山。奥社那条路全是雪路，下来要一直小心滑倒，很费膝盖。从奥社下来还有时间，本来想走小道去植物园，但周围完全没一个人，小径上也积着厚雪，走了一小段就不敢再走下去，回到奥社入口的茶屋歇了一会，点了荞麦团子、荞麦啤酒和一件鲤鱼烧，啤酒和鲤鱼烧都是户隐当地做的。
+
+搭返程巴士回到长野，晚餐去了车站旁边的拉面店 らぁめん みそ家，点了味噌叉烧面大盛加笋，信州味噌汤底配粗卷面，吃完整个人都暖了。
+
+#东京长野之旅 #日本旅行 #长野 #涩温泉 #温泉 #户隐神社 #日本游记</div>
+  </article>
+  <article class="post" data-title-yue="東京長野之旅2026 Day10：善光寺+松本城" data-title-zh="东京长野之旅2026 Day10：善光寺+松本城">
+    <h3 class="p-title">東京長野之旅2026 Day10：善光寺+松本城</h3>
+    <div class="p-meta"><span class="lang-en">Dec 2 (Wed) · Draft (revised Dec 12)</span><span class="lang-zh">12 月 2 日（星期三）· 草稿（12 月 12 日修訂）</span></div>
+    <div class="ver-bar">
+      <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
+      <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
+      <button type="button" class="ver-btn copy-btn" onclick="copyPost(this)">複製全文</button>
+    </div>
+    <div class="post-body" data-ver="yue">12月2日（星期三）
+
+今日做一個稱職、唔要命狂刷景點嘅遊客，5:45天仲未光就起身，行三十分鐘去善光寺參觀主持參拜，出奇地都幾多人參拜，被主持用佛珠扑頭之後，就睇咗大半個鐘和尚唸經。雖然忍唔住打咗幾個呵欠，但都尊重並堅持睇到全程。
+
+參拜完行返落仲見世通，食咗個栗子銅鑼燒做早餐，就出發去尋日先決定去嘅松本城。一個鐘車程，去到之後先搵嘢食，去咗たかぎ，食熱鴨蕎麥麵加馬刺身，鴨麵同喺澀溫泉食嘅差唔多，馬刺身入面有塊白色馬鬃脂硬到咬唔郁，直接成塊吞咗。
+
+食完去松本城，順路睇埋四柱神社和繩手通。白天嘅松本城，喺大阪睇過好多古城，唔算太震撼，不過都係要打個卡。之後經過旅客中心嗰陣，發現有個哥斯拉巡遊活動，集齊四個地方嘅松本印章就可以換松本限定徽章，時間又多，而且本來我就想去嗰幾個地方，當然唔好執輸參加。
+
+先去松本美術館順便睇草間彌生，細細個，行一個鐘左右就完，特別展要另外畀錢，唔值就冇入。然後去松本博物館同旅遊中心蓋印，哥斯拉徽章 GET！開心！
+
+趁時間尚早，就去另一「國寶」開智學校打個卡，途中又經過松本城，且天色已暗，城堡嘅射燈都打開咗，有被嗰射燈下嘅松本城驚艷到，同白天嘅松本城完全唔同，算係一個意外嘅小驚喜！
+
+晚餐去一心，試信州三文魚，仲有岩魚、飯團同大生啤。晚飯就快食完嗰陣，隔籬枱一對中年夫婦同我搭訕，太太唔識英文，但話好鍾意我著嘅史諾比衫，之後請我飲咗一杯清酒，傾咗大半個鐘。佢哋住東京郊外一個細城市，都係嚟旅行，仲邀請我去佢哋屋企住，雖然可能係酒後戲言，但好好笑，我謝過之後就告別返長野。
+
+臨時決定嚟嘅松本，等我攞到哥斯拉徽章、又睇到靚靚嘅松本城燈影、又俾人請飲酒，充滿驚喜又滿足嘅一日！
+
+回到長野後，順道去睇海報上面講嘅聖誕燈飾，點知只係沿路啲樹掛滿燈，條街又冇幾個人，完全冇聖誕氣氛，打個卡就返酒店瞓，結束呢一整日嘅長旅程。
+
+#東京長野之旅2026 #善光寺 #松本城 #松本市美術館 #草間彌生 #哥斯拉 #開智學校 #信州三文魚</div>
+    <div class="post-body" data-ver="zh" hidden>12月2日（星期三）
+
+今天做一个称职、不要命狂刷景点的游客，5:45天还没亮就起来，走三十分钟到善光寺参观主持参拜，出奇地还蛮多人参拜的，被主持用佛珠扑头后，就看了大半个钟和尚念经。虽然没忍住打了几个哈欠，但还是尊重并坚持看到全程。
+
+参拜完走回仲见世通，吃了个栗子铜锣烧做早餐，就出发去昨天才决定去的松本城。一个小时车程，到了之后先找吃的，去了高木，吃热鸭荞麦面加马刺身，鸭面和在涩温泉吃的差不多，马刺身里面有块白色马鬃脂硬到咬不动，直接整块吞了。
+
+吃完去松本城，顺路看了四柱神社和绳手通。白天的松本城，在大阪看过很多古城，不算太震撼，不过还是要打个卡。之后经过旅客中心的时候，发现有个哥斯拉巡游活动，集齐四个地方的松本印章就可以换松本限定徽章，时间又多，而且本来我就想去那几个地方，当然不能错过。
+
+先去松本美术馆顺便看草间弥生，小小的，走一个钟左右就完了，特别展要另外给钱，不值就没进。然后去松本博物馆和旅游中心盖印，哥斯拉徽章 GET！开心！
+
+趁时间尚早，就去另一“国宝”开智学校打个卡，途中又经过松本城，且天色已暗，城堡的射灯都打开了，有被那射灯下的松本城惊艳到，跟白天的松本城完全不同，算是一个意外的小惊喜！
+
+晚餐去一心，试信州三文鱼，还有岩鱼、饭团和大生啤。晚饭快吃完的时候，隔壁桌一对中年夫妇和我搭讪，妻子不会英文，但说很喜欢我身上穿的史努比衣服，然后请我喝了一杯清酒，聊了大半小时。他们住东京郊外的小城市，也是来旅行，还邀请我去他们家住，虽可能是酒后戏话，但很搞笑，我谢过后就告别回长野。
+
+临时决定来的松本，让我拿到哥斯拉徽章、又看到了漂亮的松本城灯影、又被人请喝酒，充满惊喜又满足的一天！
+
+回到长野后，顺道去看海报上说的圣诞灯饰，但其实只是在沿路的树上挂满了灯，而且街上没几个人，根本没圣诞气氛，打个卡就回酒店睡，结束这一整天的长旅程。
+
+#东京长野之旅2026 #善光寺 #松本城 #松本市美术馆 #草间弥生 #哥斯拉 #开智学校 #信州三文鱼</div>
+  </article>
+  <article class="post" data-title-yue="東京長野之旅2026 Day11：MAPPA 15週年展" data-title-zh="东京长野之旅2026 Day11：MAPPA 15周年展">
+    <h3 class="p-title">東京長野之旅2026 Day11：MAPPA 15週年展</h3>
+    <div class="p-meta"><span class="lang-en">Dec 3 (Thu) · Draft (delivered Dec 3)</span><span class="lang-zh">12 月 3 日（星期四）· 草稿（12 月 3 日交付）</span></div>
+    <div class="ver-bar">
+      <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
+      <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
+      <button type="button" class="ver-btn copy-btn" onclick="copyPost(this)">複製全文</button>
+    </div>
+    <div class="post-body" data-ver="yue">12月3日（星期四）
+
+先返到安心放行李，但前台話唔保管電腦，大概係唔想負責貴重物品，搞到我要背住背包逛景點睇展，返去要畀個差評。
+
+午餐嘅炸豬扒好好食，先¥1,500，我仲免費加咗一次沙律，食到好飽。
+
+仲有時間，就到皇居外苑行下，第3次嚟東京都未去過，一直行到日比谷公園。
+
+之後到咗心心念念嘅MAPPA 15週年展，我買嘅係入場券+電鋸人周邊，星期四嘅下晝都有唔少人，影相嗰陣都影到唔少人頭，都唔使返工嘅咩？展覽規定都好奇怪，唔畀用運動相機影，但可以用手機，我唔明有咩分別，要盜版而家嘅手機像素都卓卓有餘。我覺得展還好，冇驚艷到我亦都冇令我好失望，畢竟佢主打進擊巨人、呪術迴戰、電鋸人，然後簡單展出佢其他作品，我大多都冇聽過，不過有令我想返去睇其中一兩套。
+
+展覽最後必需嘅飢餓行銷，只准展後當日買而且只可以結算一次，我就買咗4張最平嘅明信片，電鋸人同進擊巨人嘅。
+
+晚餐去咗鮨いつつ，¥13,860，omakase 不過不失，21道菜，試咗唔同嘅魚壽司，有個應該係吞拿魚、有雪花紋，口感好好，仲有佢從好大嘅章魚腳切片、用碳嚟燒一道魚嘅表面，都好深印象。不足係冇我最愛嘅海膽、甜品只係兩粒葡萄好敷衍，不過呢個價錢都冇咩complain。
+
+返到酒店後仲搞咗個免費拉麵，又小酌兩杯酒店嘅免費梅酒同威士忌，今晚酒精超標！
+
+#東京長野之旅2026 #MAPPA #MAPPA15週年展 #電鋸人 #進擊巨人 #呪術迴戰 #皇居外苑 #日比谷公園 #東京 #鮨いつつ</div>
+    <div class="post-body" data-ver="zh" hidden>12月3日（星期四）
+
+先回到安心放行李，但前台说不保管电脑，大概是不想负责贵重物品，搞到我要背着背包逛景点看展，回去要给个差评。
+
+午餐的炸猪扒很好吃，才¥1,500，我还免费加了一次沙律，吃到好饱。
+
+还有时间，就到皇居外苑走走，第3次来东京都没去过，一直逛到日比谷公园。
+
+之后到了心心念念的MAPPA 15周年展，我买的是入场券+电锯人周边，周四的下午也有不少人，拍照时都拍到不少人头，都不用上班的吗？展览规定也很奇怪，不让用运动相机拍，但可以用手机，我不懂有什么分别，要盗版现在的手机像素也绰绰有余。我觉得展还好，没有惊艳到我也没令我很失望，毕竟它主打进击巨人、咒术回战、电锯人，然后简单展出它其他作品，我大多都没听过，不过有令我想回去看其中一两套。
+
+展览最后必需的饥饿营销，只准展后当天买且只能结算一次，我就买了4张最便宜的明信片，电锯人和进击巨人的。
+
+晚餐去了鮨いつつ，¥13,860，omakase 不过不失，21道菜，试了不同的鱼寿司，有个应该是吞拿鱼、有雪花纹，口感很好，还有他从很大的章鱼脚切片、用碳来烧一道鱼的表面，也很深印象。不足是没有我最爱的海胆、甜品只是两颗葡萄很敷衍，不过这价钱也没什么complain。
+
+回到酒店后还搞了个免费拉面，又小酌两杯酒店的免费梅酒和威士忌，今晚酒精超标！
+
+#东京长野之旅2026 #MAPPA #MAPPA15周年展 #电锯人 #进击巨人 #咒术回战 #皇居外苑 #日比谷公园 #东京 #鮨いつつ</div>
+  </article>
+</section>
+
 <!-- ── FOOTER ── -->
 <div class="footer">
   <div class="lang-en">Japan Trip 2026 · Richard Fu · Last updated Dec 12, 2026</div>
@@ -1126,6 +1273,31 @@
 
 </div>
 <script>
+
+  function setPostVer(btn, ver) {
+    var art = btn.closest('article.post');
+    art.querySelectorAll('.post-body').forEach(function (b) { b.hidden = b.getAttribute('data-ver') !== ver; });
+    art.querySelector('.p-title').textContent = art.getAttribute(ver === 'zh' ? 'data-title-zh' : 'data-title-yue');
+    art.querySelectorAll('.ver-btn:not(.copy-btn)').forEach(function (b) { b.classList.toggle('on', b === btn); });
+    art.setAttribute('data-cur', ver);
+  }
+  function copyPost(btn) {
+    var art = btn.closest('article.post');
+    var ver = art.getAttribute('data-cur') || 'yue';
+    var title = art.getAttribute(ver === 'zh' ? 'data-title-zh' : 'data-title-yue');
+    var body = art.querySelector('.post-body[data-ver="' + ver + '"]').textContent;
+    var text = title + '\n\n' + body;
+    function done() { var old = btn.textContent; btn.textContent = '✓ 已複製'; setTimeout(function () { btn.textContent = old; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
   function setLang(l) {
     document.body.setAttribute('data-lang', l);
     document.documentElement.lang = l === 'zh' ? 'zh-Hant-HK' : 'en';
