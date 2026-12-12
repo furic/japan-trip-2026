@@ -315,6 +315,11 @@
   .ver-btn.on { background: var(--indigo); border-color: var(--indigo); color: #fff; }
   .ver-btn.copy-btn { margin-left: auto; }
   .post-body { white-space: pre-wrap; font-size: 14.5px; line-height: 1.9; }
+
+  .post-body[data-ver="en"] { display: none; }
+  body[data-lang="en"] .post-body[data-ver="en"] { display: block; }
+  body[data-lang="en"] .post-body[data-ver="yue"], body[data-lang="en"] .post-body[data-ver="zh"] { display: none !important; }
+  body[data-lang="en"] .ver-bar { display: none; }
 </style>
 </head>
 <body data-lang="en">
@@ -1132,7 +1137,7 @@
 
 <!-- ── BLOG ── -->
 <section id="blog">
-  <div class="sec-head lang-en"><h2>📝 Travel Blog</h2><div class="sec-sub">Xiaohongshu series · Cantonese first, Simplified after</div></div>
+  <div class="sec-head lang-en"><h2>📝 Travel Blog</h2><div class="sec-sub">Xiaohongshu series · translated from Cantonese</div></div>
   <div class="sec-head lang-zh"><h2>📝 旅行 Blog</h2><div class="sec-sub">ブログ</div></div>
   <div class="blog-note lang-zh">小紅書連載 · 廣東話版行先，簡體版喺後面</div>
   <div class="blog-status">
@@ -1141,7 +1146,8 @@
     <span class="pill"><span class="lang-en">Day 12–14 · Not written yet</span><span class="lang-zh">Day 12–14 · 未寫</span></span>
   </div>
   <article class="post" data-title-yue="東京長野之旅2026 Day9：戶隱奧社" data-title-zh="东京长野之旅2026 Day9：户隐奥社">
-    <h3 class="p-title">東京長野之旅2026 Day9：戶隱奧社</h3>
+    <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 9: Togakushi Okusha</h3>
+    <h3 class="p-title lang-zh">東京長野之旅2026 Day9：戶隱奧社</h3>
     <div class="p-meta"><span class="lang-en">Dec 1 (Tue) · Draft (revised & confirmed Dec 2)</span><span class="lang-zh">12 月 1 日（星期二）· 草稿（12 月 2 日修訂確認）</span></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
@@ -1170,9 +1176,21 @@
 搭返程巴士回到长野，晚餐去了车站旁边的拉面店 らぁめん みそ家，点了味噌叉烧面大盛加笋，信州味噌汤底配粗卷面，吃完整个人都暖了。
 
 #东京长野之旅 #日本旅行 #长野 #涩温泉 #温泉 #户隐神社 #日本游记</div>
+    <div class="post-body" data-ver="en">December 1 (Tuesday)
+
+After breakfast at Yumoto and one last soak this morning, before checking out the okami had me ring the &quot;peace bell&quot; as custom dictates, for a safe journey. Seven days and six nights in Shibu Onsen came to an end. I reckon not many people stay this long to explore in depth like I did — most do a day or two, or like my earlier roommate, rush through all nine baths in a single day. At first I thought I&#x27;d allocated too many days: hardly any restaurants, and nothing to do at night except soak. But that&#x27;s exactly what let me properly experience the nine baths and soak up the slow pace of a small onsen town.
+
+After the okami drove me back to Yudanaka, I took the train back to Nagano. Dropped my bags at the Sotetsu hotel, then hopped straight on a bus to Togakushi. Got off at the Okusha entrance and walked up the two-kilometre cedar avenue, centuries-old giant cedars on both sides, especially quiet in the snow. At the top by the Okusha shrine, I sat down and ate the onigiri I&#x27;d bought at Nagano Station.
+
+After eating and resting up, I headed back down. The whole Okusha path was snow-covered, so the descent meant watching every step not to slip — hard on the knees. Back at the bottom with time to spare, I thought about taking a side trail to the botanical garden, but there wasn&#x27;t a single person around and the path was buried in thick snow. I walked a short stretch, lost my nerve, and went back to the tea house by the Okusha entrance to rest, ordering soba dumplings, soba beer and a taiyaki — the beer and taiyaki were both made locally in Togakushi.
+
+Bus back to Nagano, dinner at Ramen Miso-ya next to the station: a large miso chashu ramen with bamboo shoots. Shinshu miso broth with thick curly noodles — warmed me right up.
+
+#TokyoNaganoTrip #JapanTravel #Nagano #ShibuOnsen #Onsen #TogakushiShrine #JapanDiary</div>
   </article>
   <article class="post" data-title-yue="東京長野之旅2026 Day10：善光寺+松本城" data-title-zh="东京长野之旅2026 Day10：善光寺+松本城">
-    <h3 class="p-title">東京長野之旅2026 Day10：善光寺+松本城</h3>
+    <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 10: Zenkoji + Matsumoto Castle</h3>
+    <h3 class="p-title lang-zh">東京長野之旅2026 Day10：善光寺+松本城</h3>
     <div class="p-meta"><span class="lang-en">Dec 2 (Wed) · Draft (revised Dec 12)</span><span class="lang-zh">12 月 2 日（星期三）· 草稿（12 月 12 日修訂）</span></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
@@ -1217,9 +1235,29 @@
 回到长野后，顺道去看海报上说的圣诞灯饰，但其实只是在沿路的树上挂满了灯，而且街上没几个人，根本没圣诞气氛，打个卡就回酒店睡，结束这一整天的长旅程。
 
 #东京长野之旅2026 #善光寺 #松本城 #松本市美术馆 #草间弥生 #哥斯拉 #开智学校 #信州三文鱼</div>
+    <div class="post-body" data-ver="en">December 2 (Wednesday)
+
+Today I played the diligent, life-risking sightseer: up at 5:45 while it was still dark, thirty-minute walk to Zenkoji for the head priest&#x27;s morning service. Surprisingly well attended. After the priest tapped my head with his prayer beads, I watched the monks chant for over half an hour. I couldn&#x27;t help yawning a few times, but respectfully stuck it out to the end.
+
+After the service I walked back down Nakamise-dori, had a chestnut dorayaki for breakfast, then set off for Matsumoto Castle — a trip I&#x27;d only decided on yesterday. An hour by train; food first when I arrived, at Takagi: hot duck soba plus horse sashimi. The duck soba was much like the one in Shibu Onsen; the horse sashimi had a piece of white mane fat so hard I couldn&#x27;t chew it and just swallowed it whole.
+
+After lunch, Matsumoto Castle, passing Yohashira Shrine and Nawate-dori on the way. The castle by day: having seen plenty of old castles in Osaka, I wasn&#x27;t blown away, but it still deserved a check-in photo. Then, passing the tourist centre, I discovered a Godzilla stamp rally — collect stamps from four spots around Matsumoto to redeem a Matsumoto-exclusive badge. I had time, and the spots were places I wanted to visit anyway, so of course I joined in rather than miss out.
+
+First the Matsumoto City Museum of Art for Yayoi Kusama — small, done in about an hour; the special exhibition cost extra and didn&#x27;t look worth it, so I skipped it. Then stamps at the Matsumoto City Museum and the tourist centre — Godzilla badge GET! Delighted!
+
+With time still to spare, I went to check in at the other &quot;national treasure&quot;, the Former Kaichi School, passing Matsumoto Castle again on the way. By then it was dark and the castle floodlights were on — the illuminated castle genuinely stunned me, completely different from the daytime version. A lovely unexpected surprise!
+
+Dinner at Isshin: Shinshu salmon, plus char, onigiri and a large draft beer. Near the end of the meal, a middle-aged couple at the next table struck up a conversation. The wife didn&#x27;t speak English but said she loved my Snoopy shirt; they bought me a cup of sake and we chatted for over half an hour. They live in a small city on Tokyo&#x27;s outskirts and were travelling too; they even invited me to stay at their home. Probably sake talking, but it was a good laugh. I thanked them, said goodbye, and headed back to Nagano.
+
+A spur-of-the-moment Matsumoto trip that got me a Godzilla badge, a beautifully floodlit castle, and a free drink from strangers — a day full of surprises and satisfaction!
+
+Back in Nagano, I detoured to see the Christmas lights from the poster, only to find lights strung on the roadside trees, hardly anyone around, zero Christmas atmosphere. Took a photo and went back to the hotel to sleep, ending this long day.
+
+#TokyoNaganoTrip2026 #Zenkoji #MatsumotoCastle #MatsumotoCityMuseumOfArt #YayoiKusama #Godzilla #KaichiSchool #ShinshuSalmon</div>
   </article>
   <article class="post" data-title-yue="東京長野之旅2026 Day11：MAPPA 15週年展" data-title-zh="东京长野之旅2026 Day11：MAPPA 15周年展">
-    <h3 class="p-title">東京長野之旅2026 Day11：MAPPA 15週年展</h3>
+    <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 11: MAPPA 15th Anniversary Exhibition</h3>
+    <h3 class="p-title lang-zh">東京長野之旅2026 Day11：MAPPA 15週年展</h3>
     <div class="p-meta"><span class="lang-en">Dec 3 (Thu) · Draft (delivered Dec 3)</span><span class="lang-zh">12 月 3 日（星期四）· 草稿（12 月 3 日交付）</span></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
@@ -1260,6 +1298,23 @@
 回到酒店后还搞了个免费拉面，又小酌两杯酒店的免费梅酒和威士忌，今晚酒精超标！
 
 #东京长野之旅2026 #MAPPA #MAPPA15周年展 #电锯人 #进击巨人 #咒术回战 #皇居外苑 #日比谷公园 #东京 #鮨いつつ</div>
+    <div class="post-body" data-ver="en">December 3 (Thursday)
+
+First back to Anshin to drop my luggage, but the front desk said they don&#x27;t store laptops — probably don&#x27;t want responsibility for valuables — so I had to sightsee and tour the exhibition with my backpack on. Leaving them a bad review when I get back.
+
+Lunch tonkatsu was delicious, only ¥1,500, and I got a free salad refill, ate till I was stuffed.
+
+With time to spare, I strolled the Imperial Palace Outer Gardens — third trip to Tokyo and I&#x27;d never been — walking all the way to Hibiya Park.
+
+Then the long-awaited MAPPA 15th Anniversary Exhibition. My ticket came with Chainsaw Man merch. Thursday afternoon and still plenty of people; lots of heads in my photos — don&#x27;t these people have jobs? The exhibition rules were odd too: no action cameras, but phones allowed. I don&#x27;t see the difference; if you wanted to pirate, phone cameras are more than good enough these days. The exhibition itself was fine — didn&#x27;t blow me away, didn&#x27;t disappoint either. It mainly featured Attack on Titan, Jujutsu Kaisen and Chainsaw Man, with brief displays of their other works, most of which I&#x27;d never heard of, though it did make me want to go watch one or two of them.
+
+The obligatory hunger marketing at the end: merch only sold on the day, one checkout only. I bought the four cheapest postcards, Chainsaw Man and Attack on Titan ones.
+
+Dinner at Sushi Itsutsu, ¥13,860, an omakase that was neither here nor there: 21 courses of different fish sushi. One was probably tuna with marbling, great texture; the chef slicing from a huge octopus leg and torching a fish&#x27;s surface with charcoal also left an impression. Downsides: none of my beloved sea urchin, and dessert was just two grapes, pretty perfunctory — but at this price, no complaints.
+
+Back at the hotel I still squeezed in the free ramen, plus a couple of glasses of the hotel&#x27;s free plum wine and whisky. Alcohol quota exceeded tonight!
+
+#TokyoNaganoTrip2026 #MAPPA #MAPPA15thAnniversary #ChainsawMan #AttackOnTitan #JujutsuKaisen #ImperialPalaceOuterGardens #HibiyaPark #Tokyo #SushiItsutsu</div>
   </article>
 </section>
 
