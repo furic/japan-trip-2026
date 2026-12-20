@@ -312,9 +312,8 @@
   .p-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
   .p-meta .ig-link { color: var(--vermillion); font-weight: 700; text-decoration: none; white-space: nowrap; }
   .p-meta .ig-link:hover { text-decoration: underline; }
-  .ig-embed { margin: 0 0 14px; }
-  .ig-embed summary { cursor: pointer; color: var(--vermillion); font-weight: 700; font-size: 13.5px; }
-  .ig-embed iframe { width: min(540px, 100%); height: min(760px, 145vw); border: 0; border-radius: 12px; margin-top: 10px; background: #fff; }
+  .ig-embed { margin: 0 0 16px; }
+  .ig-embed iframe { width: min(540px, 100%); height: min(760px, 145vw); border: 0; border-radius: 12px; background: #fff; display: block; }
   .ver-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .ver-btn { font-size: 13px; font-weight: 700; padding: 8px 16px; min-height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink2); cursor: pointer; }
   .ver-btn.on { background: var(--indigo); border-color: var(--indigo); color: #fff; }
@@ -1060,7 +1059,7 @@
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 1: Akihabara · Late-Night Arrival</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day1：秋葉原．深夜抵達</h3>
     <div class="p-meta"><span class="lang-en">Nov 23 (Mon)</span><span class="lang-zh">11 月 23 日（星期一）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DgIHoUpB4DL/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DgIHoUpB4DL/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DgIHoUpB4DL/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1092,7 +1091,7 @@ Staying in a capsule hotel this time. Since my last stay — onsen and free drin
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 2: Ochanomizu · Ski Gear</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day2：御茶之水．雪具</h3>
     <div class="p-meta"><span class="lang-en">Nov 24 (Tue)</span><span class="lang-zh">11 月 24 日（星期二）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DgKWqPABRYH/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DgKWqPABRYH/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DgKWqPABRYH/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1124,7 +1123,7 @@ Dinner back at the hotel, free dinner — simple ramen and rice (no meat), saved
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 3: Nagano + Shibu Onsen · Two Baths at Night</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day3：長野＋渋溫泉．夜泡兩湯</h3>
     <div class="p-meta"><span class="lang-en">Nov 25 (Wed)</span><span class="lang-zh">11 月 25 日（星期三）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DgMkUvEBk21/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DgMkUvEBk21/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DgMkUvEBk21/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1156,7 +1155,7 @@ After the bath nothing much to do, back to the hotel. Koishiya on the onsen stre
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 4: Kumanoyu · Last Off the Mountain</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day4：熊之湯．滑到最後</h3>
     <div class="p-meta"><span class="lang-en">Nov 26 (Thu)</span><span class="lang-zh">11 月 26 日（星期四）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DgPvqwghWc2/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DgPvqwghWc2/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DgPvqwghWc2/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1212,7 +1211,7 @@ After dinner Yonban-yu: Take-no-yu, noticeably newer than the previous baths, ma
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 5: Kumanoyu · Hard Snow</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day5：熊之湯．硬雪</h3>
     <div class="p-meta"><span class="lang-en">Nov 27 (Fri)</span><span class="lang-zh">11 月 27 日（星期五）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DgSJiQSBBKp/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DgSJiQSBBKp/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DgSJiQSBBKp/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1262,7 +1261,7 @@ Before dinner Goban-yu: Matsu-no-yu (said to be good for the spine), after dinne
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 6: Snow Monkey Park + Shibu Onsen</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day6：雪猴公園＋渋溫泉</h3>
     <div class="p-meta"><span class="lang-en">Nov 28 (Sat)</span><span class="lang-zh">11 月 28 日（星期六）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DgVK3b5BP0F/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DgVK3b5BP0F/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DgVK3b5BP0F/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1330,7 +1329,7 @@ Fun fact: the shared room has a lockable drawer; I put my laptop, passport and c
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 7: Kumanoyu · Powder</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day7：熊之湯．粉雪</h3>
     <div class="p-meta"><span class="lang-en">Nov 29 (Sun)</span><span class="lang-zh">11 月 29 日（星期日）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DgZiULRh1Os/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DgZiULRh1Os/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DgZiULRh1Os/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1392,7 +1391,7 @@ Checked in to Yumoto Ryokan tonight, with a 30-minute private bath; before dinne
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 8: Kumanoyu · Final Day</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day8：熊之湯．最終日</h3>
     <div class="p-meta"><span class="lang-en">Nov 30 (Mon)</span><span class="lang-zh">11 月 30 日（星期一）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DgeBQ_WuDKD/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DgeBQ_WuDKD/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DgeBQ_WuDKD/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1466,7 +1465,7 @@ As usual, a soak before and after dinner, then sleep. Exhausted.
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 9: Togakushi Okusha · Snowy Cedar Avenue</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day9：戶隱奧社．雪地杉並木</h3>
     <div class="p-meta"><span class="lang-en">Dec 1 (Tue)</span><span class="lang-zh">12 月 1 日（星期二）</span> · <a class="ig-link" href="https://www.instagram.com/reel/Dgmlf9YpQi3/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/Dgmlf9YpQi3/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/Dgmlf9YpQi3/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1510,7 +1509,7 @@ Bus back to Nagano, dinner at Ramen Miso-ya next to the station: a large miso ch
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 10: Zenkoji + Matsumoto Castle</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day10：善光寺＋松本城</h3>
     <div class="p-meta"><span class="lang-en">Dec 2 (Wed)</span><span class="lang-zh">12 月 2 日（星期三）</span> · <a class="ig-link" href="https://www.instagram.com/reel/Dg0Bg4fRlEI/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/Dg0Bg4fRlEI/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/Dg0Bg4fRlEI/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
@@ -1578,7 +1577,7 @@ Back in Nagano, I detoured to see the Christmas lights from the poster, only to 
     <h3 class="p-title-en lang-en">Tokyo–Nagano Trip 2026 Day 11: MAPPA Exhibition + Sushi Itsutsu</h3>
     <h3 class="p-title lang-zh">東京長野之旅2026 Day11：MAPPA展＋鮨いつつ</h3>
     <div class="p-meta"><span class="lang-en">Dec 3 (Thu)</span><span class="lang-zh">12 月 3 日（星期四）</span> · <a class="ig-link" href="https://www.instagram.com/reel/DhK7-NcOgyk/" target="_blank" rel="noopener"><span class="lang-en">📸 View on Instagram ↗</span><span class="lang-zh">📸 IG 原帖 ↗</span></a></div>
-    <details class="ig-embed"><summary><span class="lang-en">▶ Watch the Instagram video</span><span class="lang-zh">▶ 睇 IG video</span></summary><iframe src="https://www.instagram.com/reel/DhK7-NcOgyk/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></details>
+    <div class="ig-embed"><iframe src="https://www.instagram.com/reel/DhK7-NcOgyk/embed" loading="lazy" allowfullscreen title="Instagram reel"></iframe></div>
     <div class="ver-bar">
       <button type="button" class="ver-btn on" onclick="setPostVer(this,'yue')">廣東話版</button>
       <button type="button" class="ver-btn" onclick="setPostVer(this,'zh')">简体版</button>
